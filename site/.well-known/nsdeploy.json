@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "iskomatch",
+      "front_man": "iskomatch_assistant",
+      "aliases": [
+        "iskomatch",
+        "iskomatch_assistant"
+      ],
+      "url": "iskomatch"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

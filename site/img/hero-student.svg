@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 396">
+  <!-- A student holds up an open envelope with a green "pass" stamp. Flat colors only. -->
+  <circle cx="200" cy="224" r="160" fill="#ffe08a"/>
+  <path d="M64 92l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#fff4cf"/>
+  <path d="M96 244l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff4cf"/>
+  <path d="M398 286l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff4cf"/>
+  <circle cx="252" cy="92" r="4.5" fill="#19713f"/>
+  <circle cx="424" cy="150" r="5" fill="#fff4cf"/>
+  <circle cx="276" cy="58" r="3.5" fill="#8c5a2b"/>
+
+  <!-- Body, cut off by the panel's edge -->
+  <path d="M84 396c2-66 44-104 112-104s110 38 112 104z" fill="#8c5a2b"/>
+  <path d="M172 294l24 24-14 12c-11-12-17-22-20-32z" fill="#fff"/>
+  <path d="M220 294l-24 24 14 12c11-12 17-22 20-32z" fill="#fff"/>
+  <path d="M182 254h28v42c-9 9-19 9-28 0z" fill="#b07444"/>
+
+  <!-- Head -->
+  <path d="M130 196a66 68 0 0 1 132 0v60c0 11-5 16-16 16H146c-11 0-16-5-16-16z" fill="#2b1d14"/>
+  <ellipse cx="196" cy="208" rx="50" ry="54" fill="#c98b57"/>
+  <path d="M146 204c-4-44 22-64 52-64 32 0 56 22 50 64-12-18-28-26-44-28-8 12-28 18-58 28z" fill="#2b1d14"/>
+  <path d="M170 214q8-9 16 0M206 214q8-9 16 0" fill="none" stroke="#2b1d14" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="166" cy="231" r="9" fill="#e07a5f" opacity=".45"/>
+  <circle cx="226" cy="231" r="9" fill="#e07a5f" opacity=".45"/>
+  <path d="M185 235q11 15 22 0z" fill="#6e2a1c" stroke="#6e2a1c" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- The raised arm -->
+  <path d="M268 330q38-24 54-92" fill="none" stroke="#8c5a2b" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- The envelope, open, with a letter inside -->
+  <g transform="rotate(10 336 168)">
+    <path d="M266 128l70-46 70 46z" fill="#b98d4f"/>
+    <rect x="266" y="124" width="140" height="90" rx="10" fill="#b98d4f"/>
+    <rect x="284" y="96" width="104" height="74" rx="6" fill="#fff"/>
+    <path d="M300 114h56M300 128h72" stroke="#eadfc4" stroke-width="5" stroke-linecap="round"/>
+    <path d="M266 128l70 44 70-44v76c0 7-3 10-10 10H276c-7 0-10-3-10-10z" fill="#d8ae68"/>
+    <g transform="rotate(-8 366 194)">
+      <rect x="340" y="180" width="52" height="30" rx="6" fill="none" stroke="#19713f" stroke-width="3"/>
+      <rect x="345" y="185" width="42" height="20" rx="3" fill="none" stroke="#19713f" stroke-width="1.5"/>
+      <path d="M357 195l6 6 11-12" fill="none" stroke="#19713f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <path d="M414 88q12-6 16-18M420 112q10 2 18-4" fill="none" stroke="#8c5a2b" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="322" cy="228" r="18" fill="#c98b57"/>
+  <path d="M310 222q6-8 16-6" fill="none" stroke="#b07444" stroke-width="4" stroke-linecap="round"/>
+</svg>

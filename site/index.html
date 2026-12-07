@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IskoMatch: find the scholarships you can apply for</title>
+  <meta name="description" content="Answer a few questions once. IskoMatch checks the published rules of Philippine and study-abroad scholarships for you, shows why each one fits or not, and collects the documents and dates you need.">
+  <meta name="theme-color" content="#fff8e6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#finder">Skip to the form</a>
+
+  <header class="masthead">
+    <a class="wordmark" href="./"><img src="favicon.svg" alt="" width="38" height="38">IskoMatch</a>
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#finder">Your answers</a></li>
+        <li><a href="#matches">Your matches</a></li>
+        <li><a href="#envelope">Your envelope</a></li>
+        <li><a href="#assistant">Ask IskoMatch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="hero">
+        <div class="intro-text">
+          <h1 id="intro-heading">Find the scholarships you can apply for, and see why.</h1>
+          <p class="intro-lead">Scholarships are posted all over, and each one hides its rules in long paragraphs. Answer a few questions once. IskoMatch checks the published rules of <span id="catalog-count">29</span> programs for you: national and local government, private foundations and study abroad.</p>
+          <p class="intro-actions">
+            <a class="button" href="#finder">Start with your answers</a>
+            <button type="button" id="sample-student" class="button button-quiet">Try a sample student</button>
+          </p>
+          <noscript><p class="noscript">IskoMatch needs JavaScript to check your matches. The scholarship list is still open to read: <a href="data/scholarships.json">scholarships.json</a>.</p></noscript>
+        </div>
+        <img class="hero-art" src="img/hero-student.svg" alt="" width="440" height="396">
+      </div>
+      <div class="legend-sheet">
+        <h2 class="legend-title">Every program gets one stamp</h2>
+        <ul class="stamp-legend">
+          <li class="legend-qualify"><span class="stamp stamp-small">Pasado ka!</span> You meet every rule we can check.</li>
+          <li class="legend-almost"><span class="stamp stamp-small">Kaya pa!</span> You miss one rule by a little.</li>
+          <li class="legend-check"><span class="stamp stamp-small">Silipin muna</span> Check one thing on the official page.</li>
+          <li class="legend-no"><span class="stamp stamp-small">Hindi pa ngayon</span> A rule leaves you out for now.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section id="finder" class="pad" aria-labelledby="finder-heading">
+        <h2 id="finder-heading">Your answers</h2>
+        <p class="pad-note">They stay in this tab and are not saved. Leave out what you don't know: your results will say what to add.</p>
+
+        <form id="profile-form" novalidate>
+          <fieldset>
+            <legend>Your school</legend>
+            <label for="year-level">Year level</label>
+            <select id="year-level" name="year-level"></select>
+
+            <fieldset class="choices">
+              <legend>School type</legend>
+              <label class="choice"><input type="radio" id="school-public" name="school-type" value="public"> Public (state or local university or college)</label>
+              <label class="choice"><input type="radio" id="school-private" name="school-type" value="private"> Private</label>
+              <label class="choice"><input type="radio" id="school-undecided" name="school-type" value="undecided"> Not enrolled yet</label>
+            </fieldset>
+
+            <label for="field">Course field</label>
+            <select id="field" name="field"></select>
+
+            <label for="course">Your exact course <span class="optional">(optional)</span></label>
+            <input type="text" id="course" name="course" maxlength="120" autocomplete="off" placeholder="BS Information Technology">
+          </fieldset>
+
+          <fieldset>
+            <legend>Your grades</legend>
+            <label for="grade-scale">Your school's grading scale</label>
+            <select id="grade-scale" name="grade-scale"></select>
+
+            <label for="grade">Your latest GWA or general average</label>
+            <input type="text" id="grade" name="grade" inputmode="decimal" autocomplete="off" placeholder="1.75 or 88" aria-describedby="grade-hint">
+            <p class="hint" id="grade-hint">Incoming freshmen: use your senior high school general average.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Your family</legend>
+            <label for="income">Your family's total income, in pesos</label>
+            <div class="amount">
+              <input type="text" id="income" name="income" inputmode="numeric" autocomplete="off" placeholder="250000" aria-describedby="income-hint">
+              <label class="visually-hidden" for="income-period">Per</label>
+              <select id="income-period" name="income-period"></select>
+            </div>
+            <p class="hint" id="income-hint">Everyone in the household who earns, before tax. Your parents' ITR or payslips show it.</p>
+
+            <label class="choice"><input type="checkbox" id="has-scholarship" name="has-scholarship"> I already have a scholarship</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Where you are, and where you want to study</legend>
+            <label for="province">Province where you live</label>
+            <select id="province" name="province"></select>
+
+            <label for="city">City or municipality <span class="optional">(optional)</span></label>
+            <input type="text" id="city" name="city" maxlength="80" autocomplete="off" placeholder="Quezon City" aria-describedby="city-hint">
+            <p class="hint" id="city-hint">Some cities have their own scholarships.</p>
+
+            <fieldset class="choices">
+              <legend>Where do you want to study?</legend>
+              <label class="choice"><input type="radio" id="study-philippines" name="study-in" value="philippines"> In the Philippines</label>
+              <label class="choice"><input type="radio" id="study-abroad" name="study-in" value="abroad"> Abroad</label>
+              <label class="choice"><input type="radio" id="study-both" name="study-in" value="both" checked> Either</label>
+            </fieldset>
+
+            <label for="citizenship">Citizenship</label>
+            <select id="citizenship" name="citizenship"></select>
+          </fieldset>
+
+          <fieldset>
+            <legend>More about you <span class="optional">(optional)</span></legend>
+            <label for="age">Age</label>
+            <input type="text" id="age" name="age" inputmode="numeric" autocomplete="off" class="short">
+
+            <fieldset class="choices">
+              <legend>Do any of these apply to you?</legend>
+              <label class="choice"><input type="checkbox" id="group-pwd" name="groups" value="pwd"> Person with disability (PWD)</label>
+              <label class="choice"><input type="checkbox" id="group-indigenous" name="groups" value="indigenous"> Member of an Indigenous Peoples community</label>
+              <label class="choice"><input type="checkbox" id="group-4ps" name="groups" value="4ps"> My family is a 4Ps beneficiary</label>
+              <label class="choice"><input type="checkbox" id="group-solo-parent-child" name="groups" value="solo-parent-child"> Child of a solo parent</label>
+              <label class="choice"><input type="checkbox" id="group-ofw-dependent" name="groups" value="ofw-dependent"> Child or dependent of an OFW</label>
+              <label class="choice"><input type="checkbox" id="group-farmer-fisher-dependent" name="groups" value="farmer-fisher-dependent"> Child of a farmer or fisherfolk</label>
+            </fieldset>
+
+            <fieldset class="choices">
+              <legend>What are you strong in?</legend>
+              <label class="choice"><input type="checkbox" id="strength-academics" name="strengths" value="academics"> Academics</label>
+              <label class="choice"><input type="checkbox" id="strength-leadership" name="strengths" value="leadership"> Leadership</label>
+              <label class="choice"><input type="checkbox" id="strength-sports" name="strengths" value="sports"> Sports</label>
+              <label class="choice"><input type="checkbox" id="strength-arts" name="strengths" value="arts"> Arts</label>
+            </fieldset>
+          </fieldset>
+
+          <p id="form-status" class="form-status" role="alert"></p>
+          <button type="submit" id="check-button" class="button">Check my matches</button>
+        </form>
+      </section>
+
+      <section id="matches" class="matches" aria-labelledby="matches-heading">
+        <h2 id="matches-heading" tabindex="-1">Your matches</h2>
+        <p id="results-summary" class="results-summary" role="status">Fill in your answers, or try the sample student, to see your matches here.</p>
+
+        <ul id="stamp-tiles" class="stamp-tiles" hidden>
+          <li><a id="tile-qualify" class="tile tile-qualify" href="#group-qualify"><span id="tile-count-qualify" class="tile-count">0</span> <span class="mini-stamp mini-qualify">Pasado ka!</span> <span class="tile-meaning">You qualify</span></a></li>
+          <li><a id="tile-almost" class="tile tile-almost" href="#group-almost"><span id="tile-count-almost" class="tile-count">0</span> <span class="mini-stamp mini-almost">Kaya pa!</span> <span class="tile-meaning">Almost there</span></a></li>
+          <li><a id="tile-check" class="tile tile-check" href="#group-check"><span id="tile-count-check" class="tile-count">0</span> <span class="mini-stamp mini-check">Silipin muna</span> <span class="tile-meaning">Check first</span></a></li>
+          <li><a id="tile-no" class="tile tile-no" href="#group-no"><span id="tile-count-no" class="tile-count">0</span> <span class="mini-stamp mini-no">Hindi pa ngayon</span> <span class="tile-meaning">Not this time</span></a></li>
+        </ul>
+
+        <div class="filters" role="search">
+          <div class="filter-find">
+            <label for="filter-text">Find a program</label>
+            <input type="search" id="filter-text" autocomplete="off" spellcheck="false" placeholder="Name, provider or country">
+          </div>
+          <div>
+            <label for="filter-when">When</label>
+            <select id="filter-when"></select>
+          </div>
+          <div>
+            <label for="filter-provider">Who gives it</label>
+            <select id="filter-provider"></select>
+          </div>
+        </div>
+        <p class="filter-line"><span id="filter-status" class="filter-status" role="status"></span> <button type="button" id="filter-clear" class="link-button" hidden>Clear search</button></p>
+
+        <div id="browse" hidden>
+          <ol id="browse-list" class="entries"></ol>
+        </div>
+
+        <div id="changes" class="changes" hidden>
+          <h3>What changed</h3>
+          <ul id="changes-list"></ul>
+        </div>
+
+        <div id="groups" class="groups" hidden>
+          <section id="group-qualify" class="group group-qualify" aria-labelledby="stamp-qualify">
+            <div class="group-head">
+              <h3 id="stamp-qualify" class="stamp">Pasado ka!</h3>
+              <p class="group-meaning">You qualify: you meet every rule we can check. <span id="count-qualify" class="group-count">0 programs</span></p>
+            </div>
+            <ol id="results-qualify" class="entries"></ol>
+          </section>
+
+          <section id="group-almost" class="group group-almost" aria-labelledby="stamp-almost">
+            <div class="group-head">
+              <h3 id="stamp-almost" class="stamp">Kaya pa!</h3>
+              <p class="group-meaning">Almost there: you miss one rule by a little. <span id="count-almost" class="group-count">0 programs</span></p>
+            </div>
+            <ol id="results-almost" class="entries"></ol>
+          </section>
+
+          <section id="group-check" class="group group-check" aria-labelledby="stamp-check">
+            <div class="group-head">
+              <h3 id="stamp-check" class="stamp">Silipin muna</h3>
+              <p class="group-meaning">Check the official page: a rule isn't confirmed yet, or depends on your school or on an answer you left out. <span id="count-check" class="group-count">0 programs</span></p>
+            </div>
+            <ol id="results-check" class="entries"></ol>
+          </section>
+
+          <details id="group-no" class="group group-no">
+            <summary class="group-head">
+              <h3 id="stamp-no" class="stamp">Hindi pa ngayon</h3>
+              <span class="group-meaning">Not this time: a rule leaves you out for now. <span id="count-no" class="group-count">0 programs</span></span>
+            </summary>
+            <ol id="results-no" class="entries"></ol>
+          </details>
+        </div>
+      </section>
+    </div>
+
+    <section id="envelope" class="envelope" aria-labelledby="envelope-heading">
+      <div class="envelope-face">
+        <h2 id="envelope-heading">Your envelope</h2>
+        <p id="envelope-count" class="envelope-count">0 programs</p>
+        <div id="envelope-empty" class="envelope-empty">
+          <img src="img/empty-envelope.svg" alt="" width="210" height="150">
+          <p>Add programs from your matches. Their documents and dates come together here, each document listed once.</p>
+        </div>
+
+        <div id="envelope-body" hidden>
+          <p id="envelope-reminder" class="envelope-reminder" hidden></p>
+          <div class="envelope-columns">
+            <div class="envelope-main">
+              <h3>Programs</h3>
+              <ul id="envelope-programs" class="envelope-programs"></ul>
+
+              <div class="sheet">
+                <div class="sheet-head">
+                  <div class="ready-ring" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" focusable="false">
+                      <circle class="ring-track" cx="24" cy="24" r="20" pathLength="100"></circle>
+                      <circle id="ring-done" class="ring-done" cx="24" cy="24" r="20" pathLength="100" stroke-dasharray="0 100"></circle>
+                    </svg>
+                    <span id="ring-text" class="ring-text">0%</span>
+                  </div>
+                  <div>
+                    <h3>Documents to prepare</h3>
+                    <p id="ready-count" class="ready-count">0 of 0 ready</p>
+                  </div>
+                </div>
+                <p class="sheet-note">Each document once, with the programs that ask for it. Tick what you have: this browser remembers.</p>
+                <ul id="envelope-documents" class="checklist"></ul>
+              </div>
+            </div>
+
+            <div class="envelope-side">
+              <div id="envelope-dates-block" class="side-card">
+                <h3>Dates</h3>
+                <ol id="envelope-dates" class="dates"></ol>
+              </div>
+
+              <div id="envelope-undated-block" class="side-card">
+                <h3>No dates yet</h3>
+                <ul id="envelope-undated" class="undated"></ul>
+              </div>
+
+              <div id="envelope-cautions-block" class="side-card">
+                <h3>Watch out</h3>
+                <ul id="envelope-cautions" class="cautions"></ul>
+              </div>
+            </div>
+          </div>
+
+          <p class="envelope-actions"><button type="button" id="print-envelope" class="button button-quiet">Print my checklist</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask IskoMatch</h2>
+      <p>Ask why a program fits you or not, what it needs, or for a step-by-step plan for your envelope. When you ask, it can also change your search and put programs in your envelope.</p>
+      <p class="assistant-note">The assistant reads your matches, not your grade, family income, age, city or groups: it only sees whether each rule passes, which can hint at some of your answers. Your messages go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>IskoMatch is a student project. No scholarship provider runs it, and a match here is not an approval: always read the official page before you apply.</p>
+    <p>Rules last checked <span id="data-updated">Mon, Dec 7, 2026</span>. The data is open: <a href="data/scholarships.json">scholarships</a> and <a href="data/documents.json">document guide</a>, under the Apache 2.0 license.</p>
+  </footer>
+
+  <nav class="tabbar" aria-label="On this page">
+    <ul>
+      <li><a id="tab-finder" href="#finder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l2 2"/></svg>Answers</a></li>
+      <li><a id="tab-matches" href="#matches"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M10 7.5V11H6.5A1.5 1.5 0 0 0 5 12.5V15h14v-2.5a1.5 1.5 0 0 0-1.5-1.5H14V7.5"/><path d="M5 19h14"/></svg>Matches</a></li>
+      <li><a id="tab-envelope" href="#envelope"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>Envelope<span id="tab-envelope-count" class="tab-count" aria-hidden="true" hidden></span></a></li>
+      <li><a id="tab-assistant" href="#assistant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A1.5 1.5 0 0 1 4 15.5z"/></svg>Ask</a></li>
+    </ul>
+  </nav>
+</body>
+</html>

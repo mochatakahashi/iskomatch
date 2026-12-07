@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "iskomatch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/agentify-website/scripts/serve_site.mjs", "site", "--port", "8080"],
+      "port": 8080
+    }
+  ]
+}

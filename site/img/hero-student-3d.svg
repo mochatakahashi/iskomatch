@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 396">
+  <!-- A sample to compare: the same student in a soft, clay-like 3D style. -->
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset=".65" stop-color="#ffe08a"/>
+      <stop offset="1" stop-color="#ffd15a"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="36%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#ebb07c"/>
+      <stop offset=".55" stop-color="#c98b57"/>
+      <stop offset="1" stop-color="#9c6234"/>
+    </radialGradient>
+    <radialGradient id="hair" cx="40%" cy="22%" r="88%">
+      <stop offset="0" stop-color="#5e4433"/>
+      <stop offset=".45" stop-color="#2e2017"/>
+      <stop offset="1" stop-color="#120b06"/>
+    </radialGradient>
+    <linearGradient id="sweater" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#b07a43"/>
+      <stop offset="1" stop-color="#6a421f"/>
+    </linearGradient>
+    <linearGradient id="sleeve" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#6f4520"/>
+      <stop offset="1" stop-color="#b07a43"/>
+    </linearGradient>
+    <linearGradient id="collar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9e1d2"/>
+    </linearGradient>
+    <linearGradient id="kraft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ecca8c"/>
+      <stop offset="1" stop-color="#c3954f"/>
+    </linearGradient>
+    <linearGradient id="kraftBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c79a57"/>
+      <stop offset="1" stop-color="#9f753a"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#efe7d6"/>
+    </linearGradient>
+    <radialGradient id="cheek">
+      <stop offset="0" stop-color="#f07a5e" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#f07a5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spark">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#fff4cf" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="drop" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#5a3a12" flood-opacity=".38"/>
+    </filter>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="170%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#5a3a12" flood-opacity=".3"/>
+    </filter>
+  </defs>
+
+  <circle cx="200" cy="224" r="160" fill="url(#glow)"/>
+  <circle cx="70" cy="114" r="26" fill="url(#spark)"/>
+  <path d="M70 98l5 12 12 4-12 4-5 12-5-12-12-4 12-4z" fill="#fff"/>
+  <circle cx="400" cy="300" r="18" fill="url(#spark)"/>
+  <path d="M400 290l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/>
+  <circle cx="252" cy="92" r="5" fill="#1f8a4c" filter="url(#lift)"/>
+  <circle cx="276" cy="58" r="4" fill="#9a6532" filter="url(#lift)"/>
+
+  <!-- Body -->
+  <path d="M84 396c2-66 44-104 112-104s110 38 112 104z" fill="url(#sweater)"/>
+  <ellipse cx="164" cy="336" rx="54" ry="20" fill="#d29a5e" opacity=".45" filter="url(#soft)"/>
+  <path d="M172 294l24 24-14 12c-11-12-17-22-20-32z" fill="url(#collar)" filter="url(#lift)"/>
+  <path d="M220 294l-24 24 14 12c11-12 17-22 20-32z" fill="url(#collar)" filter="url(#lift)"/>
+  <path d="M182 254h28v42c-9 9-19 9-28 0z" fill="#a8693a"/>
+  <ellipse cx="196" cy="266" rx="24" ry="9" fill="#6e4020" opacity=".55" filter="url(#blur)"/>
+
+  <!-- Head -->
+  <g filter="url(#lift)">
+    <path d="M130 196a66 68 0 0 1 132 0v60c0 11-5 16-16 16H146c-11 0-16-5-16-16z" fill="url(#hair)"/>
+    <ellipse cx="196" cy="208" rx="50" ry="54" fill="url(#skin)"/>
+  </g>
+  <ellipse cx="196" cy="186" rx="42" ry="14" fill="#3a2418" opacity=".35" filter="url(#blur)"/>
+  <path d="M146 204c-4-44 22-64 52-64 32 0 56 22 50 64-12-18-28-26-44-28-8 12-28 18-58 28z" fill="url(#hair)"/>
+  <path d="M168 158q26-16 56-4" fill="none" stroke="#9a7a63" stroke-width="7" stroke-linecap="round" opacity=".6" filter="url(#blur)"/>
+  <path d="M170 214q8-9 16 0M206 214q8-9 16 0" fill="none" stroke="#2b1d14" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="166" cy="232" r="14" fill="url(#cheek)"/>
+  <circle cx="226" cy="232" r="14" fill="url(#cheek)"/>
+  <ellipse cx="222" cy="200" rx="9" ry="5" fill="#fff" opacity=".3" filter="url(#blur)"/>
+  <path d="M185 235q11 15 22 0z" fill="#6e2a1c" stroke="#6e2a1c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M191 242q5 4 10 0" fill="none" stroke="#e07a6a" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- The raised arm -->
+  <path d="M268 330q38-24 54-92" fill="none" stroke="url(#sleeve)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M276 318q26-22 38-74" fill="none" stroke="#c99057" stroke-width="7" stroke-linecap="round" opacity=".45" filter="url(#blur)"/>
+
+  <!-- The envelope, open, with a letter inside -->
+  <g transform="rotate(10 336 168)" filter="url(#drop)">
+    <path d="M266 128l70-46 70 46z" fill="url(#kraftBack)"/>
+    <rect x="266" y="124" width="140" height="90" rx="10" fill="url(#kraftBack)"/>
+    <rect x="284" y="96" width="104" height="74" rx="6" fill="url(#paper)"/>
+    <path d="M300 114h56M300 128h72" stroke="#e6d8b8" stroke-width="5" stroke-linecap="round"/>
+    <path d="M266 128l70 44 70-44v76c0 7-3 10-10 10H276c-7 0-10-3-10-10z" fill="url(#kraft)"/>
+    <path d="M270 132l66 42 66-42" fill="none" stroke="#f6dfae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <g transform="rotate(-8 366 194)">
+      <rect x="341" y="181" width="52" height="30" rx="6" fill="none" stroke="#ffffff" stroke-width="3" opacity=".55"/>
+      <rect x="340" y="180" width="52" height="30" rx="6" fill="#e9f5ec" fill-opacity=".35" stroke="#1a7a44" stroke-width="3"/>
+      <rect x="345" y="185" width="42" height="20" rx="3" fill="none" stroke="#1a7a44" stroke-width="1.5"/>
+      <path d="M357 195l6 6 11-12" fill="none" stroke="#1a7a44" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <path d="M414 88q12-6 16-18M420 112q10 2 18-4" fill="none" stroke="#9a6532" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="322" cy="228" r="18" fill="url(#skin)" filter="url(#lift)"/>
+  <path d="M310 222q6-8 16-6" fill="none" stroke="#a8693a" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="316" cy="220" rx="6" ry="4" fill="#fff" opacity=".35" filter="url(#blur)"/>
+</svg>

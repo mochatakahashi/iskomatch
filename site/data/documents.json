@@ -1,0 +1,124 @@
+{
+  "name": "IskoMatch document guide",
+  "version": 1,
+  "updated": "2026-12-07",
+  "license": "Apache-2.0",
+  "about": "What each document that scholarships ask for is, and where students in the Philippines usually get it. Offices and steps can differ by place: ask the office first.",
+  "documents": {
+    "application-form": {
+      "name": "Application form",
+      "where": "The program's official page or office. Some programs only take online applications.",
+      "tip": "Use the current year's form. Old forms are often refused."
+    },
+    "psa-birth-certificate": {
+      "name": "PSA birth certificate",
+      "where": "A Philippine Statistics Authority (PSA) outlet, or the PSA's official online ordering service.",
+      "tip": "Order it early. Several programs ask for it, and one copy can be photocopied for programs that accept copies."
+    },
+    "grades-report": {
+      "name": "Grades (report card, Certificate of Grades or Transcript of Records)",
+      "where": "Your school registrar. Senior high school students use their report card (Form 138) or a registrar's certification of their grades.",
+      "tip": "Ask whether the program wants the original, a certified true copy or a photocopy."
+    },
+    "certificate-of-enrollment": {
+      "name": "Certificate of Enrollment or Registration Form",
+      "where": "Your school registrar or student portal.",
+      "tip": "Programs usually want the one for the current term."
+    },
+    "admission-notice": {
+      "name": "Notice of admission or acceptance letter",
+      "where": "The admissions office of the university that accepted you.",
+      "tip": "Incoming freshmen often need this before a scholarship will release money."
+    },
+    "income-proof": {
+      "name": "Proof of family income",
+      "where": "Your parents' or guardians' latest Income Tax Return or BIR Form 2316 from their employer. Parents who don't file taxes can ask the BIR for a Certificate of Tax Exemption or of non-filing.",
+      "tip": "Check which proof the program accepts. Some also take payslips or an affidavit."
+    },
+    "certificate-of-indigency": {
+      "name": "Certificate of Indigency",
+      "where": "Your barangay hall. Some cities also ask for one from the city or municipal social welfare office.",
+      "tip": "Bring a valid ID and ask whether the program needs a recent date on it."
+    },
+    "good-moral": {
+      "name": "Certificate of Good Moral Character",
+      "where": "Your school's guidance office or principal's office.",
+      "tip": "Ask for it together with your grades to save a trip."
+    },
+    "id-photo": {
+      "name": "ID photo",
+      "where": "Any photo studio.",
+      "tip": "Check the size (often 2x2 inches) and background color the program asks for."
+    },
+    "barangay-residency": {
+      "name": "Barangay Certificate of Residency",
+      "where": "Your barangay hall.",
+      "tip": "Local government programs often ask how many years you have lived there."
+    },
+    "voter-certification": {
+      "name": "Voter's Certification",
+      "where": "The COMELEC office in your city or municipality.",
+      "tip": "Some local programs ask for a parent's certification, and yours if you are 18 or older."
+    },
+    "recommendation-letter": {
+      "name": "Recommendation letter",
+      "where": "A teacher, adviser, principal or dean who knows you. Not a relative.",
+      "tip": "Ask at least two weeks before the deadline and tell them what the program is for."
+    },
+    "essay": {
+      "name": "Essay",
+      "where": "You write it.",
+      "tip": "Answer the program's exact question and keep to its word limit."
+    },
+    "valid-id": {
+      "name": "Valid ID",
+      "where": "Your school ID or a government ID such as the PhilSys National ID.",
+      "tip": "Some programs ask for an ID with your signature on it."
+    },
+    "medical-certificate": {
+      "name": "Medical certificate",
+      "where": "A licensed doctor or your school clinic.",
+      "tip": "Programs abroad often have their own medical form."
+    },
+    "passport": {
+      "name": "Passport",
+      "where": "The Department of Foreign Affairs (DFA), by appointment.",
+      "tip": "Programs abroad need it, and appointments can take weeks, so book early."
+    },
+    "english-test": {
+      "name": "English test result",
+      "where": "An IELTS or TOEFL test center, if the program asks for one.",
+      "tip": "Check whether the program accepts other proof, such as a school certificate."
+    },
+    "pwd-id": {
+      "name": "PWD ID",
+      "onlyFor": "pwd",
+      "where": "Your city or municipal Persons with Disability Affairs Office (PDAO) or social welfare office.",
+      "tip": "Bring a medical certificate that states the disability."
+    },
+    "ip-certification": {
+      "name": "Certificate of Confirmation (Indigenous Peoples)",
+      "onlyFor": "indigenous",
+      "where": "The National Commission on Indigenous Peoples (NCIP) office for your area.",
+      "tip": "Ask your community's leaders which office covers you."
+    },
+    "4ps-proof": {
+      "name": "4Ps proof",
+      "onlyFor": "4ps",
+      "where": "Your family's 4Ps ID, or a certification from DSWD or your city or municipal link.",
+      "tip": "Ask which one the program accepts."
+    },
+    "ofw-proof": {
+      "name": "Proof that a parent is an OFW",
+      "onlyFor": "ofw-dependent",
+      "where": "The OFW parent's contract, OWWA membership record or remittance slips, depending on the program.",
+      "tip": "Programs for OFW dependents often need proof that OWWA membership is active."
+    },
+    "solo-parent-id": {
+      "name": "Solo Parent ID",
+      "onlyFor": "solo-parent-child",
+      "where": "Your city or municipal social welfare office.",
+      "tip": "The ID is in your parent's name; bring your birth certificate to show the link."
+    }
+  }
+}
