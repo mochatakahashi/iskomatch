@@ -1,0 +1,83 @@
+{
+  "brand": "IskoMatch Assistant",
+  "networks": [
+    {
+      "name": "iskomatch",
+      "front_man": "iskomatch_assistant",
+      "hocon": "./iskomatch.network.json",
+      "description": "Ask about your scholarship matches, a program's rules and dates, or how to prepare your documents.",
+      "tags": [
+        "agentified-website",
+        "scholarships",
+        "philippines",
+        "education"
+      ],
+      "sample_queries": [
+        "I'm a 2nd-year IT student at a public university in Metro Manila. Which scholarships can I apply for?",
+        "Who can apply for the DOST-SEI Junior Level Science Scholarship, and when?",
+        "Show me scholarships abroad for incoming freshmen.",
+        "Put the Tertiary Education Subsidy and the SM Foundation scholarship in my envelope and make me a document checklist.",
+        "Can you submit my CHED scholarship application for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "iskomatch",
+    "front_man": "iskomatch_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d3a8a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "iskomatch",
+        "front_man": "iskomatch_assistant",
+        "aliases": [
+          "iskomatch",
+          "iskomatch_assistant"
+        ],
+        "url": "iskomatch"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_matches",
+      "get_scholarship",
+      "update_search",
+      "update_envelope",
+      "get_application_plan"
+    ]
+  }
+}
