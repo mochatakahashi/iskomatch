@@ -13,7 +13,8 @@
     "directory": "./site",
     // Serve each file at its own address. The default would redirect
     // bridge/action-bridge.html to bridge/action-bridge, and other sites load that page
-    // by its full name in a hidden frame.
+    // by its full name in a hidden frame. This also turns off showing index.html at /,
+    // so site/_redirects does that.
     "html_handling": "none"
   },
   "observability": {
