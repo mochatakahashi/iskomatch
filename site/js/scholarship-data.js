@@ -3,7 +3,7 @@
 export const SCHOLARSHIP_DATA = {
   "name": "IskoMatch scholarship data",
   "version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "license": "Apache-2.0",
   "about": "Eligibility rules for scholarships open to Filipino students, as published by each provider. Each record says where its rules come from (verification) and when they were last checked. Rules we could not confirm are \"unknown\". Always confirm on the official page before applying.",
   "format": "https://github.com/mochatakahashi/iskomatch/blob/main/docs/data-format.md",
@@ -244,17 +244,19 @@ export const SCHOLARSHIP_DATA = {
       "benefits": "A school page says qualified scholars under RA 7687, Merit or RA 10612 can receive up to PHP 50,333 in financial assistance per term. Not confirmed with DOST-SEI.",
       "officialUrl": "https://jlss.science-scholarships.ph",
       "sources": [
+        "https://www.sei.dost.gov.ph/sei-today/articles/2026-JUNIOR-LEVEL-SCIENCE-SCHOLARSHIP-OFFICIAL-LIST-OF-QUALIFIERS",
         "https://citcs.uc-bcf.edu.ph/2026/05/05/uc-holds-dost-sei-jlss-orientation-for-incoming-3rd-year-students/",
-        "https://www.gmanetwork.com/news/topstories/nation/975447/budget-limits-cap-dost-scholarships-to-8-500/story"
+        "https://www.gmanetwork.com/news/topstories/nation/975447/budget-limits-cap-dost-scholarships-to-8-500/story",
+        "https://www.thesummitexpress.com/2026/09/dost-sei-releases-2026-jlss-results-junior-level-science-scholarship.html"
       ],
-      "sourceNotes": "I could not open the official JLSS portal or DOST-SEI pages. Eligibility, dates and benefit come from a University of the Cordilleras school news page (non-official), which describes the 2026 round for its own students. A search-result summary of other news said 1,000 qualifiers out of 11,592 examinees and results released Sep 17, 2026 (The Summit Express), not opened by me. RA 10612 (Fast-Tracked S&T Scholarship Act of 2013), as summarized in a search result quoting the law, covers regular 3rd-year students with GWA of at least 83% in 1st and 2nd year who pass the JLSS exam and commit to teach science/math in high school; I could not open the law text, so I did not use it for rules.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "DOST-SEI's official list of qualifiers (Sept 17, 2026) gives the 2026 exam dates (June 28 and July 5, at 109 testing centers), 11,592 examinees and 1,000 qualifiers; The Summit Express says July 5 was for Basco, Batanes, where a storm postponed the exam. I could not open the official JLSS portal. Eligibility, the application deadline and the benefit come from a University of the Cordilleras school news page (non-official), which describes the 2026 round for its own students. RA 10612 (Fast-Tracked S&T Scholarship Act of 2013), as summarized in a search result quoting the law, covers regular 3rd-year students with GWA of at least 83% in 1st and 2nd year who pass the JLSS exam and commit to teach science/math in high school; I could not open the law text, so I did not use it for rules.",
+      "lastChecked": "2026-12-08",
       "verification": "news",
       "application": {
         "status": "closed",
         "opens": null,
         "deadline": "2026-05-15",
-        "timing": "In 2026 applications closed May 15 and the national JLSS exam was June 28 (per a school page). The next round is not announced; it usually runs in the first half of the year for students finishing 2nd year."
+        "timing": "In 2026 applications closed May 15, and the national JLSS exam was June 28 (July 5 in Basco, Batanes, where a storm postponed it). DOST-SEI named 1,000 qualifiers on Sept 17, 2026. The next round is not announced; it usually runs in the first half of the year for students finishing 2nd year."
       },
       "rules": {
         "yearLevels": [
@@ -287,7 +289,7 @@ export const SCHOLARSHIP_DATA = {
         "application-form"
       ],
       "documentNotes": "Document list not confirmed.",
-      "notes": "Qualification is subject to the annual DOST-SEI budget (1,000 qualifiers in 2026 per news). Students who failed an earlier exam or did not take up an earlier undergraduate award may apply (per search summary)."
+      "notes": "Qualification is subject to the annual DOST-SEI budget (1,000 qualifiers in 2026, per DOST-SEI). Students who failed an earlier exam or did not take up an earlier undergraduate award may apply (per search summary)."
     },
     {
       "id": "dost-sei-undergraduate-merit-ra7687",
@@ -301,21 +303,22 @@ export const SCHOLARSHIP_DATA = {
       "studyIn": "philippines",
       "country": "Philippines",
       "summary": "For graduating Grade 12 students (STEM, or top 5% of a non-STEM class) who plan to take a priority science and technology course; gives tuition and a monthly allowance.",
-      "benefits": "As listed on a secondary site for the 2027 round: tuition up to PHP 40,000 per academic year at qualified private HEIs, PHP 8,000 monthly living allowance, research dissemination grant up to PHP 50,000, plus school fees, learning materials, transportation, accident insurance and thesis assistance. Confirm amounts with DOST-SEI.",
+      "benefits": "From the Philippine Information Agency's report on the 2027 round, which quotes DOST Ilocos Region: tuition and school fees of up to PHP 40,000 per academic year at private HEIs; PHP 8,000 monthly living allowance during the regular semester; PHP 10,000 a year for learning materials and connectivity (PHP 5,000 a semester); a clothing allowance, a thesis allowance of up to PHP 10,000, a graduation allowance and round-trip fare for scholars studying outside their home province; and research dissemination grants of up to PHP 50,000 for presenting at conferences. A secondary site also lists accident insurance. Confirm amounts with DOST-SEI.",
       "officialUrl": "https://science-scholarships.ph",
       "sources": [
+        "https://pia.gov.ph/news/dost-opens-27-undergrad-scholarship-applications-empowers-next-generation-of-filipino-scientists/",
         "https://depedclub.com/2027-dost-sei-undergraduate-scholarship-application/",
         "https://helpdesk.sei.dost.gov.ph/faqs",
         "https://www.gmanetwork.com/news/topstories/nation/975447/budget-limits-cap-dost-scholarships-to-8-500/story"
       ],
-      "sourceNotes": "Official DOST-SEI pages (sei.dost.gov.ph, science-scholarships.ph, application forms) returned 403 or no content, so I could not read the official guidelines. Benefit amounts, document list and eligibility come from DepEd Club (a non-official site). The official helpdesk FAQ page confirmed only exam dates (Nov 14-15, 2026), that 2027 applications are closed, and that the next cycle will be announced in Q3 2027 on the DOST-SEI Facebook page. GMA News confirmed the earlier cycle's 8,500 slots and that the FY2026 budget was capped. A search-result summary of DOST-SEI's helpdesk said applicants must be graduating Grade 12 in STEM or top 5% of a non-STEM class and must intend to enrol in a priority S&T program at an identified university. Income ceiling, grade cutoff and return service were NOT confirmed.",
-      "lastChecked": "2026-12-07",
-      "verification": "unofficial",
+      "sourceNotes": "Benefit amounts come from a Philippine Information Agency report on the 2027 round (Sept 3, 2026), which quotes DOST Ilocos Region's scholarship unit. What it says about eligibility agrees with DepEd Club (a non-official site), the source of the document list and the other eligibility details. Official DOST-SEI pages (sei.dost.gov.ph, science-scholarships.ph, application forms) returned 403 or no content, so I could not read the official guidelines. The official helpdesk FAQ page confirmed only exam dates (Nov 14-15, 2026), that 2027 applications are closed, and that the next cycle will be announced in Q3 2027 on the DOST-SEI Facebook page. GMA News confirmed the earlier cycle's 8,500 slots and that the FY2026 budget was capped. A search-result summary of DOST-SEI's helpdesk said applicants must be graduating Grade 12 in STEM or top 5% of a non-STEM class and must intend to enrol in a priority S&T program at an identified university. Income ceiling, grade cutoff and return service were NOT confirmed.",
+      "lastChecked": "2026-12-08",
+      "verification": "news",
       "application": {
         "status": "closed",
         "opens": "2026-08-17",
         "deadline": "2026-09-17",
-        "timing": "The 2027 round (for freshmen entering AY 2027-2028) took applications Aug 17 to Sep 17, 2026; the national exam was Nov 14-15, 2026; qualifier announcement is tentatively March 2027 (secondary source). DOST-SEI says the next cycle will be announced in the third quarter of 2027 on its Facebook page."
+        "timing": "The 2027 round (for freshmen entering AY 2027-2028) took applications Aug 17 to Sep 17, 2026; the national exam was Nov 14-15, 2026; qualifier announcement is tentatively March 2027 (secondary source). DOST-SEI says the next cycle, for students entering college in AY 2028-2029, will be announced in the third quarter of 2027 on its Facebook page."
       },
       "rules": {
         "yearLevels": [
@@ -516,20 +519,21 @@ export const SCHOLARSHIP_DATA = {
       "studyIn": "philippines",
       "country": "Philippines",
       "summary": "For children of active OWWA member OFWs who are incoming first-year college students; gives financial assistance for a baccalaureate course.",
-      "benefits": "Sources disagree: PhilScholar says up to PHP 60,000 per school year until the course is completed; another site says up to PHP 20,000 per year. Confirm with OWWA.",
+      "benefits": "Sources disagree: PhilScholar and The Global Filipino Magazine (Sept 2026) say up to PHP 60,000 per school year until the course is completed; another site says up to PHP 20,000 per year. Confirm with OWWA.",
       "officialUrl": "https://scholarship.owwa.gov.ph",
       "sources": [
         "https://philscholar.com/owwa-education-for-development-scholarship-program/",
-        "https://worldngayon.com/owwa-scholarship-ofw-2026/"
+        "https://worldngayon.com/owwa-scholarship-ofw-2026/",
+        "https://theglobalfilipinomagazine.com/scholarship-deadline-extended-for-ofw-dependents-with-up-to-p60000-aid/"
       ],
-      "sourceNotes": "OWWA's own site returned 403, so everything is from non-official sites that conflict: PhilScholar (page updated Nov 12, 2025, window Nov 10-28, 2025) says Category 1 needs GWA 80 and age 21 or below, PHP 60,000; WorldNgayon (updated Dec 4, 2026) says GWA 85 and PHP 20,000. Because of this I left grade, age and benefit amounts as unknown or disputed. OFW Dependents Scholarship Program (ODSP) is not a separate record: only WorldNgayon described it (GWA 80, income cap PHP 250,000, year-round); this was not confirmed elsewhere.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "OWWA's own site returned 403, so everything is from non-official sites that conflict: PhilScholar (page updated Nov 12, 2025, window Nov 10-28, 2025) says Category 1 needs GWA 80 and age 21 or below, PHP 60,000; WorldNgayon (updated Dec 4, 2026) says GWA 85 and PHP 20,000. The Global Filipino Magazine (Sept 21, 2026), which reports OWWA's deadline extension for SY 2027-2028, agrees with PhilScholar and says applicants take a qualifying exam. Because the sources still conflict, I left grade, age and benefit amounts as unknown or disputed. OFW Dependents Scholarship Program (ODSP) is not a separate record: only WorldNgayon described it (GWA 80, income cap PHP 250,000, year-round); this was not confirmed elsewhere.",
+      "lastChecked": "2026-12-08",
       "verification": "unofficial",
       "application": {
-        "status": "unknown",
+        "status": "closed",
         "opens": null,
-        "deadline": null,
-        "timing": "The last dated window was Nov 10 to 28, 2025 (for the 2026 round, per PhilScholar). The next window was not found; check OWWA (hotline 1348) or the scholarship portal."
+        "deadline": "2026-09-24",
+        "timing": "The newest round, for SY 2027-2028, closed Sept 24, 2026, after OWWA extended the EDSP Category 1 deadline (per The Global Filipino Magazine, Sept 21, 2026). The next window isn't announced; check OWWA (hotline 1348) or the scholarship portal."
       },
       "rules": {
         "yearLevels": [
@@ -550,14 +554,15 @@ export const SCHOLARSHIP_DATA = {
       },
       "ruleText": {
         "yearLevels": "Category 1 is for graduating Grade 12 / incoming first-year students. PhilScholar lists a Category 2 for 2nd to 5th year as not yet open.",
-        "grade": "Disputed: 80% (PhilScholar) versus 85% (WorldNgayon).",
-        "maxAge": "PhilScholar says not more than 21 for Category 1; not confirmed elsewhere.",
+        "grade": "Disputed: 80% (PhilScholar and The Global Filipino Magazine) versus 85% (WorldNgayon).",
+        "maxAge": "PhilScholar and The Global Filipino Magazine say 21 or younger for Category 1; not confirmed by OWWA.",
         "requiredGroups": "Child of an active OWWA member (or sibling if the member is single or married without children)."
       },
       "otherRequirements": [
         "Single",
         "No other family member has availed of an OWWA scholarship",
-        "OFW parent must be an active OWWA member"
+        "OFW parent must be an active OWWA member",
+        "Take OWWA's qualifying exam and go through its selection process"
       ],
       "priorityGroups": [
         "ofw-dependent"
@@ -986,8 +991,8 @@ export const SCHOLARSHIP_DATA = {
         "https://quezoncity.gov.ph/qcitizen-guides/qc-scholars-guide/",
         "https://mb.com.ph/2026/05/19/quezon-city-opens-20262027-scholarship-applications"
       ],
-      "sourceNotes": "Rules and benefit amounts are from the official QC Scholars' Guide (marked last updated Sept 18, 2026). The 2026-2027 filing dates and portal come from a Manila Bulletin article (news), not an official page. Postgraduate, Senior High School, vocational and creative-writing categories exist but are not covered here. Residency duration and income ceiling are not stated in the pages read.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "Rules and benefit amounts are from the official QC Scholars' Guide (marked last updated Sept 18, 2026). The 2026-2027 filing dates and portal come from a Manila Bulletin article (news), not an official page. Postgraduate, Senior High School, vocational and creative-writing categories exist but are not covered here. Residency duration and income ceiling are not stated in the pages read. The guide lists an interview with QCYDO; Manila Bulletin says the 2026 call also asked for a recorded video interview with the application, following the city's video interview guide.",
+      "lastChecked": "2026-12-08",
       "verification": "official",
       "application": {
         "status": "closed",
@@ -1027,8 +1032,8 @@ export const SCHOLARSHIP_DATA = {
       },
       "otherRequirements": [
         "Not a scholar of another LGU",
-        "Pass QCYDO interview; QC Excel also requires interviews and aptitude/psychological tests",
-        "Recorded video interview with the application (2026 round)",
+        "Pass the QCYDO interview (per the city's guide); QC Excel also requires interviews and aptitude/psychological tests",
+        "Upload a recorded video interview with the application (asked in the 2026 round, per Manila Bulletin)",
         "QC Excel: proof of leadership/volunteer work and at least two endorsement letters",
         "Athletic and Arts: proof of a major sports/arts award or city-recognized program membership; Youth Leaders: proof of leadership award or SK/SSG/youth organization office",
         "Sign the Sworn Attestation and Undertaking and Scholarship Contract at QCYDO after approval"
@@ -1062,14 +1067,15 @@ export const SCHOLARSHIP_DATA = {
       "country": "Philippines",
       "summary": "Indigent or low-income Davao City residents enrolled in a CHED-recognized school in the city can get per-semester financial assistance based on their grade average.",
       "benefits": "Per semester by academic average (from the 2025 announcement): Category A PHP 25,000 (average 93 or above), Category B PHP 20,000 (90-92), Category C PHP 7,500 (80-89). Amounts for 2026-2027 were not found.",
-      "officialUrl": "https://ebsu.davaocity.gov.ph/index.php/scholarship-on-tertiary-education-program/",
+      "officialUrl": "https://ebsu-escholar.davaocity.gov.ph",
       "sources": [
         "https://davaocity.gov.ph/education/ebsu-to-accept-scholarship-applications-starting-april-21/",
         "https://www.sunstar.com.ph/davao/davao-city-ebsu-scholarship-now-open",
-        "https://www.davaocity.gov.ph/education/ebsu-accepts-453-scholars-for-sy-2025-2026"
+        "https://www.davaocity.gov.ph/education/ebsu-accepts-453-scholars-for-sy-2025-2026",
+        "https://ebsu-escholar.davaocity.gov.ph"
       ],
-      "sourceNotes": "Benefits, grade bands, documents and year levels come from the official davaocity.gov.ph announcement for SY 2025-2026. The 2026-2027 dates (April 6-24, 2026, via the EBSU eScholar portal) and priority courses come from a SunStar news article. The EBSU program page returned an error when I fetched it; the 'only one child per family' and 'CHED-recognized school in Davao City' rules came from search-result excerpts of that page, not a page I read. The 2026-2027 rules may differ from 2025-2026. Medium-low confidence.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "Benefits, grade bands, documents and year levels come from the official davaocity.gov.ph announcement for SY 2025-2026. The 2026-2027 dates (April 6-24, 2026, via the EBSU eScholar portal) and priority courses come from a SunStar news article. The old EBSU program page (ebsu.davaocity.gov.ph) returns \"page not found\" as of Dec 8, 2026, so the official link is now the city's EBSU eScholar portal, which lists the program's requirements but no dates. The 'only one child per family' and 'CHED-recognized school in Davao City' rules came from search-result excerpts of the old page, not a page I read. The 2026-2027 rules may differ from 2025-2026. Medium-low confidence.",
+      "lastChecked": "2026-12-08",
       "verification": "official",
       "application": {
         "status": "closed",
@@ -1144,19 +1150,20 @@ export const SCHOLARSHIP_DATA = {
       "country": "Philippines",
       "summary": "Bona fide Taguig residents (with Taguig-registered voter parents) enrolled in college or tech-voc in NCR can get an annual grant under Honors, Premier, Priority, Basic and other types.",
       "benefits": "Annual grant by type: Honors, Premier and Priority PHP 40,000-50,000; Basic Plus PHP 20,000-30,000; Basic and SUC/LCU (private to public) PHP 15,000-25,000; Review PHP 15,000 (PHP 20,000 for medicine or law); Lead (graduate, employed in Taguig) tiered PHP 3,000-30,000 plus thesis/dissertation bonus.",
-      "officialUrl": "https://sites.google.com/view/taguigcity/transformative/education/scholarships",
+      "officialUrl": "https://scholar.taguig.gov.ph",
       "sources": [
+        "https://scholar.taguig.gov.ph",
         "https://sites.google.com/view/taguigcity/transformative/education/scholarships",
         "https://www.taguig.com/news/applications-now-open-online-for-lani/"
       ],
-      "sourceNotes": "Eligibility and benefit tables come from a Google Sites page titled as Taguig City's scholarship page. I could not confirm it is hosted by the city itself, and its document list mentions the May 2022 elections, so it may be an older edition. The taguig.com news item (read only through search summary) confirms the LANI name, the scholartaguig.gov.ph portal and a 2025-2026 second-semester application. No income ceiling was found. Treat as medium confidence.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "The city's Taguig Scholarship Management System (scholar.taguig.gov.ph, read Dec 8, 2026) confirms the LANI name, the scholarship types and the 3-year residency rule, and links to the TLC Citizens Portal; it gives no dates or amounts. The other eligibility details and the benefit tables come from a Google Sites page titled as Taguig City's scholarship page. I could not confirm it is hosted by the city itself, and its document list mentions the May 2022 elections, so it may be an older edition. The taguig.com news item (read only through search summary) confirms a 2025-2026 second-semester application; the scholartaguig.gov.ph portal it named no longer opens. No income ceiling was found. Treat as medium confidence.",
+      "lastChecked": "2026-12-08",
       "verification": "unofficial",
       "application": {
         "status": "unknown",
         "opens": null,
         "deadline": null,
-        "timing": "Taguig opens online application windows per semester through scholartaguig.gov.ph (for example, for the second semester of SY 2025-2026). A third-party site reported March 31 to April 15, 2026 but this was not confirmed on an official page. Check the Taguig Scholarship Office page for the next window."
+        "timing": "Taguig opens online application windows per semester on its Taguig Scholarship Management System (scholar.taguig.gov.ph), whose Register button leads to the city's TLC Citizens Portal (tlcportal.taguig.gov.ph). The old scholartaguig.gov.ph address no longer opens. A third-party site reported March 31 to April 15, 2026 for the last window, but this was not confirmed on an official page. Check scholar.taguig.gov.ph or the Taguig Scholarship Office's Facebook page for the next window."
       },
       "rules": {
         "yearLevels": "unknown",
@@ -1387,22 +1394,22 @@ export const SCHOLARSHIP_DATA = {
       ],
       "studyIn": "philippines",
       "country": "Philippines",
-      "summary": "For incoming or current college students (1st to 4th year) with a GWA of 85% or better in 17 listed STEM and related courses at Philippine schools; gives an annual grant plus internship.",
-      "benefits": "Annual grant of up to PHP 120,000 for tuition and other fees (per the 2025 questionnaire, subject to the scholarship agreement), scholar development programs, internship with a Gokongwei Group company, possible employment with the group.",
-      "officialUrl": "https://www.gokongweibrothersfoundation.org/programs/gbf-stem-college-scholarship",
+      "summary": "For incoming or current college students (1st to 4th year) with a GWA of 85% or better in 16 listed STEM and related courses at Philippine schools; gives a yearly grant of PHP 80,000 to 120,000 plus an internship.",
+      "benefits": "A fixed yearly grant of PHP 80,000 to PHP 120,000 depending on the university, paid to the scholar's bank account until graduation as long as they meet the retention requirements each semester; leadership and upskilling programs; an internship with a Gokongwei Group company; possible employment with the group.",
+      "officialUrl": "https://gokongweibrothersfoundation.org/programs/gbf-stem-scholarship-for-excellence",
       "sources": [
         "https://form.jotform.com/250828862941062",
         "https://form.jotform.com/260333562155452",
-        "https://www.gokongweibrothersfoundation.org/programs/gbf-stem-college-scholarship"
+        "https://gokongweibrothersfoundation.org/programs/gbf-stem-scholarship-for-excellence"
       ],
-      "sourceNotes": "Rules come from GBF's official eligibility questionnaire for the AY 2025-2026 round. The AY 2026-2027 questionnaire now only shows a 'closed' notice, so the course list, grade rule and amount may change for the next round. The official GBF program page is only a listing without rules.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "Courses, grade, grant and selection for AY 2026-2027 come from GBF's program page (read Dec 8, 2026). The return of service, the recommender and the document rules come from GBF's official eligibility questionnaire for the AY 2025-2026 round; the AY 2026-2027 questionnaire now only shows a 'closed' notice.",
+      "lastChecked": "2026-12-08",
       "verification": "official",
       "application": {
         "status": "closed",
         "opens": null,
-        "deadline": null,
-        "timing": "The AY 2026-2027 application is closed as of the official form. No next-round date was published; the 2025-2026 and 2026-2027 rounds were advertised around the first half of the year, so check the GBF site and Facebook page."
+        "deadline": "2026-05-30",
+        "timing": "The AY 2026-2027 round closed May 30, 2026. No next-round date is published yet; check the GBF site and Facebook page."
       },
       "rules": {
         "yearLevels": [
@@ -1417,7 +1424,8 @@ export const SCHOLARSHIP_DATA = {
           "engineering",
           "it-computing",
           "natural-sciences-math",
-          "health-nursing"
+          "health-nursing",
+          "agriculture-fisheries-forestry"
         ],
         "grade": {
           "scale": "percent",
@@ -1432,9 +1440,9 @@ export const SCHOLARSHIP_DATA = {
         "otherScholarship": "unknown"
       },
       "ruleText": {
-        "yearLevels": "Incoming or continuing college students, 1st to 4th year in the round (so Grade 12 graduates up to 3rd-year students when applying).",
+        "yearLevels": "Incoming or continuing college students, 1st to 4th year in the round (so Grade 12 graduates up to 3rd-year students when applying). The accepted year levels vary by course.",
         "schoolTypes": "Must be enrolled or planning to enroll in a Philippine university or college; no public/private rule stated.",
-        "fields": "BS Accountancy, Aeronautical Engineering, Aircraft Maintenance Technology, Avionics Technology, Chemical Engineering, Chemistry, Civil Engineering, Computer Science, Electrical Engineering, Food Technology, Industrial Engineering, Information Technology, Mechanical Engineering, Nursing, Pharmacy, Radiological Technology, Statistics (list from the 2025-2026 round).",
+        "fields": "BS Accountancy, Animal Science, Avionics Technology, Aircraft Maintenance Technology, Chemical Engineering, Chemistry, Civil Engineering, Computer Science, Data Science, Electrical Engineering, Industrial Engineering, Information Technology, Mechanical Engineering, Pharmacy, Radiologic Technology, and Doctor of Veterinary Medicine (list for AY 2026-2027).",
         "grade": "GWA of at least 2.0 or 85%; no failed, dropped or incomplete subjects in college or high school.",
         "incomeMaxAnnual": "Proof of household income is required but no income ceiling was published in the questionnaire."
       },
@@ -1442,7 +1450,9 @@ export const SCHOLARSHIP_DATA = {
         "Agree to return of service: work with a Gokongwei Group partner business unit for 1 year per year of scholarship, up to 2 years (first bachelor's degree only)",
         "No failed, dropped or incomplete subjects in college or high school",
         "Recommender (guidance counselor, adviser, professor, principal, school head or college dean, not a relative) must send an email recommendation",
-        "Proof of billing dated within the application year"
+        "Proof of billing dated within the application year",
+        "Show financial need, good moral standing and active extracurricular involvement",
+        "Qualified applicants take a live online exam and a panel interview"
       ],
       "priorityGroups": [],
       "documents": [
@@ -1454,7 +1464,7 @@ export const SCHOLARSHIP_DATA = {
         "recommendation-letter"
       ],
       "documentNotes": "Incoming students: Grade 12 report card and admission or application proof. Continuing students: 1st-term grades and registration form. Income proof can be ITR, certificate of employment, OFW contract or pension proof. Plus a proof of billing.",
-      "notes": "Return service applies. Check the current round's list of courses because it can change yearly."
+      "notes": "Formerly called the GBF-Gokongwei Group STEM Scholarship for Excellence. Return service applies. Check the current round's list of courses because it can change yearly."
     },
     {
       "id": "ictsi-foundation-plm-college-scholarship",
@@ -1542,25 +1552,29 @@ export const SCHOLARSHIP_DATA = {
       ],
       "studyIn": "philippines",
       "country": "Philippines",
-      "summary": "For financially needy Filipinos admitted to PNU, UP Diliman or PUP in listed education, engineering, business and accountancy courses; covers full tuition and allowances plus a leadership and mentorship program.",
-      "benefits": "Full tuition and fees for the standard length of the course (other scholarships may offset fees), PHP 3,000 monthly allowance, PHP 2,000 annual book allowance, PHP 1,500 annual uniform allowance, PHP 3,000 additional professional development allowance, help with board exam review, PHINMA Leadership and Mentorship Program.",
-      "officialUrl": "https://sites.google.com/phinma.com.ph/phinma-foundation/about-pns",
+      "summary": "For Filipinos from needy families (yearly income up to PHP 300,000) at five partner schools (PNU Manila, UP Diliman, PUP Sta. Mesa, PHINMA University of Pangasinan and TUP Manila) in listed education, engineering and accountancy courses; covers full tuition, allowances and a leadership and mentorship program.",
+      "benefits": "Full tuition and fees for the standard length of the course (other scholarships may offset fees), PHP 3,000 monthly allowance, PHP 2,000 yearly book allowance, PHP 1,500 yearly uniform allowance, PHP 3,000 professional development allowance, help with graduation fees and board exam review, cash incentives for Latin honors graduates and first-time board passers and placers, and the PHINMA Leadership and Mentorship Program.",
+      "officialUrl": "https://www.phinmafoundation.org/phinma-national-scholarship/",
       "sources": [
-        "https://sites.google.com/phinma.com.ph/phinma-foundation/about-pns"
+        "https://www.phinmafoundation.org/phinma-national-scholarship/"
       ],
-      "sourceNotes": "From the PHINMA Foundation's own About PNS page, which gives no dates, grade cutoff or income ceiling. Contact: pns@phinmafoundation.org, 02.8870.0100.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "From the PHINMA Foundation's PNS page (read Dec 8, 2026). It gives no application period or grade cutoff, and its application form link is still labeled 2025. Contact: 02 8870 0100.",
+      "lastChecked": "2026-12-08",
       "verification": "official",
       "application": {
         "status": "unknown",
         "opens": null,
         "deadline": null,
-        "timing": "The page does not publish an application period. Contact the PHINMA Foundation for the next round."
+        "timing": "The page doesn't publish an application period, and its application form is still labeled 2025. Contact the PHINMA Foundation for the next round."
       },
       "rules": {
-        "yearLevels": "unknown",
+        "yearLevels": [
+          "grade-12",
+          "1st"
+        ],
         "schoolTypes": [
-          "public"
+          "public",
+          "private"
         ],
         "fields": [
           "education",
@@ -1568,7 +1582,7 @@ export const SCHOLARSHIP_DATA = {
           "business-accountancy"
         ],
         "grade": "unknown",
-        "incomeMaxAnnual": "unknown",
+        "incomeMaxAnnual": 300000,
         "residence": "unknown",
         "citizenship": [
           "filipino"
@@ -1579,31 +1593,37 @@ export const SCHOLARSHIP_DATA = {
         "otherScholarship": "unknown",
         "schools": {
           "names": [
-            "Philippine Normal University",
+            "Philippine Normal University Manila",
             "UP Diliman",
-            "Polytechnic University of the Philippines"
+            "Polytechnic University of the Philippines Sta. Mesa",
+            "PHINMA University of Pangasinan",
+            "Technological University of the Philippines Manila"
           ]
         }
       },
       "ruleText": {
-        "schoolTypes": "Only at three partner state universities: Philippine Normal University, University of the Philippines Diliman, Polytechnic University of the Philippines.",
-        "fields": "PNU: education degrees specializing in English, Filipino, Mathematics, Science, Social Science, Early Childhood, or Information Technology Education. UP Diliman: Electrical, Mechanical, Civil, Industrial, or Electronics and Communications Engineering, and Business Administration and Accountancy. PUP: BS Accountancy.",
+        "yearLevels": "Incoming 1st-year students for the education courses at PNU Manila and PHINMA University of Pangasinan; incoming 2nd-year students for UP Diliman, PUP Sta. Mesa, TUP Manila and PHINMA University of Pangasinan's engineering courses.",
+        "schoolTypes": "Only at five partner schools: Philippine Normal University Manila, University of the Philippines Diliman, Polytechnic University of the Philippines Sta. Mesa, PHINMA University of Pangasinan (private) and Technological University of the Philippines Manila.",
+        "fields": "PNU Manila: education, specializing in English, Filipino, Mathematics, Science, Social Science, Early Childhood or Information Technology Education. UP Diliman: Electrical, Mechanical, Civil, Industrial, or Electronics and Communications Engineering. PUP Sta. Mesa: BS Accountancy. PHINMA University of Pangasinan: Elementary or Secondary Education, or Civil, Electrical or Mechanical Engineering. TUP Manila: Civil, Electrical, Electronics or Mechanical Engineering.",
         "citizenship": "Must be a Filipino citizen.",
-        "incomeMaxAnnual": "Financial need must be shown with supporting documents; no income ceiling published."
+        "incomeMaxAnnual": "From a needy family with a yearly gross income of not more than PHP 300,000, shown with supporting documents."
       },
       "otherRequirements": [
-        "Must be accepted to PNU, UP Diliman or PUP in one of the listed courses",
-        "Must show financial need with supporting documents",
-        "No immediate relative currently in PNS and not a PNS alumnus",
+        "Must be accepted and enrolled at one of the five partner schools in a listed course",
+        "Show leadership potential and interest in nation-building",
+        "No immediate relative currently in PNS, and not a PNS alumnus",
+        "Two recommendation forms from a teacher, school official or community leader",
         "Must pass the selection process"
       ],
       "priorityGroups": [],
       "documents": [
         "application-form",
-        "income-proof"
+        "grades-report",
+        "income-proof",
+        "recommendation-letter"
       ],
-      "documentNotes": "Full document list not published on the page; financial-need documents required.",
-      "notes": "Year level when applying is not stated (the page says 'accepted to', which suggests incoming students, but this was not confirmed)."
+      "documentNotes": "First-year applicants: senior high transcript or Grade 11 and 12 report cards. Second-year applicants: a true copy of first-year grades. Any two proofs of income (ITR, payslips, certificate of non-filing or utility bills). Two recommendation forms, which the recommenders email to pfi@phinma.com.ph.",
+      "notes": "The application form linked on the page is still labeled 2025, so ask the PHINMA Foundation (02 8870 0100) about the next round before applying."
     },
     {
       "id": "sm-foundation-college-scholarship",
@@ -1805,20 +1825,21 @@ export const SCHOLARSHIP_DATA = {
       "country": "South Korea",
       "summary": "Korean government scholarship for foreign high school graduates to take a bachelor's degree in Korea, including a Korean language year.",
       "benefits": "Reported: tuition, Korean language program fees, round-trip airfare, monthly allowance (about 13.56 million won per year during language program and 14.4 million won per year during degree, covering living, housing, insurance and settlement).",
-      "officialUrl": "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761065",
+      "officialUrl": "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761105",
       "sources": [
+        "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761105",
         "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761065",
         "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761070",
         "https://www.koreajoongangdaily.com/korea/gksu-2027-what-international-students-need-to-know-before-applying/12878569"
       ],
-      "sourceNotes": "Embassy pages read were for the earlier cycle (Philippine embassy track applications ran in autumn 2025 and one notice said Oct 6-17); the 2027 Philippine embassy notice was not found. Age, benefits, slots and exclusions for 2027 come from a Korea JoongAng Daily article, not the guidelines themselves. The embassy page mentions a 'temporary suspension' notice for one application; confirm status.",
-      "lastChecked": "2026-12-07",
+      "sourceNotes": "The embassy-track dates and the quota come from the embassy's 2027 GKS-U notice (posted Sept 15, 2026); its guidelines PDF was not read. Age, benefits and exclusions for 2027 come from a Korea JoongAng Daily article, not the guidelines themselves. The embassy page mentions a 'temporary suspension' notice for one application; confirm status.",
+      "lastChecked": "2026-12-08",
       "verification": "news",
       "application": {
-        "status": "unknown",
-        "opens": null,
-        "deadline": null,
-        "timing": "The 2027 embassy track opened in mid-September 2026 (news), with final university choice by 29 Dec and results 7 Jan 2027, so the Philippine embassy window has almost certainly closed. The earlier-cycle Philippine embassy window was in September/October. The separate university track is run by Korean universities with their own deadlines (through November). Next cycle expected around September 2027."
+        "status": "closed",
+        "opens": "2026-09-15",
+        "deadline": "2026-09-30",
+        "timing": "The 2027 embassy track took applications online, through a Study in Korea account, from Sept 15 to 30, 2026. It interviewed shortlisted applicants on Oct 15 and named its successful candidates on Oct 16, 2026; NIIED's final results are expected Jan 7, 2027 (news). The separate university track is run by Korean universities with their own deadlines. The next embassy round is expected around September 2027."
       },
       "rules": {
         "yearLevels": [
@@ -1840,7 +1861,7 @@ export const SCHOLARSHIP_DATA = {
       "ruleText": {
         "yearLevels": "Must have graduated or be expected to graduate from high school; current bachelor's holders generally cannot apply.",
         "grade": "Philippine embassy page and news article give no minimum; the guidelines were not read.",
-        "citizenship": "Philippines has a quota on the embassy track (the embassy page lists one General and one Regional GKS slot). Applicant and parents must not hold Korean citizenship.",
+        "citizenship": "Philippines has a quota on the embassy track: the 2027 notice lists one General and two Regional GKS places. Applicant and parents must not hold Korean citizenship.",
         "maxAge": "Reported as under 25, meaning born after 1 March 2002 for the 2027 intake; 24 is used."
       },
       "otherRequirements": [

@@ -1,0 +1,134 @@
+{
+  "group": "national-government",
+  "checked": "2026-12-08",
+  "events": [
+    {
+      "id": "dost-sei-jlss-exam-2027",
+      "title": "DOST-SEI Junior Level Science Scholarship (JLSS) National Qualifying Exam",
+      "kind": "exam-day",
+      "scholarships": [
+        "dost-sei-jlss"
+      ],
+      "organizer": "DOST Science Education Institute (DOST-SEI)",
+      "organizerType": "national-government",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 7,
+        "usually": "Held on Sundays between late June and mid-August, with a July date every year: July 28, 2024 (101 test centers); July 27 and August 10, 2025 (104 centers); June 28 and July 5, 2026 (109 centers). In 2026 applications ran from April to May 15."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": true,
+        "province": null,
+        "city": null,
+        "venue": null
+      },
+      "cost": null,
+      "registration": {
+        "url": "https://jlss.science-scholarships.ph",
+        "closes": null,
+        "note": "Only applicants who register and complete the online application during the 2027 call can take the exam. The 2027 call is not announced yet; in 2026 it ran from April to May 15."
+      },
+      "summary": "Nationwide qualifying exam at DOST-SEI testing centers for incoming third-year college students in priority science and technology programs. It is only for applicants already in the process, who completed their JLSS application during the call.",
+      "officialUrl": "https://jlss.science-scholarships.ph",
+      "sources": [
+        "https://www.sei.dost.gov.ph/sei-today/articles/2026-JUNIOR-LEVEL-SCIENCE-SCHOLARSHIP-OFFICIAL-LIST-OF-QUALIFIERS",
+        "https://science-scholarships.ph",
+        "https://tribune.net.ph/2026/06/29/1296-scholarship-hopefuls-take-dost-jlss-exam-in-central-luzon",
+        "https://citcs.uc-bcf.edu.ph/2026/05/05/uc-holds-dost-sei-jlss-orientation-for-incoming-3rd-year-students/",
+        "https://www.thesummitexpress.com/2025/11/dost-sei-releases-2025-jlss-results-junior-level-science-scholarship.html",
+        "https://j24.pages.dev",
+        "https://region6.dost.gov.ph/2024/09/03/dost-scholars-facilitate-online-review-for-2024-jlss-aspirants/"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "official",
+      "notes": "DOST-SEI posts the call and exam schedule on science-scholarships.ph; on 2026-12-08 it still showed the 2026 timeline (applications from April, last day in May, exam in June). The 2026 exam had a second date, July 5, which IskoMatch's data does not list. Results came out September 17, 2026 (October 31 in 2025). The 2025 dates come from news coverage of DOST-SEI's results; j24.pages.dev is DOST-SEI's 2024 qualifiers announcement page."
+    },
+    {
+      "id": "dost-sei-jlss-campus-info-sessions-2027",
+      "title": "JLSS information sessions at universities during the application period",
+      "kind": "info-session",
+      "scholarships": [
+        "dost-sei-jlss"
+      ],
+      "organizer": "DOST regional and provincial offices with partner universities",
+      "organizerType": "national-government",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 5,
+        "usually": "Held in early May while JLSS applications are open: EVSU and DOST at the EVSU Auditorium on May 6, 2025; a DOST-SEI JLSS campaign at Guimaras State University reported on May 7, 2025; a JLSS orientation for incoming third-year students at the University of the Cordilleras (Baguio City) on May 7, 2026."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": true,
+        "province": null,
+        "city": null,
+        "venue": null
+      },
+      "cost": null,
+      "registration": null,
+      "summary": "DOST offices and universities explain JLSS benefits, eligibility and the online application to second-year students in priority science and technology programs. Each school sets its own date, so students should ask their college's scholarship office or the DOST provincial office.",
+      "officialUrl": "https://jlss.science-scholarships.ph",
+      "sources": [
+        "https://www.evsu.edu.ph/?p=21908",
+        "https://www.gsu.edu.ph/?p=11122",
+        "https://citcs.uc-bcf.edu.ph/2026/05/05/uc-holds-dost-sei-jlss-orientation-for-incoming-3rd-year-students/",
+        "https://science-scholarships.ph"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "official",
+      "notes": "A series of separate school-level sessions, not one national event. The sessions found were for each school's own students. No 2027 session is announced yet."
+    }
+  ],
+  "leads": [
+    {
+      "scholarships": [
+        "owwa-edsp"
+      ],
+      "what": "EDSP Category 1 qualifying exam for SY 2027-2028. OWWA's portal says incoming freshmen are selected through the DOST national examinations (top 1,000 qualifiers). Applications opened in September 2026 and the EDSP Category 1 and CMWSP deadline was extended to September 24, 2026. The DOST-SEI exam for 2027 scholarships was held November 14-15, 2026, but no source says whether EDSP applicants took it or will sit a separate OWWA-DOST-SEI exam, as on March 11-12, 2023.",
+      "url": "https://scholarship.owwa.gov.ph/",
+      "why": "No exam date found, and the exam month has changed every cycle: March 11-12, 2023 (separate OWWA-DOST-SEI exam); April 5-6, 2025 and February 21-22 plus March 7-8, 2026 (the DOST-SEI exam days). OWWA Regional Welfare Offices post exam notices on Facebook."
+    },
+    {
+      "scholarships": [
+        "dost-sei-undergraduate-merit-ra7687"
+      ],
+      "what": "Orientation on scholarship policies, benefits and obligations for 2027 undergraduate qualifiers and their parents or guardians, run with DOST regional offices after results (expected around March 2027). After the May 30, 2026 results, DOST-SEI said all qualifiers would be invited to such an orientation and would receive Notices of Award.",
+      "url": "https://tribune.net.ph/2026/05/30/luzon-tops-dost-scholarship-qualifiers",
+      "why": "No date; only for qualifiers; the month is unclear because results move from May-June to about March now that the exam moved to November."
+    },
+    {
+      "scholarships": [
+        "ched-bagong-pilipinas-merit-scholarship",
+        "ched-merit-scholarship-cmsp"
+      ],
+      "what": "Orientation and Notice of Award or contract signing for new AY 2026-2027 BPMSP and CMSP grantees, run by each CHED Regional Office. CHED RO1 held one for more than 211 BPMSP and 311 AHEAD grantees on November 20, 2026 at Lyceum-Northwestern University, Dagupan City. Earlier CMSP new-scholar orientations were held in February 2025 (CHED RO XI, virtual) and on October 15, 2025 (CHED Caraga, Zoom), so some regions may hold theirs between December 2026 and March 2027.",
+      "url": "https://lyceum.edu.ph/ched-ro1-to-conduct-bpmsp-and-ahead-scholarship-orientation-at-l-nu/",
+      "why": "No dates for other regions; only for students already awarded, who are notified directly; regional offices mostly announce these on Facebook."
+    },
+    {
+      "scholarships": [
+        "free-tuition-ra-10931",
+        "unifast-tertiary-education-subsidy"
+      ],
+      "what": "CHED-UniFAST Project PEPA (Patuloy na Edukasyon, Patuloy na Pag-Ahon) caravans for graduating 4Ps senior high school students and their parents, covering free higher education, TES, CHED scholarships and TESDA programs. 2026 sessions included Agusan National High School, Butuan City (March 16, 2026) and a Zoom caravan for Caraga Grade 12 students (March 23, 2026); CHED Caraga said 4Ps beneficiaries get priority TES slots from AY 2026-2027.",
+      "url": "https://unifast.gov.ph/pepa.html",
+      "why": "Official program page, but no 2027 schedule; 2026 was the first year, so March-April is not yet a proven pattern."
+    },
+    {
+      "scholarships": [
+        "dost-sei-jlss"
+      ],
+      "what": "Peer-led JLSS review sessions by DOST scholars in Western Visayas, published by DOST Region VI: Project LEADS by the DOST Scholars' Association Region VI, June 28 to July 15, 2024 (exam July 28, 2024); an online JLSS review by DOST SA-Capiz in July 2025.",
+      "url": "https://region6.dost.gov.ph/2024/09/03/dost-scholars-facilitate-online-review-for-2024-jlss-aspirants/",
+      "why": "No 2026 or 2027 edition found and a different scholar group ran it each year; the 2025 page (https://region6.dost.gov.ph/2025/07/29/capiz-dost-scholars-lead-jlss-review-effort/) would not load for checking."
+    }
+  ],
+  "notes": "No confirmed event between 2026-12-08 and 2027-07-31 was found for any of the nine programs. This cycle's big national exam, the DOST-SEI undergraduate exam (November 14-15, 2026, confirmed on science-scholarships.ph), has already happened, and the 2027 JLSS, BPMSP and CMSP calls are not out yet. Data updates: (1) OWWA EDSP took SY 2027-2028 applications in September 2026 (EDSP Category 1 and CMWSP extended to September 24, 2026, per The Global Filipino Magazine, September 21, 2026: https://theglobalfilipinomagazine.com/scholarship-deadline-extended-for-ofw-dependents-with-up-to-p60000-aid/), which replaces the 'last dated window Nov 10-28, 2025'. (2) The 2026 JLSS exam had two dates, June 28 and July 5. (3) The BPMSP portal shows no dates and no AY 2027-2028 call. (4) DA ACEF-GIAHEP: the newest call on acef.da.gov.ph is for AY 2024-2025, and its October 7-10, 2026 grantees summit was only for current grantees; search results show CHED RO1 info caravans with the Philippine Coconut Authority in July-August 2026 that covered ACEF, CMSP, BPMSP and TES, not checked page by page because the site would not load. (5) TES orientations are run by each school (for example NEUST on October 15, 2026); none scheduled were found. (6) Nothing new for Iskolar ng LANDBANK. Limits: owwa.gov.ph, car.dost.gov.ph and region4a.dost.gov.ph refused automated reading; pia.gov.ph and ched.gov.ph showed a Cloudflare check, which was left alone; region6.dost.gov.ph and region1.ched.gov.ph stopped loading; the search budget ran out before a last sweep for school- and LGU-run sessions in early 2027. Recheck from February to April 2027, when the JLSS, BPMSP and CMSP calls usually open."
+}

@@ -1,0 +1,54 @@
+// IskoMatch on Cloudflare: one Worker serves site/ and IskoMatch's free AI chats.
+// See README.md, "Free AI chats".
+//
+// Settings only. The Otari key is a secret, never in this file: on Cloudflare, add it as
+// OTARI_API_KEY under Settings → Variables and Secrets; on this computer, put it in .env
+// (see .env.example), which git ignores.
+{
+  "name": "iskomatch",
+  "main": "server/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    // Only the free-chat server runs code. Every other path is a file of site/, served
+    // with the headers in site/_headers.
+    "run_worker_first": ["/llm/*"]
+  },
+  // One Durable Object counts today's free calls (server/allowance.js).
+  "durable_objects": {
+    "bindings": [{ "name": "ALLOWANCE", "class_name": "Allowance" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Allowance"] }],
+  "vars": {
+    // "on" or "off". When off, visitors can still use their own key.
+    "FREE_CHATS": "on",
+    // Otari's API for a US key. A key from Otari's EU region needs
+    // https://eu.api.otari.ai/api/v1 instead.
+    "OTARI_API": "https://api.otari.ai/api/v1",
+    // The longest reply one model call may write, in tokens. The runtime sets none.
+    "MAX_TOKENS": 4096,
+    // The largest call the page may send, in bytes: a long chat with its tool results.
+    // The longest real call measured was 57 KB. At this size, one call costs at most about
+    // $0.007 at today's prices.
+    "MAX_REQUEST_BYTES": 200000,
+    // Model calls a day for one visitor (one internet address) and for the whole site.
+    // One question takes 2 to 4 calls, as the assistant uses its tools, so 75 calls are
+    // about 25 questions. Calls cost about $0.0005 each when measured in December 2026, so
+    // the site's 200 are about $0.10 a day. The day starts at midnight in the Philippines.
+    "VISITOR_CALLS_PER_DAY": 75,
+    "SITE_CALLS_PER_DAY": 200,
+    // Other pages whose free chats this server pays for, separated by commas: IskoMatch
+    // Events (events/wrangler.jsonc). Its visitors share the allowances above. npm run
+    // server gives the address on this computer instead.
+    "OTHER_PAGES": "https://iskomatch-events.rodmina-ibe.workers.dev"
+  },
+  // Logs keep only the server's own lines: status codes and sizes. Cloudflare's automatic
+  // line for each request, and its traces, are off, so no visitor's address or location
+  // is logged.
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "invocation_logs": false },
+    "traces": { "enabled": false }
+  }
+}

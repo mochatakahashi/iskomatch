@@ -162,7 +162,8 @@ export class Plan {
    * :param today: Today's date, such as "2026-12-07".
    * :param ready: Map of the document ids the student ticked as ready to the date they
    *   ticked each, or null when that date is unknown.
-   * :return: {programs, documents, dates, undated, cautions}. Cautions are
+   * :return: {programs, documents, dates, undated, cautions}. Each program lists the ids
+   *   of its own documents; documents lists each one once. Cautions are
    *   {student, assistant} pairs; nothing else holds the student's private answers.
    */
   static build(ids, catalog, results, guide, today, ready = new Map()) {
@@ -186,6 +187,7 @@ export class Plan {
         documentNotes: record.documentNotes || "",
         officialUrl: record.officialUrl,
         hasDocumentList: (record.documents || []).length > 0,
+        documents: record.documents || [],
       });
       for (const documentId of record.documents || []) {
         if (!needs.has(documentId)) {

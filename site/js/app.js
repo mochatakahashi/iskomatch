@@ -10,6 +10,7 @@
 // Nothing here sends anything anywhere. The envelope and the ticked documents are kept
 // in this browser's storage; the answers are not kept at all. Report a mistake only opens
 // a new GitHub issue with the report filled in, and the student sends it there.
+import { AssistantPanel } from "./assistant-panel.js";
 import { AssistantView } from "./assistant-view.js";
 import { Eligibility, Places } from "./eligibility.js";
 import { Grades } from "./grades.js";
@@ -336,9 +337,10 @@ export class IskoPage {
   static MAX_INCOME = 100000000;
 
   /**
-   * The parts of the page the tab bar links to, by element id.
+   * The parts of the page the tab bar links to, by element id. Its Ask tab opens the
+   * assistant's panel instead.
    */
-  static SECTIONS = ["finder", "matches", "envelope", "assistant"];
+  static SECTIONS = ["finder", "matches", "envelope"];
 
   /**
    * :param doc: The page's document.
@@ -359,8 +361,15 @@ export class IskoPage {
     // again, and the form's elements on the page now.
     this.reports = new Map();
     this.reportForms = new Map();
-    // The documents on the envelope's checklist, for its ring.
+    // The documents in the envelope, each once, for its ring.
     this.envelopeDocuments = [];
+    // The envelope's tick boxes by document id: a paper that several programs need shows
+    // under each of them. And each program's count line and document ids.
+    this.documentBoxes = new Map();
+    this.programParts = new Map();
+    // The program whose papers are open: its id, null once the student closed it, or
+    // undefined before they chose, when a lone program opens by itself.
+    this.openProgram = undefined;
     const saved = Storage.read();
     this.envelope = (Array.isArray(saved.envelope) ? saved.envelope : []).filter((id) => this.catalog.has(id));
     this.ready = IskoPage.readTicks(saved.ready);
@@ -425,6 +434,8 @@ export class IskoPage {
     // A browser can bring back what was typed in the search box when the page reloads.
     this.renderSearch();
     this.watchSections();
+    this.panel = new AssistantPanel(this.doc);
+    this.panel.start();
   }
 
   /**
@@ -1054,6 +1065,83 @@ export class IskoPage {
   }
 
   /**
+   * Keep what the student types in a program's report, and the issue's address with it.
+   *
+   * :param id: The program id.
+   * :param key: "problem", "correction" or "link".
+   * :param control: The control the student changed.
+   */
+  onReportInput(id, key, control) {
+    this.reports.get(id)[key] = control.value;
+    const form = this.reportForms.get(id);
+    if (form.invalid === key) {
+      this.clearReportProblem(id);
+    }
+    form.send.href = this.reportUrl(id);
+  }
+
+  /**
+   * Remember whether a program's report is open, for when the cards are drawn again.
+   *
+   * :param id: The program id.
+   * :param report: The report's details element.
+   */
+  onReportToggle(id, report) {
+    this.reports.get(id).open = report.open;
+  }
+
+  /**
+   * Check the report before GitHub opens. A report that isn't complete stays on the page,
+   * with the reason next to the answer to fix.
+   *
+   * :param id: The program id.
+   * :param event: The click on Continue on GitHub.
+   */
+  onReportSend(id, event) {
+    const problem = MistakeReport.problem(this.reports.get(id));
+    if (problem) {
+      event.preventDefault();
+      this.showReportProblem(id, problem);
+      return;
+    }
+    this.clearReportProblem(id);
+    this.reportForms.get(id).send.href = this.reportUrl(id);
+  }
+
+  /**
+   * Show why a report can't go to GitHub yet, and move focus to the answer to fix.
+   *
+   * :param id: The program id.
+   * :param problem: The {reason, field} from MistakeReport.problem().
+   */
+  showReportProblem(id, problem) {
+    const form = this.reportForms.get(id);
+    this.clearReportProblem(id);
+    form.status.textContent = problem.reason;
+    form.invalid = problem.field;
+    const control = form[problem.field];
+    control.setAttribute("aria-invalid", "true");
+    control.setAttribute("aria-describedby", problem.field === "link" ? `${form.status.id} ${form.linkHint.id}` : form.status.id);
+    control.focus();
+  }
+
+  /**
+   * Remove the message of a report that was refused. Moves no focus.
+   *
+   * :param id: The program id.
+   */
+  clearReportProblem(id) {
+    const form = this.reportForms.get(id);
+    form.status.textContent = "";
+    form.invalid = "";
+    for (const key of ["problem", "correction", "link"]) {
+      form[key].removeAttribute("aria-invalid");
+      form[key].removeAttribute("aria-describedby");
+    }
+    form.link.setAttribute("aria-describedby", form.linkHint.id);
+  }
+
+  /**
    * Show why the form was refused, next to the answer to fix.
    *
    * :param refusal: The {reason, field} from the operation.
@@ -1168,6 +1256,7 @@ export class IskoPage {
   renderGroups(search, active) {
     const today = this.today();
     this.entryButtons = new Map();
+    this.reportForms = new Map();
     let shown = 0;
     let total = 0;
     for (const [group, results] of this.byGroup()) {
@@ -1222,6 +1311,7 @@ export class IskoPage {
   renderBrowse(search, active) {
     const today = this.today();
     this.entryButtons = new Map();
+    this.reportForms = new Map();
     const found = active ? this.records.filter((record) => this.passes(record.id, search, today)) : [];
     // Programs with the words in their name first, then those open now, then by name.
     const named = new Set(found.filter((record) => ProgramSearch.inName(record, search)).map((record) => record.id));
@@ -1367,13 +1457,13 @@ export class IskoPage {
    */
   renderDetails(record, result) {
     const details = this.make("details", "entry-details");
-    details.append(this.make("summary", "", result ? "See each rule" : "See its rules"));
+    details.append(this.make("summary", "", result ? "See each rule and document" : "See its rules and documents"));
     if (result) {
       details.append(this.renderChecks(result));
     } else {
       details.append(this.make("p", "entry-fact", "Who can apply:"), this.renderRuleText(record));
     }
-    details.append(this.make("p", "entry-fact", `What you get: ${record.benefits}`));
+    details.append(this.make("p", "entry-fact", `What you get: ${record.benefits}`), ...this.renderCardDocuments(record));
     const others = record.otherRequirements || [];
     if (others.length) {
       details.append(this.make("p", "entry-fact", "Also needed:"));
@@ -1391,8 +1481,176 @@ export class IskoPage {
     link.rel = "noopener noreferrer";
     link.append(this.make("span", "visually-hidden", " (opens in a new tab)"));
     source.append(link, `. We last checked its rules on ${Dates.text(record.lastChecked)}.`);
-    details.append(source);
+    details.append(source, this.renderReport(record, details));
     return details;
+  }
+
+  /**
+   * The papers one program asks for, on its card: its own list, saying which papers only
+   * some students need, then what its official list says. The envelope shows the same
+   * papers again, program by program, with boxes to tick.
+   *
+   * :param record: The scholarship record.
+   * :return: The nodes to add to the card's rules.
+   */
+  renderCardDocuments(record) {
+    const nodes = [this.make("p", "entry-fact", "Documents it asks for:")];
+    const ids = IskoPage.documentOrder(record.documents || []);
+    if (ids.length) {
+      const list = this.make("ul", "entry-list");
+      for (const id of ids) {
+        const group = IskoPage.onlyForGroup(id);
+        list.append(this.make("li", "", group ? `${this.documentName(id)}, only for ${group.short}` : this.documentName(id)));
+      }
+      nodes.push(list);
+    } else {
+      nodes.push(this.make("p", "entry-note", "We have no document list for this one: see its official page."));
+    }
+    if (record.documentNotes) {
+      nodes.push(this.make("p", "entry-note", record.documentNotes));
+    }
+    return nodes;
+  }
+
+  /**
+   * Put document ids in the order the page lists them: papers every student needs first,
+   * then those only some groups need, each in the document guide's order.
+   *
+   * :param ids: Document ids.
+   * :return: A sorted copy.
+   */
+  static documentOrder(ids) {
+    const rank = (id) => Taxonomy.DOCUMENTS.indexOf(id) + (IskoPage.onlyForGroup(id) ? Taxonomy.DOCUMENTS.length : 0);
+    return [...ids].sort((a, b) => rank(a) - rank(b));
+  }
+
+  /**
+   * :param id: A document id.
+   * :return: The group from Taxonomy.GROUPS that the document is only for, or undefined
+   *   when every student may need it.
+   */
+  static onlyForGroup(id) {
+    const group = (DOCUMENT_GUIDE.documents[id] || {}).onlyFor;
+    return group ? Taxonomy.GROUPS.find((item) => item.id === group) : undefined;
+  }
+
+  /**
+   * The Report a mistake link under a program's rules, and the small form it opens. The
+   * form keeps what the student typed when the cards are drawn again.
+   *
+   * :param record: The scholarship record.
+   * :param details: The card's rules, which open too when the report is open.
+   * :return: The report's details element.
+   */
+  renderReport(record, details) {
+    const id = record.id;
+    if (!this.reports.has(id)) {
+      this.reports.set(id, MistakeReport.empty());
+    }
+    const draft = this.reports.get(id);
+    const base = `report-${id}`;
+    const report = this.make("details", "entry-report");
+    const summary = this.make("summary", "", "Something wrong here? ");
+    summary.append(this.make("span", "entry-report-link", "Report a mistake"));
+    const title = this.make("p", "report-title", `Report a mistake in ${record.name}`);
+    title.id = `${base}-title`;
+    const problem = this.make("select", "");
+    problem.id = `${base}-problem`;
+    problem.replaceChildren(...MistakeReport.PROBLEMS.map((item) => new Option(item.label, item.id)));
+    problem.value = draft.problem;
+    const correction = this.make("textarea", "");
+    correction.id = `${base}-correction`;
+    correction.rows = 3;
+    correction.maxLength = MistakeReport.MAX_CORRECTION;
+    correction.placeholder = "The deadline is now March 15, 2027.";
+    correction.value = draft.correction;
+    const link = this.make("input", "");
+    link.id = `${base}-link`;
+    link.type = "url";
+    link.maxLength = MistakeReport.MAX_LINK;
+    link.autocomplete = "off";
+    link.placeholder = "https://";
+    link.value = draft.link;
+    const linkHint = this.make("p", "hint", "Link the provider's official page or post.");
+    linkHint.id = `${base}-link-hint`;
+    link.setAttribute("aria-describedby", linkHint.id);
+    const status = this.make("p", "form-status report-status");
+    status.id = `${base}-status`;
+    status.setAttribute("role", "alert");
+    const send = this.make("a", "button report-send", "Continue on GitHub");
+    send.append(this.make("span", "visually-hidden", " (opens in a new tab)"));
+    send.target = "_blank";
+    send.rel = "noopener noreferrer";
+    send.href = MistakeReport.issueUrl(record, draft, (document) => this.documentName(document));
+    const label = (control, text) => {
+      const element = this.make("label", "", text);
+      element.htmlFor = control.id;
+      return element;
+    };
+    const form = this.make("div", "report-form");
+    form.setAttribute("role", "group");
+    form.setAttribute("aria-labelledby", title.id);
+    form.append(
+      title,
+      label(problem, "What's wrong?"),
+      problem,
+      label(correction, "What should it say?"),
+      correction,
+      label(link, "Where did you see it?"),
+      link,
+      linkHint,
+      this.make("p", "hint report-privacy", "Your report will be public on GitHub. Leave out your name, grades and contact details. Nothing from your answers is included."),
+      status,
+      send,
+      this.make("p", "hint", "GitHub opens in a new tab with your report filled in. To send it, you need a free GitHub account."),
+    );
+    report.append(summary, form);
+    report.open = draft.open;
+    if (draft.open) {
+      details.open = true;
+    }
+    problem.addEventListener("change", this.onReportInput.bind(this, id, "problem", problem));
+    correction.addEventListener("input", this.onReportInput.bind(this, id, "correction", correction));
+    link.addEventListener("input", this.onReportInput.bind(this, id, "link", link));
+    report.addEventListener("toggle", this.onReportToggle.bind(this, id, report));
+    send.addEventListener("click", this.onReportSend.bind(this, id));
+    this.reportForms.set(id, {
+      details: details,
+      report: report,
+      problem: problem,
+      correction: correction,
+      link: link,
+      linkHint: linkHint,
+      status: status,
+      send: send,
+      invalid: "",
+    });
+    return report;
+  }
+
+  /**
+   * Put a report the assistant filled in into the program's form on the page, and open it.
+   *
+   * :param id: The program id.
+   */
+  fillReport(id) {
+    const form = this.reportForms.get(id);
+    const report = this.reports.get(id);
+    form.problem.value = report.problem;
+    form.correction.value = report.correction;
+    form.link.value = report.link;
+    form.details.open = true;
+    form.report.open = true;
+    this.clearReportProblem(id);
+    form.send.href = this.reportUrl(id);
+  }
+
+  /**
+   * :param id: The program id.
+   * :return: The address of the GitHub issue with the program's report filled in.
+   */
+  reportUrl(id) {
+    return MistakeReport.issueUrl(this.catalog.get(id), this.reports.get(id), (document) => this.documentName(document));
   }
 
   /**
@@ -1567,7 +1825,7 @@ export class IskoPage {
   }
 
   /**
-   * Show the envelope: its programs, documents, dates and cautions.
+   * Show the envelope: each program with its own documents, then the dates and cautions.
    */
   renderEnvelope() {
     const count = this.envelope.length;
@@ -1583,37 +1841,25 @@ export class IskoPage {
     } else {
       this.el("tab-envelope").removeAttribute("aria-label");
     }
+    this.documentBoxes = new Map();
+    this.programParts = new Map();
     if (!count) {
       this.envelopeDocuments = [];
+      // The next first program opens by itself again.
+      this.openProgram = undefined;
       return;
     }
     const reminder = this.reminder();
     this.el("envelope-reminder").textContent = reminder;
     this.el("envelope-reminder").hidden = !reminder;
     const plan = this.plan();
-    const titles = new Map(Taxonomy.RESULT_GROUPS.map((group) => [group.id, group.title]));
-    this.el("envelope-programs").replaceChildren(...plan.programs.map((program) => {
-      const item = this.make("li", "envelope-program");
-      item.append(
-        this.make("strong", "", program.name),
-        this.make("span", `mini-stamp mini-${program.group || "none"}`, program.group ? titles.get(program.group) : "Not checked yet"),
-        this.make("span", "envelope-when", program.application.text),
-      );
-      if (program.documentNotes) {
-        item.append(this.make("small", "envelope-note", program.documentNotes));
-      }
-      if (!program.hasDocumentList) {
-        item.append(this.make("small", "envelope-note", "We have no document list for this one: see its official page."));
-      }
-      const button = this.make("button", "envelope-remove", "Take out");
-      button.type = "button";
-      button.setAttribute("aria-label", `Take ${program.name} out of the envelope`);
-      button.addEventListener("click", this.onEnvelopeButton.bind(this, program.id));
-      item.append(button);
-      return item;
-    }));
     this.envelopeDocuments = plan.documents;
-    this.el("envelope-documents").replaceChildren(...plan.documents.map((document) => this.renderDocument(document)));
+    if (this.openProgram && !this.envelope.includes(this.openProgram)) {
+      this.openProgram = null;
+    }
+    const open = this.openProgram === undefined && count === 1 ? this.envelope[0] : this.openProgram;
+    const titles = new Map(Taxonomy.RESULT_GROUPS.map((group) => [group.id, group.title]));
+    this.el("envelope-programs").replaceChildren(...plan.programs.map((program) => this.renderProgram(program, plan.documents, titles, program.id === open)));
     this.renderReadiness();
     this.el("envelope-dates").replaceChildren(...this.renderDates(plan.dates));
     this.el("envelope-dates-block").hidden = plan.dates.length === 0;
@@ -1624,21 +1870,113 @@ export class IskoPage {
   }
 
   /**
-   * Fill the ring with the share of documents ready. A document only some students need,
-   * such as a PWD ID, counts once it's ticked or once the student's answers say they're in
-   * that group.
+   * One program in the envelope: a row that opens to the papers it asks for. Opening one
+   * closes the others, so the envelope stays short.
+   *
+   * :param program: The program from the plan.
+   * :param documents: The plan's documents, each once, in the order the page lists them.
+   * :param titles: Map of result group id to its title.
+   * :param open: Whether its papers start open.
+   * :return: The list item.
+   */
+  renderProgram(program, documents, titles, open) {
+    const item = this.make("li", "envelope-program");
+    const papers = this.make("details", "program-papers");
+    papers.open = open;
+    const title = this.make("span", "program-title");
+    title.append(
+      this.make("strong", "program-name", program.name),
+      this.make("span", `mini-stamp mini-${program.group || "none"}`, program.group ? titles.get(program.group) : "Not checked yet"),
+    );
+    const count = this.make("span", "program-count");
+    const meta = this.make("span", "program-meta");
+    meta.append(this.make("span", "envelope-when", program.application.text), count);
+    const summary = this.make("summary", "program-head");
+    summary.append(title, meta);
+    const body = this.make("div", "program-body");
+    const own = documents.filter((document) => program.documents.includes(document.id));
+    if (own.length) {
+      const list = this.make("ul", "checklist");
+      list.append(...own.map((document) => this.renderDocument(document, program.name)));
+      body.append(list);
+    } else {
+      body.append(this.make("p", "envelope-note", "We have no document list for this one: see its official page."));
+    }
+    if (program.documentNotes) {
+      body.append(this.make("p", "envelope-note", program.documentNotes));
+    }
+    const remove = this.make("button", "envelope-remove", "Take out");
+    remove.type = "button";
+    remove.setAttribute("aria-label", `Take out ${program.name}`);
+    remove.addEventListener("click", this.onEnvelopeRemove.bind(this, program.id));
+    body.append(remove);
+    papers.append(summary, body);
+    papers.addEventListener("toggle", this.onProgramToggle.bind(this, program.id, papers));
+    item.append(papers);
+    this.programParts.set(program.id, {papers: papers, count: count, documents: program.documents});
+    return item;
+  }
+
+  /**
+   * Keep one program's papers open at a time, and remember which, so it stays open when
+   * the envelope is drawn again.
+   *
+   * :param id: The program id.
+   * :param papers: Its details element.
+   */
+  onProgramToggle(id, papers) {
+    if (papers.open) {
+      this.openProgram = id;
+      for (const [other, parts] of this.programParts) {
+        if (other !== id && parts.papers.open) {
+          parts.papers.open = false;
+        }
+      }
+    } else if (this.openProgram === id || this.openProgram === undefined) {
+      this.openProgram = null;
+    }
+  }
+
+  /**
+   * Take a program out from its row in the envelope. The row goes away with the button,
+   * so focus moves to the envelope's heading instead of falling to the page.
+   *
+   * :param id: The program id.
+   */
+  onEnvelopeRemove(id) {
+    this.updateEnvelope([id], true);
+    const heading = this.el("envelope-heading");
+    heading.tabIndex = -1;
+    heading.focus();
+  }
+
+  /**
+   * Fill the ring with the share of the envelope's documents ready, and give each program
+   * its own count. A document only some students need, such as a PWD ID, counts once it's
+   * ticked or once the student's answers say they're in that group.
    */
   renderReadiness() {
     const groups = this.profile ? this.profile.groups : [];
-    const needed = this.envelopeDocuments.filter((document) => {
-      const group = (DOCUMENT_GUIDE.documents[document.id] || {}).onlyFor;
-      return !group || groups.includes(group) || this.ready.has(document.id);
-    });
-    const ready = needed.filter((document) => this.ready.has(document.id)).length;
-    const share = needed.length ? Math.round((100 * ready) / needed.length) : 0;
+    const count = (ids) => {
+      const needed = ids.filter((id) => {
+        const group = (DOCUMENT_GUIDE.documents[id] || {}).onlyFor;
+        return !group || groups.includes(group) || this.ready.has(id);
+      });
+      return {needed: needed.length, ready: needed.filter((id) => this.ready.has(id)).length};
+    };
+    const all = count(this.envelopeDocuments.map((document) => document.id));
+    const share = all.needed ? Math.round((100 * all.ready) / all.needed) : 0;
     this.el("ring-done").setAttribute("stroke-dasharray", `${share} 100`);
     this.el("ring-text").textContent = `${share}%`;
-    this.el("ready-count").textContent = `${ready} of ${needed.length} ready`;
+    this.el("ready-count").textContent = `${all.ready} of ${all.needed} ready`;
+    for (const parts of this.programParts.values()) {
+      if (parts.documents.length) {
+        const own = count(parts.documents);
+        parts.count.textContent = `${own.ready} of ${own.needed} ready`;
+      } else {
+        parts.count.textContent = "No document list";
+      }
+    }
   }
 
   /**
@@ -1694,12 +2032,14 @@ export class IskoPage {
   }
 
   /**
-   * One document on the checklist, with a box to tick when the student has it.
+   * One document in a program's checklist, with a box to tick when the student has it, and
+   * the other programs in the envelope that need the same paper.
    *
    * :param document: The document from the plan.
+   * :param program: The name of the program whose checklist this is.
    * :return: The list item.
    */
-  renderDocument(document) {
+  renderDocument(document, program) {
     const item = this.make("li", "document");
     const label = this.make("label", "document-name");
     const box = this.make("input", "");
@@ -1707,31 +2047,41 @@ export class IskoPage {
     box.checked = document.ready;
     const old = this.make("p", "document-old", document.old ? `You ticked this on ${Dates.text(document.tickedOn)}. Check it's still current.` : "");
     old.hidden = !document.old;
-    box.addEventListener("change", this.onReady.bind(this, document.id, box, old));
+    box.addEventListener("change", this.onReady.bind(this, document.id, box));
     label.append(box, this.make("span", "", document.name));
     item.append(label, old);
     if (document.onlyFor) {
       item.append(this.make("p", "document-only", document.onlyFor));
     }
-    item.append(this.make("p", "document-for", `For ${Taxonomy.listText(document.neededBy, "and")}`));
+    const others = document.neededBy.filter((name) => name !== program);
+    if (others.length) {
+      item.append(this.make("p", "document-for", `Also for ${Taxonomy.listText(others, "and")}`));
+    }
     item.append(this.make("p", "document-where", `Where: ${document.where}`));
     if (document.tip) {
       item.append(this.make("p", "document-tip", `Tip: ${document.tip}`));
     }
+    if (!this.documentBoxes.has(document.id)) {
+      this.documentBoxes.set(document.id, []);
+    }
+    this.documentBoxes.get(document.id).push({box: box, old: old});
     return item;
   }
 
   /**
-   * Remember a ticked or unticked document. Either way, a note about an old tick no
-   * longer applies.
+   * Remember a ticked or unticked document, and show it under every program that needs
+   * it. Either way, a note about an old tick no longer applies.
    *
    * :param id: The document id.
-   * :param box: Its checkbox.
-   * :param old: Its note about an old tick.
+   * :param box: The checkbox the student used.
    */
-  onReady(id, box, old) {
-    this.setReady(id, Boolean(box.checked));
-    old.hidden = true;
+  onReady(id, box) {
+    const ready = Boolean(box.checked);
+    this.setReady(id, ready);
+    for (const copy of this.documentBoxes.get(id) || []) {
+      copy.box.checked = ready;
+      copy.old.hidden = true;
+    }
     this.renderReadiness();
   }
 }

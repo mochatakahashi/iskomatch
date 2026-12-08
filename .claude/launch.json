@@ -4,8 +4,33 @@
     {
       "name": "iskomatch",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["tools/agentify-website/scripts/serve_site.mjs", "site", "--port", "8080"],
+      "runtimeArgs": [
+        "tools/agentify-website/scripts/serve_site.mjs",
+        "site",
+        "--port",
+        "8080"
+      ],
       "port": 8080
+    },
+    {
+      "name": "iskomatch-server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "server"
+      ],
+      "port": 8787,
+      "url": "http://127.0.0.1:8787"
+    },
+    {
+      "name": "iskomatch-events",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "events"
+      ],
+      "port": 8081,
+      "url": "http://[::1]:8081"
     }
   ]
 }

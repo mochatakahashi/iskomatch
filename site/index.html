@@ -7,6 +7,7 @@
   <meta name="description" content="Answer a few questions once. IskoMatch checks the published rules of Philippine and study-abroad scholarships for you, shows why each one fits or not, and collects the documents and dates you need.">
   <meta name="theme-color" content="#fff8e6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/app.js"></script>
   <script type="module" src="site.js"></script>
@@ -14,19 +15,19 @@
 <body>
   <a class="skip-link" href="#finder">Skip to the form</a>
 
-  <header class="masthead">
+  <header id="masthead" class="masthead">
     <a class="wordmark" href="./"><img src="favicon.svg" alt="" width="38" height="38">IskoMatch</a>
     <nav aria-label="On this page">
       <ul>
         <li><a href="#finder">Your answers</a></li>
         <li><a href="#matches">Your matches</a></li>
         <li><a href="#envelope">Your envelope</a></li>
-        <li><a href="#assistant">Ask IskoMatch</a></li>
+        <li><a id="nav-assistant" href="#assistant" aria-controls="assistant" aria-expanded="false">Ask IskoMatch</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
     <section class="intro" aria-labelledby="intro-heading">
       <div class="hero">
         <div class="intro-text">
@@ -226,16 +227,13 @@
         <p id="envelope-count" class="envelope-count">0 programs</p>
         <div id="envelope-empty" class="envelope-empty">
           <img src="img/empty-envelope.svg" alt="" width="210" height="150">
-          <p>Add programs from your matches. Their documents and dates come together here, each document listed once.</p>
+          <p>Add programs from your matches. The papers each one asks for, and all their dates, come together here.</p>
         </div>
 
         <div id="envelope-body" hidden>
           <p id="envelope-reminder" class="envelope-reminder" hidden></p>
           <div class="envelope-columns">
             <div class="envelope-main">
-              <h3>Programs</h3>
-              <ul id="envelope-programs" class="envelope-programs"></ul>
-
               <div class="sheet">
                 <div class="sheet-head">
                   <div class="ready-ring" aria-hidden="true">
@@ -250,9 +248,9 @@
                     <p id="ready-count" class="ready-count">0 of 0 ready</p>
                   </div>
                 </div>
-                <p class="sheet-note">Each document once, with the programs that ask for it. Tick what you have: this browser remembers.</p>
-                <ul id="envelope-documents" class="checklist"></ul>
+                <p class="sheet-note">Open a program to see only the papers it asks for. Tick what you have: a tick counts for every program that needs that paper, and this browser remembers it.</p>
               </div>
+              <ul id="envelope-programs" class="envelope-programs"></ul>
             </div>
 
             <div class="envelope-side">
@@ -270,6 +268,11 @@
                 <h3>Watch out</h3>
                 <ul id="envelope-cautions" class="cautions"></ul>
               </div>
+
+              <div class="side-card side-events">
+                <h3>Events</h3>
+                <p class="side-note">Info sessions, application workshops and exam days for these scholarships are on <a id="events-link" href="https://iskomatch-events.rodmina-ibe.workers.dev/">IskoMatch Events</a>.</p>
+              </div>
             </div>
           </div>
 
@@ -278,34 +281,55 @@
       </div>
     </section>
 
-    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
-      <h2 id="assistant-heading">Ask IskoMatch</h2>
-      <p>Ask why a program fits you or not, what it needs, or for a step-by-step plan for your envelope. When you ask, it can also change your search and put programs in your envelope.</p>
-      <p class="assistant-note">The assistant reads your matches, not your grade, family income, age, city or groups: it only sees whether each rule passes, which can hint at some of your answers. Your messages go to the AI provider you choose in the settings below.</p>
-      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
-        <div data-ns-slot="settings"></div>
-      </div>
-    </section>
   </main>
 
-  <footer class="colophon">
+  <footer id="colophon" class="colophon">
     <p>IskoMatch is a student project. No scholarship provider runs it, and a match here is not an approval: always read the official page before you apply.</p>
+    <p>Info sessions, application workshops and exam days: <a id="footer-events" href="https://iskomatch-events.rodmina-ibe.workers.dev/">IskoMatch Events</a>.</p>
     <p>Rules last checked <span id="data-updated">Mon, Dec 7, 2026</span>. The data is open: <a href="data/scholarships.json">scholarships</a> and <a href="data/documents.json">document guide</a>, under the Apache 2.0 license.</p>
   </footer>
 
-  <nav class="tabbar" aria-label="On this page">
+  <nav id="tabbar" class="tabbar" aria-label="On this page">
     <ul>
       <li><a id="tab-finder" href="#finder"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="M14.5 7.5l2 2"/></svg>Answers</a></li>
       <li><a id="tab-matches" href="#matches"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2.5"/><path d="M10 7.5V11H6.5A1.5 1.5 0 0 0 5 12.5V15h14v-2.5a1.5 1.5 0 0 0-1.5-1.5H14V7.5"/><path d="M5 19h14"/></svg>Matches</a></li>
       <li><a id="tab-envelope" href="#envelope"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>Envelope<span id="tab-envelope-count" class="tab-count" aria-hidden="true" hidden></span></a></li>
-      <li><a id="tab-assistant" href="#assistant"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A1.5 1.5 0 0 1 4 15.5z"/></svg>Ask</a></li>
+      <li><a id="tab-assistant" href="#assistant" aria-controls="assistant" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A1.5 1.5 0 0 1 4 15.5z"/></svg>Ask</a></li>
     </ul>
   </nav>
+
+  <!-- The assistant waits in the bottom-right corner. On phones, the tab bar's Ask opens it. -->
+  <button type="button" id="assistant-launcher" class="assistant-launcher" aria-controls="assistant" aria-expanded="false">
+    <svg class="launcher-chat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A1.5 1.5 0 0 1 4 15.5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+    <svg class="launcher-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+    <span class="visually-hidden">Ask IskoMatch</span>
+  </button>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <div class="assistant-top">
+      <div class="assistant-title">
+        <h2 id="assistant-heading" tabindex="-1">Ask IskoMatch</h2>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      </div>
+      <button type="button" id="assistant-close" class="assistant-close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span class="visually-hidden">Close Ask IskoMatch</span>
+      </button>
+    </div>
+    <div class="assistant-scroll">
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="agents"></div>
+          <div data-ns-slot="chat"></div>
+        </div>
+        <div class="assistant-about">
+          <p>Ask why a program fits you or not, what it needs, or for a step-by-step plan for your envelope. When you ask, it can also change your search and put programs in your envelope. With your OK on a card, it can ask IskoMatch Events for info sessions and exam days.</p>
+          <p>The assistant reads your matches, not your grade, family income, age, city or groups: it only sees whether each rule passes, which can hint at some of your answers. Your messages go to the AI provider you choose in the settings below.</p>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+  </section>
 </body>
 </html>

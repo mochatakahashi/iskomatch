@@ -1,0 +1,189 @@
+{
+  "group": "abroad",
+  "checked": "2026-12-08",
+  "events": [
+    {
+      "id": "mext-undergraduate-exam-2027",
+      "title": "2028 Japanese Government (MEXT) Scholarship, Undergraduate category: qualifying exams and interviews",
+      "kind": "exam-day",
+      "scholarships": [
+        "mext-undergraduate-japan"
+      ],
+      "organizer": "Japan Information and Culture Center (JICC), Embassy of Japan in the Philippines",
+      "organizerType": "foreign-government",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 6,
+        "usually": "The embassy's official application schedule for the Undergraduate, Research, Specialized Training and College of Technology categories puts \"Documents Screening, Qualifying Exams, and Interviews\" in June to August, after applications from March to May. In 2026 applications closed on 29 May and the exam and interview date was posted as TBA."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": false,
+        "province": null,
+        "city": null,
+        "venue": null
+      },
+      "cost": "No application fee (the embassy's FAQ says the application is free of charge)",
+      "registration": {
+        "url": "https://www.ph.emb-japan.go.jp/itpr_en/00_000195.html",
+        "closes": null,
+        "note": "Only applicants to the 2028 round who pass document screening are invited. That round is not open yet; the 2027 round took applications from 22 April to 29 May 2026."
+      },
+      "summary": "Written qualifying exams followed by interviews for the MEXT Undergraduate scholarship (study in Japan from April 2028). They are only for applicants already in the process: the embassy contacts shortlisted candidates after document screening.",
+      "officialUrl": "https://www.ph.emb-japan.go.jp/itpr_en/00_000195.html",
+      "sources": [
+        "https://www.ph.emb-japan.go.jp/itpr_en/00_000193.html",
+        "https://www.ph.emb-japan.go.jp/files/000204706.jpg",
+        "https://www.ph.emb-japan.go.jp/itpr_en/00_000195.html",
+        "https://www.ph.emb-japan.go.jp/itpr_en/11_000001_02213.html",
+        "https://www.ph.emb-japan.go.jp/itpr_en/11_000001_00160.html",
+        "https://www.ph.emb-japan.go.jp/itpr_en/00_000520.html"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "official",
+      "notes": "Month 6 is the first month of the embassy's June-to-August window; exact dates go only to shortlisted applicants, so the exams may fall in July or August instead. The embassy says candidates take the exam and interview in person at a location it specifies, so the place is left blank rather than guessed. The 2028 round should open around April 2027 (the 2027 round opened 22 April 2026; the 2019 round opened 19 April 2018). Past exam papers are linked from the embassy page: https://www.studyinjapan.go.jp/en/planning/scholarship/application/examination.html. The embassy's yearly pre-departure orientation and send-off are held in late August and early September (online PDOS on 30 August 2025, send-off on 6 September 2025), outside this window."
+    },
+    {
+      "id": "turkiye-burslari-interviews-2027",
+      "title": "Türkiye Scholarships 2027 interviews",
+      "kind": "interview-day",
+      "scholarships": [
+        "turkiye-burslari-undergraduate"
+      ],
+      "organizer": "Türkiye Scholarships, Presidency for Turks Abroad and Related Communities (YTB)",
+      "organizerType": "foreign-government",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 4,
+        "usually": "Türkiye Scholarships' official application calendar puts the interview period at April to June each year, after applications from 10 January to 20 February and evaluation in March to April; results come in early August."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": false,
+        "province": null,
+        "city": null,
+        "venue": null
+      },
+      "cost": null,
+      "registration": {
+        "url": "https://turkiyeburslari.gov.tr",
+        "closes": null,
+        "note": "Only shortlisted applicants from the 2027 round are invited. The 2027 call is not announced yet; the 2026 round took applications from 10 January to 20 February 2026."
+      },
+      "summary": "Face-to-face interviews by Türkiye Scholarships interview committees, with a short timed test the same day for undergraduate candidates. They are only for applicants already in the process; the invitation gives each candidate's time slot.",
+      "officialUrl": "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+      "sources": [
+        "https://www.turkiyeburslari.gov.tr/calendar",
+        "https://www.turkiyeburslari.gov.tr/evaluationandselectionprocess",
+        "https://turkiyeburslari.gov.tr/duyurular/turkiye-burslari-2026-basvurulari-121",
+        "https://www.turkiyeburslari.gov.tr/"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "official",
+      "notes": "Month 4 is the first month of the official April-to-June window. No Philippine interview date, venue or format has been published, so the place is left blank. The official selection page describes face-to-face interviews of 15 to 30 minutes by YTB delegations, held the same day as a 60-minute, 30-question test on mathematics, geometry and logic for undergraduate candidates, who bring their education documents. On 8 Dec 2026 the official site still showed the 2026 call (posted 29 Dec 2025) and no 2027 announcement."
+    },
+    {
+      "id": "stipendium-hungaricum-orientation-2027",
+      "title": "Stipendium Hungaricum Orientation and Alumni Day",
+      "kind": "info-session",
+      "scholarships": [
+        "stipendium-hungaricum-bachelor"
+      ],
+      "organizer": "Embassy of Hungary in the Philippines",
+      "organizerType": "foreign-government",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 7,
+        "usually": "Held every year. The 2026 edition was on 30 July 2026; the 2024 and 2025 editions were reported on 6 August 2024 and 11 August 2025 without exact dates, so it can also fall in early August."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": false,
+        "province": "Metro Manila",
+        "city": null,
+        "venue": null
+      },
+      "cost": null,
+      "registration": null,
+      "summary": "The embassy's yearly pre-departure orientation for Filipinos newly awarded the Stipendium Hungaricum, with talks on scholarship benefits, visa procedures and student life from embassy staff and alumni. It is for new scholarship holders and alumni; the reports don't say whether others may attend.",
+      "officialUrl": "https://stipendiumhungaricum.hu/",
+      "sources": [
+        "https://tribune.net.ph/2026/08/06/hungarian-embassy-hosts-record-stipendium-hungaricum-orientation",
+        "https://tribune.net.ph/2026/08/06/hungary-expands-scholarship-ties-with-philippines-as-filipino-applications-surge",
+        "https://mb.com.ph/2025/08/11/stipendium-hungaricum-scholarship-alumni-and-orientation-day",
+        "https://mb.com.ph/2024/8/6/embassy-of-hungary-holds-scholarship-orientation-and-alumni-day"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "news",
+      "notes": "Metro Manila comes from the 2024 edition, held in BGC, Taguig; the 2025 and 2026 reports name no venue. In 2026 CHED attended for the first time, 24 new scholarships were announced and representatives of 13 Philippine universities took part. The embassy's own report (https://manila.mfa.gov.hu/en/articles/stipendium-hungaricum-orientation-and-alumni-day-in-manila) would not load from here, so this rests on news reports. The 2027 edition depends on the 2027/2028 round, whose call had not appeared on the application portal as of 8 Dec 2026."
+    }
+  ],
+  "leads": [
+    {
+      "scholarships": [
+        "mext-undergraduate-japan"
+      ],
+      "what": "The Embassy of Japan's scholarship page says updates on application schedules and related activities are posted on its Facebook page; the 2028 round and its exam schedule would likely appear there first (from around April 2027).",
+      "url": "https://www.facebook.com/Embassy-of-Japan-in-the-Philippines-%E5%9C%A8%E3%83%95%E3%82%A3%E3%83%AA%E3%83%94%E3%83%B3%E6%97%A5%E6%9C%AC%E5%9B%BD%E5%A4%A7%E4%BD%BF%E9%A4%A8-603327926511125",
+      "why": "Facebook only; it couldn't be read."
+    },
+    {
+      "scholarships": [
+        "asean-undergraduate-scholarship-ntu"
+      ],
+      "what": "NTU's \"Discover NTU\" virtual event for international applicants, with talks by its colleges and the Office of Admissions on admissions pathways and scholarship opportunities. The last one was online on 24 January 2026, 12:50 to 5:30 PM Singapore time (same as Philippine time).",
+      "url": "https://www3.ntu.edu.sg/oad2/website_files/International/IA_WebinarSession_24Jan.pdf",
+      "why": "No 2027 date announced, and the month varies: another NTU flyer (WebinarSession_30Nov.pdf) points to a 30 November edition, which a search summary dated to 2024 but which wasn't opened."
+    },
+    {
+      "scholarships": [
+        "asean-undergraduate-scholarship-ntu"
+      ],
+      "what": "NTU Open House: virtual talks ran 9 to 23 February 2026 and the campus day was 28 February 2026 (a search summary gives 1 March for the 2025 campus day). NTU's open house page links its admissions, scholarship and financial aid information.",
+      "url": "https://www.ntu.edu.sg/openhouse",
+      "why": "No 2027 date yet. The campus day is in Singapore, so only the online talks would suit Filipino students, and the online part is confirmed only for 2026 (from a Temasek Junior College page)."
+    },
+    {
+      "scholarships": [
+        "gks-u-korea"
+      ],
+      "what": "NIIED's Study in Korea Online Education Fair with Admission Webinar, posted by the Korean Embassy in Manila; the spring edition ran 8 to 19 April 2026, with sign-up on the Study in Korea website. NIIED runs GKS, but the embassy notice doesn't say the fair has a GKS session.",
+      "url": "https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761090",
+      "why": "No 2027 date; only one spring edition found (other editions were in November), and the GKS content is unconfirmed (only a third-party page says it included GKS information)."
+    },
+    {
+      "scholarships": [
+        "stipendium-hungaricum-bachelor"
+      ],
+      "what": "Hungarian universities hold online Stipendium Hungaricum info sessions while applications are open, for example Corvinus University of Budapest's Zoom webinars on 18 December 2025 (10:00 and 17:00 CET) and the University of Debrecen's Zoom info sessions.",
+      "url": "https://edu.unideb.hu/p/stipendium-hungaricum-virtual-events",
+      "why": "No 2026-27 dates found. The university sites refused connections from here, and the Corvinus dates come from search summaries; the sessions also depend on the 2027/2028 call opening."
+    },
+    {
+      "scholarships": [
+        "stipendium-hungaricum-bachelor"
+      ],
+      "what": "The Embassy of Hungary in Manila's own news page, which reported the Orientation and Alumni Day and may announce the 2027 date or any info session.",
+      "url": "https://manila.mfa.gov.hu/en/articles/stipendium-hungaricum-orientation-and-alumni-day-in-manila",
+      "why": "The site refused connections from here, so its date and venue details couldn't be checked."
+    },
+    {
+      "scholarships": [
+        "turkiye-burslari-undergraduate"
+      ],
+      "what": "The Embassy of Türkiye in Manila has posted Türkiye Scholarships calls on its announcements page in past years (2016, 2019 and 2021 notices), and may post the 2027 call or interview notices for Philippine applicants.",
+      "url": "https://manila-be.mfa.gov.tr/Mission/Announcements",
+      "why": "The site refused connections from here; the past notices are known only from search summaries."
+    }
+  ],
+  "notes": "No confirmed events were found for any of the seven programs between 2026-12-08 and 2027-07-31; the three events are expected ones. For MEXT and Türkiye Scholarships the official window spans three months, and when.month is the first month of it. Both are in person with no published venue, so their place has nulls inside; the events.json build requires a province for in-person events, so decide on these before merging (the Stipendium Hungaricum event uses Metro Manila from its 2024 venue). Stipendium Hungaricum: as of 8 Dec 2026 the application portal (apply.stipendiumhungaricum.hu) showed no 2027/2028 call (its latest news is from 25 Feb 2026), although in 2023, 2024 and 2025 the call was posted in late October and the system opened on 15 to 17 November; don't assume a mid-January 2027 deadline until it is published. In the 2026/2027 cycle Hungarian universities held entrance exams from March to May 2026, scheduled by each university, so they aren't listed as an event. GKS-U: the embassy's 2027 notice is https://www.mofa.go.kr/ph-en/brd/m_3272/view.do?seq=761105 (IskoMatch links the 2026 notice, seq=761065); quota 1 general and 2 regional places, interview 15 Oct and results 16 Oct 2026, and on 16 Oct the embassy said its nominees went to NIIED. Its notice board shows no GKS-U info session or send-off from Nov 2025 to Dec 2026, so nothing is left in the Philippines this cycle. BDGS: the Ministry of Foreign Affairs page still shows the 2026/2027 session (opened 15 Dec 2025, closed 15 Feb 2026) and no 2027/2028 call; it says applicants may be asked to attend an interview or a written language test at a location set by the institution. No Philippine events found. YSEALI Academic Fellows: ysealiafp.org says applications are closed, interview invitations began in early November and all applicants will hear by February 2027; the Spring 2027 institutes are in the U.S., and no Philippine info session or pre-departure event was found. NTU ASEAN Undergraduate Scholarship: the AY2027 application is open; Philippine G12 applicants also need AP test scores, which must reach NTU by 15 July 2027, and NTU estimates their application outcome in mid-July 2027. Their scholarship interviews come within two months of the programme offer (A-level, IB, polytechnic and NUS High applicants: March to May), and NTU doesn't say whether they are online, so they aren't listed. MEXT: the 2028 round should open around April 2027. Türkiye Scholarships: the 2027 call isn't posted yet (the 2026 call was posted 29 Dec 2025). Limits of this check: the shared web-search budget ran out partway through, so the later checks (BDGS, YSEALI, parts of Türkiye and Stipendium Hungaricum) relied on opening known official pages rather than fresh searches. These sites couldn't be read from here: stipendiumhungaricum.hu, manila.mfa.gov.hu and Hungarian university sites (connection refused), the Turkish embassy in Manila (connection refused), and ched.gov.ph (bot check, not bypassed). The Embassy of Japan's pages blocked the automated fetcher but opened in the browser pane."
+}

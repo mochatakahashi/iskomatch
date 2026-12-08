@@ -12,9 +12,10 @@
  */
 export class AssistantMount {
   /**
-   * The first chat message once the visitor has a key: what the assistant can do here.
+   * The first chat message once the chat can answer, because the site pays or the visitor
+   * has a key: what the assistant can do here.
    */
-  static GREETING = "Hi! I can explain why each program fits you or not, look up a program's rules and dates, and plan the documents for your envelope. I never see your grade, income, age or city.";
+  static GREETING = "Hi! I can explain why each program fits you or not, look up a program's rules and dates, plan the documents for your envelope, and find info sessions and exam days on IskoMatch Events. I never see your grade, income, age or city.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -43,10 +44,7 @@ export class AssistantMount {
       booted.engine.onActionConfirm = AssistantMount.review;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
-      // Without a key the chat cannot answer yet. This is the same test as the
-      // runtime's "API key required" badge in runtime/ui.js.
-      const needsKey = !booted.engine.mockLLM
-        && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
+      const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below."
         : "Assistant connected to this page.";
@@ -60,6 +58,20 @@ export class AssistantMount {
       console.error("Assistant startup failed", error);
       return null;
     }
+  }
+
+  /**
+   * Whether the chat needs the visitor's key before it can answer. It's the same test as
+   * the runtime's "API key required" badge in runtime/ui.js: no key is needed on the demo
+   * mock, or when the site pays for the chat (llm_router.publisher_funded in
+   * agent-manifest.json, through the server in server/).
+   *
+   * :param engine: The runtime's engine.
+   * :return: True when the visitor must add a key first.
+   */
+  static needsKey(engine) {
+    return !engine.mockLLM && !engine.publisherFundedLLM
+      && (!engine.byokKey || engine.byokKey === "demo");
   }
 
   /**

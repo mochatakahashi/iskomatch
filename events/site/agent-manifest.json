@@ -1,0 +1,81 @@
+{
+  "brand": "IskoMatch Events Assistant",
+  "networks": [
+    {
+      "name": "iskomatch_events",
+      "front_man": "events_assistant",
+      "hocon": "./iskomatch_events.network.json",
+      "description": "Ask about upcoming events that help students get a scholarship: info sessions, application workshops, exam reviews, and exam and interview days.",
+      "tags": [
+        "agentified-website",
+        "scholarships",
+        "events",
+        "philippines",
+        "education"
+      ],
+      "sample_queries": [
+        "Are there online info sessions for the DOST-SEI scholarship?",
+        "What scholarship events are there in Cebu in January?",
+        "When is the next exam day for the Japanese Government (MEXT) scholarship?",
+        "Show me free application workshops in Metro Manila.",
+        "Can you sign me up for an info session?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites call this one; it calls none."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "iskomatch_events",
+    "front_man": "events_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3b2a1f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "iskomatch_events",
+        "front_man": "events_assistant",
+        "aliases": [
+          "iskomatch_events",
+          "events_assistant"
+        ],
+        "url": "iskomatch_events"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_events",
+      "get_event"
+    ]
+  }
+}

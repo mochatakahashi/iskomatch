@@ -7,16 +7,25 @@
 // before changing anything. The reads return only what js/assistant-view.js lets the
 // assistant see: never the student's grade, family income, age, city or groups.
 // Import the page script by the URL index.html loads it from, so there is one page state.
-import { App } from "./js/app.js";
+import { App, MistakeReport } from "./js/app.js";
 import { Taxonomy } from "./js/taxonomy.js";
 
 /**
  * Describes the page's operations as actions the agents can call.
  *
  * There is no irreversible action: IskoMatch sends nothing and applies for nothing.
- * The two writes change only this page, and the student can undo both on it.
+ * The writes change only this page, and the student can undo each one on it. Even a
+ * report of a mistake is only filled in: the student sends it on GitHub.
  */
 class SiteActions {
+  /**
+   * IskoMatch Events' page, which get_matches gives so the assistant can send the student
+   * there. index.html links to the same address. It is a placeholder until the site goes
+   * live (README.md, "IskoMatch Events"); the copy npm run server serves gives the address
+   * on this computer.
+   */
+  static EVENTS_LINK = "https://iskomatch-events.rodmina-ibe.workers.dev/";
+
   /**
    * Register every site action with the runtime.
    *
@@ -28,12 +37,13 @@ class SiteActions {
     actions.register(SiteActions.updateSearchAction());
     actions.register(SiteActions.updateEnvelopeAction());
     actions.register(SiteActions.getApplicationPlanAction());
+    actions.register(SiteActions.reportMistakeAction());
   }
 
   static getMatchesAction() {
     return {
       name: "get_matches",
-      description: "Read the student's results on this page: today's date, their answers (never grade, family income, age or city), each program's group and reason, and their envelope. Call it before answering about their matches, and again in each turn that needs it: the student can also change the page.",
+      description: "Read the student's results on this page: today's date, their answers (never grade, family income, age or city), each program's group and reason, their envelope, and the link to IskoMatch Events. Call it before answering about their matches, and again in each turn that needs it: the student can also change the page.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -45,7 +55,7 @@ class SiteActions {
   }
 
   static getMatches() {
-    return App.page.getState();
+    return {...App.page.getState(), eventsLink: SiteActions.EVENTS_LINK};
   }
 
   static getScholarshipAction() {
@@ -191,6 +201,52 @@ class SiteActions {
 
   static getApplicationPlan() {
     return App.page.getApplicationPlan();
+  }
+
+  static reportMistakeAction() {
+    return {
+      name: "report_mistake",
+      description: "Fill in the Report a mistake form on one program's card, for the student to check and send on GitHub themselves. Call it only when the visitor asks to report something wrong or out of date, after reading that program: if this site already says what they say, tell them instead. If they gave no link to where they saw it, ask for one: the owner checks each report against it. It sends nothing, so never say the report was sent or that the data will change. Returns what this site says now and the student's next step: tell them both.",
+      // Changes only the form on this page, and may search for the program so its card
+      // shows. The student can edit or close the form, or clear the search.
+      effect: "write",
+      inputSchema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["id", "problem", "correction"],
+        properties: {
+          // No list of ids here, unlike get_scholarship: every model call carries every
+          // tool's input, and the operation refuses an id that isn't on the site.
+          id: {
+            type: "string",
+            minLength: 1,
+            maxLength: 80,
+            description: "The program id, as website_get_scholarship takes it.",
+          },
+          problem: {
+            type: "string",
+            enum: MistakeReport.PROBLEMS.map((problem) => problem.id),
+            description: "dates: dates or deadline. who: who can apply. benefits: what it gives. link: the official link. ended: it ended or changed.",
+          },
+          correction: {
+            type: "string",
+            minLength: 1,
+            maxLength: MistakeReport.MAX_CORRECTION,
+            description: "What it should say, in the student's words.",
+          },
+          link: {
+            type: "string",
+            maxLength: MistakeReport.MAX_LINK,
+            description: "Where the student saw it: the provider's official page or post.",
+          },
+        },
+      },
+      execute: SiteActions.reportMistake,
+    };
+  }
+
+  static reportMistake(args) {
+    return App.page.reportMistake(args);
   }
 }
 
