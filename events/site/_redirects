@@ -1,0 +1,3 @@
+# Cloudflare reads this file and does not publish it (events/wrangler.jsonc).
+# html_handling "none" serves each file only at its own name, so show the home page at /.
+/ /index.html 200
