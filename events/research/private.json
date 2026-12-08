@@ -1,0 +1,79 @@
+{
+  "group": "private-foundation",
+  "checked": "2026-12-08",
+  "events": [
+    {
+      "id": "sm-foundation-awarding-ceremony-2027",
+      "title": "SM College Scholarship Awarding Ceremony for new scholars",
+      "kind": "info-session",
+      "scholarships": ["sm-foundation-college-scholarship"],
+      "organizer": "SM Foundation",
+      "organizerType": "private-foundation",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 7,
+        "usually": "Held in July in the last two rounds: July 20, 2025 and July 3, 2026, both at the SMX Convention Center in Pasay City. The 2024 ceremony was on August 18, 2024 at the same venue."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": false,
+        "province": "Metro Manila",
+        "city": "Pasay City",
+        "venue": null
+      },
+      "cost": null,
+      "registration": null,
+      "summary": "SM Foundation's yearly ceremony that formally welcomes and awards the new batch of SM college scholars, with talks and a panel Q&A with SM Group leaders. It is only for students already accepted as new scholars, not for applicants.",
+      "officialUrl": "https://www.sm-foundation.org/what_we_do/college-scholarship-program/",
+      "sources": [
+        "https://www.sm-foundation.org/news/1100-new-scholars-join-sm-foundation-largest-college-scholarship-batch-in-program-history/",
+        "https://tribune.net.ph/2026/07/03/sm-foundation-welcomes-record-1100-new-scholars",
+        "https://www.sm-foundation.org/news/900-college-freshmen-receive-scholarships-from-sm-foundation/",
+        "https://mb.com.ph/2024/8/30/sm-foundation-empowers-filipino-youth-with-1-000-new-scholarships",
+        "https://www.sm-foundation.org/what_we_do/college-scholarship-program/",
+        "https://www.sm-foundation.org/news/pwc-and-smfi-partnership/",
+        "https://tribune.net.ph/2026/07/14/smfi-welcomes-new-scholars-in-central-luzon",
+        "https://www.sunstar.com.ph/zamboanga/sm-foundation-welcomes-new-batch-of-scholars-in-zamboanga-city"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "official",
+      "notes": "Expected only: the 2027 date and venue are not announced (venue left null; the city is where the last three ceremonies were held). The 2027 application (January 1-31, 2027) runs a month earlier than the 2026 one, so the ceremony could also move earlier. Regional welcome, orientation and contract-signing sessions at SM malls follow around July to August (SM City Cabanatuan on July 13, 2026; SM City Mindpro, Zamboanga City on August 5, 2026). Filed as info-session because the kind list has no ceremony or orientation kind."
+    }
+  ],
+  "leads": [
+    {
+      "scholarships": ["sm-foundation-college-scholarship"],
+      "what": "Exam and interview days for January 2027 applicants. Scholarship guides say the exam schedule and venue are emailed to applicants marked 'For Exam', and past news reports describe a written exam with a same-day interview for passers. SM Foundation points applicants to its @SMFoundationInc social accounts for updates. Older rounds held exams in February to March (for example SM City Baguio on March 14, 2018 and SM City Puerto Princesa on February 17, 2020).",
+      "url": "https://www.facebook.com/SMFoundationInc/",
+      "why": "Dates go out by email or Facebook only. None were published for the 2024 to 2026 rounds, and the 2027 window moved to January, so no expected month is listed."
+    },
+    {
+      "scholarships": ["gbf-stem-college-scholarship"],
+      "what": "An aggregator timeline for the AY 2026-2027 round lists the live online exam in June 2026, panel interviews in June to July 2026, and results plus scholar orientation in July to August 2026. If GBF repeats this, the AY 2027-2028 exam and interviews would fall around June to July 2027.",
+      "url": "https://opportunityinside.com/scholarships/gokongwei-brothers-foundation-scholarship-philippines-2026.html",
+      "why": "Aggregator only and it cites no source. GBF's own page says only that qualified applicants are invited to a live online exam and panel interview, with no dates."
+    },
+    {
+      "scholarships": ["gbf-stem-college-scholarship"],
+      "what": "DepEd SDO Dasmarinas City Advisory No. 054 s. 2026 (posted April 15, 2026) forwarded a GBF information campaign on the GBF STEM-College Scholarship. The attached regional advisory and GBF posters may hold session or deadline details.",
+      "url": "https://www.depeddasma.edu.ph/?p=23646",
+      "why": "The readable text has no dates and the attachments could not be read. It suggests GBF promotes its call through DepEd offices around April."
+    },
+    {
+      "scholarships": ["phinma-national-scholarship"],
+      "what": "The PHINMA Foundation site sends readers to the PNS Facebook page for calls and events. A July 21, 2025 post there announced the 2025 call (deadline August 22, 2025, per an aggregator citing that post); the SY 2022-2023 call ran July 18 to September 30, 2022. Qualified applicants get their interview schedule by email.",
+      "url": "https://www.facebook.com/pnsprogram",
+      "why": "Facebook only. The next call is likely around mid-July 2027, so its interviews would fall after July 31, 2027."
+    },
+    {
+      "scholarships": ["cebuana-lhuillier-foundation-college-scholarship"],
+      "what": "The foundation's website points to its Facebook page for scholarship alerts and application announcements; the site's own Announcements and Events pages lead to a maintenance page. Shortlisted applicants are called to an interview with a parent or guardian after paper screening, with no published dates.",
+      "url": "https://www.facebook.com/cebuanafoundation",
+      "why": "Facebook only; nothing found for 2027."
+    }
+  ],
+  "notes": "No confirmed events were found for any of the six programs between 2026-12-08 and 2027-07-31; these foundations send exam and interview schedules privately by email or post them only on Facebook. SM: the January 1-31, 2027 window is confirmed on the program page and in SM Foundation's December 1, 2026 news post (search engines still show the old February 2026 page, so third-party sites disagree). After applying: status email ('For Exam' or 'Declined'), written exam with a same-day interview for passers, home visit, then orientation and contract signing. No exam is listed because no exam dates were published for the 2024 to 2026 rounds and the window moved a month earlier. GBF: the official URL IskoMatch uses (programs/gbf-stem-college-scholarship) now shows only the general programs list; the detailed page is https://gokongweibrothersfoundation.org/programs/gbf-stem-scholarship-for-excellence (deadline May 30, 2026 for AY 2026-2027; May 30, 2025 the year before; selection is a live online exam and panel interview with no dates). No AY 2027-2028 call yet. Aboitiz: the official page says applications are closed and to watch Facebook and Instagram for next year; partner schools are now Ateneo, DLSU-Manila, Mapua Manila, Pampanga State Agricultural University, UP Baguio, UP Cebu, UP Diliman, UP Mindanao and UST; shortlisted applicants get in-person campus interviews and there is no exam. Past windows moved around (open until June 30, 2024; August 1 to September 1, 2025 with results September 30, 2025; 2026 batch announced August 2, 2026), so no expected interview month. Scholars Day was October 3, 2026 at the AIM Conference Center, Makati (outside the window). Cebuana: official page unchanged (paper screening, then an interview with a parent or guardian, results by the last week of October 2026); no 2027 dates. ICTSI/PLM: no 2027 call found; the 2026 call was reported May 10 with a May 28 deadline through PLM's scholarship office (RGO), and no exam, interview or orientation was mentioned. PHINMA: the PNS page has moved to https://www.phinmafoundation.org/phinma-national-scholarship/ and lists five partner schools (PNU Manila, UP Diliman, PUP Sta. Mesa, PHINMA University of Pangasinan, TUP Manila) versus three on the Google Sites page IskoMatch uses; its form link is still labeled 2025; past calls opened in July, so interviews would fall after the window. Could not be read by automated fetch (no sign-in attempted): the Aboitiz Future Leaders Google Site (redirects to Google sign-in), the SM scholarship portal (redirect loop) and the SM process-flow PDF (image only)."
+}

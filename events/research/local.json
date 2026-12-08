@@ -1,0 +1,126 @@
+{
+  "group": "local-government",
+  "checked": "2026-12-08",
+  "events": [
+    {
+      "id": "cdo-city-scholarship-exam-2027",
+      "title": "CDO City Scholarships Program Qualifying Exam",
+      "kind": "exam-day",
+      "scholarships": [
+        "cagayan-de-oro-city-scholarship"
+      ],
+      "organizer": "City Government of Cagayan de Oro, City Scholarships Office",
+      "organizerType": "local-government",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 4,
+        "usually": "Held in April in 2025 (Apr 21-25 for city-proper applicants and Apr 26 for upland applicants, per the City Scholarships Office notice) and in 2026 (about 5,000 applicants on Apr 21, per Daily Tribune)."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": false,
+        "province": "Misamis Oriental",
+        "city": "Cagayan de Oro",
+        "venue": null
+      },
+      "cost": null,
+      "registration": {
+        "url": "https://services.cagayandeoro.gov.ph:8087/cityscholar/",
+        "closes": null,
+        "note": "Only applicants who apply online and upload complete requirements during the yearly call may take the exam (2025 call: application Feb 3 to Mar 3, uploads Feb 17 to Mar 17). The 2027 call is not announced yet."
+      },
+      "summary": "Face-to-face qualifying exam that screens applicants for the Cagayan de Oro City Scholarship Program. It is only for applicants already in the process, who applied online and submitted complete requirements during the call.",
+      "officialUrl": "https://cagayandeoro.gov.ph/index.php/news/the-city-hall/the-departments-and-offices/115-city-scholarships-office.html",
+      "sources": [
+        "https://services.cagayandeoro.gov.ph:8087/cityscholar/articles/view-single/News/THIS%20IS%20IT%20MGA%20KAUBAN!%20%F0%9D%90%93%F0%9D%90%A1%F0%9D%90%9E%20%F0%9D%9F%90%F0%9D%9F%8E%F0%9D%9F%90%F0%9D%9F%B1%20%F0%9D%90%82%F0%9D%90%83%F0%9D%90%8E%20%F0%9D%90%82%F0%9D%90%A2%F0%9D%90%AD%F0%9D%90%B2%20%F0%9D%90%92%F0%9D%90%9C%F0%9D%90%A1%F0%9D%90%A8%F0%9D%90%A5%F0%9D%90%9A%F0%9D%90%AB%F0%9D%90%AC%F0%9D%90%A1%F0%9D%90%A2%F0%9D%90%A9%F0%9D%90%AC%20%F0%9D%90%8F%F0%9D%90%AB%F0%9D%90%A8%F0%9D%90%A0%F0%9D%90%AB%F0%9D%90%9A%F0%9D%90%A6%20%F0%9D%90%A2%F0%9D%90%AC%20%F0%9D%90%A7%F0%9D%90%A8%F0%9D%90%B0%20%F0%9D%90%8E%F0%9D%90%8F%F0%9D%90%84%F0%9D%90%8D!/Mzc%3D",
+        "https://cagayandeoro.gov.ph/index.php/item/2470-online-submission-sa-city-scholarship-requirements-nagsugod-na.html",
+        "https://tribune.net.ph/2026/04/22/55-year-old-mom-seeks-slot-in-cdo-scholarship-program",
+        "https://cagayandeoro.gov.ph/index.php/news/the-city-hall/the-departments-and-offices/115-city-scholarships-office.html"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "official",
+      "notes": "In 2025 results came out May 30 on the office's Facebook page (facebook.com/CDOCityScholarshipsOffice), which also posts calls and exam schedules. No venue has been published. The portal's notices are poster images, so their text is hard to find."
+    },
+    {
+      "id": "valenzuela-dpvsp-exam-2027",
+      "title": "Dr. Pio Valenzuela Scholarship Program Qualifying Examination",
+      "kind": "exam-day",
+      "scholarships": [
+        "dr-pio-valenzuela-scholarship"
+      ],
+      "organizer": "City Government of Valenzuela",
+      "organizerType": "local-government",
+      "when": {
+        "status": "expected",
+        "start": null,
+        "end": null,
+        "time": null,
+        "month": 4,
+        "usually": "Held in April in 2025 (Apr 6) and 2026 (Apr 12), per the city's application page, two to three weeks after the call closed (Mar 21, 2025; Mar 20, 2026)."
+      },
+      "mode": "in-person",
+      "place": {
+        "nationwide": false,
+        "province": "Metro Manila",
+        "city": "Valenzuela",
+        "venue": null
+      },
+      "cost": null,
+      "registration": {
+        "url": "https://valenzuela.gov.ph/drpioscholarship/",
+        "closes": null,
+        "note": "Apply by emailing the form and requirements during the yearly call (Jan 29 to Mar 20 in 2026); only qualified applicants with complete requirements are processed. The 2027 call is not announced yet."
+      },
+      "summary": "Qualifying exam for incoming first-year college students applying to the Dr. Pio Valenzuela Scholarship Program; those who qualify are invited by email to a face-to-face interview. It is only for applicants already in the process, who sent a complete application during the call.",
+      "officialUrl": "https://valenzuela.gov.ph/drpioscholarship/",
+      "sources": [
+        "https://valenzuela.gov.ph/drpioscholarship/",
+        "https://valenzuela.gov.ph/?p=3011",
+        "https://tribune.net.ph/2026/02/03/new-scholars-get-boost",
+        "https://newswav.com/article/gatchalian-launches-dr-pio-valenzuela-scholarship-program-A2602_uI6KdX",
+        "https://journal.com.ph/dr-pio-valenzuela-scholarship-program-calls-for-new-applicants/"
+      ],
+      "lastChecked": "2026-12-08",
+      "verification": "official",
+      "notes": "The official page gives only the exam date, not its venue or format; in person is assumed, so confirm before showing a place. The Apr 6, 2025 date comes from a search-engine copy of the same official page, which now shows 2026. A 2023 report (Journal Online, page blocked) put that year's exam on Mar 12, so it could fall in March."
+    }
+  ],
+  "leads": [
+    {
+      "scholarships": [
+        "iskolar-sang-iloilo-program"
+      ],
+      "what": "The ISIP Technical Working Group held written examinations for qualified Batch 31 applicants across the province on April 23-27, 2026 (update dated May 3, 2026). Batch 32 (SY 2027-2028) is not announced. If it follows 2026, the call would be around March-April 2027 with exams in late April, but the 2024 and 2025 calls ran June-July instead.",
+      "url": "https://www.govserv.org/PH/Iloilo-City/105327485223327/Iskolar-Sang-Iloilo-Program",
+      "why": "Seen only in search results for an aggregator copy of the program's Facebook page (the page blocks fetching). Only one cycle had an April exam, so the 2027 month is unclear."
+    },
+    {
+      "scholarships": [
+        "quezon-city-scholarship-program"
+      ],
+      "what": "QCYDO and the District Action Offices run barangay scholarship caravans that tell residents about the QC Scholarship Program, usually from 8 a.m. to 2-4 p.m. at barangay halls, covered courts or schools. Past runs: Mar 23 to Apr 5, 2024; Feb 13 to Mar 7, 2025; Jun 10 to Jul 1, 2025 (for example Brgy. Masambong Covered Court, Jun 13, 2025). None found for 2026 or 2027.",
+      "url": "https://quezoncity.gov.ph/calendar-of-events/scholarship-caravan-brgy-masambong/",
+      "why": "The city calendar is official but lists only past dates. The months vary, and new schedules go up on the QCYDO and District Action Offices Facebook pages."
+    },
+    {
+      "scholarships": [
+        "dr-pio-valenzuela-scholarship"
+      ],
+      "what": "Orientation and contract signing for new scholars at Pamantasan ng Lungsod ng Valenzuela: July 29, 2026 (with the launch of LandBank ATM payouts) and June 23, 2022 (218 incoming freshmen).",
+      "url": "https://mb.com.ph/2026/07/30/valenzuela-city-govt-launches-digital-payout-for-797-scholars",
+      "why": "Yearly, but the month varies (June in 2022, July in 2026) and there is no 2027 date. It is only for new scholars."
+    },
+    {
+      "scholarships": [
+        "davao-city-step-scholarship"
+      ],
+      "what": "The City Government of Davao had held orientations for newly accepted tertiary education scholars by July 15, 2025. They cover policies such as the no-failing-grade rule. The scholars accepted for SY 2025-2026 were announced in June 2025.",
+      "url": "https://www.davaocity.gov.ph/education/ebsu-accepts-453-scholars-for-sy-2025-2026",
+      "why": "Only one dated cycle, with no date or venue given. No 2026 orientation was found."
+    }
+  ],
+  "notes": "No confirmed events were found for Dec 8, 2026 to Jul 31, 2027. None of the seven programs has announced its 2027 call yet, and most city offices post schedules on Facebook first. Recheck in late January 2027 (Valenzuela and CDO calls), March-April 2027 (ISIP Batch 32, Davao STEP) and May 2027 (QC). Past calls, for the program pages (calls themselves are not events): CDO Feb-Mar (2025: apply Feb 3 to Mar 3, uploads Feb 17 to Mar 17, results May 30); Valenzuela Jan-Mar (2025: Jan 6 to Mar 21; 2026: Jan 29 to Mar 20); QC late May to mid June (2025: Jun 2-13; 2026: May 25 to Jun 5); Davao STEP April-May (2025: Apr 21 to May 7 after an extension; 2026: Apr 6-24); ISIP changed (2024: to Jul 26; 2025: Jun 16 to Jul 31, per Panay News in search results; 2026: Mar 9 to Apr 10); Taguig LANI per semester (1st sem SY 2025-2026: Aug 20 to Sep 19, 2025; 2nd sem: Mar 31 to Apr 15, 2026, per taguig.com news in search results); CP-GIFTS first come, first served, with the SY 2026-2027 call opening Jul 1, 2026. QC: the 2026 call asked for a recorded video interview uploaded with the application, so there is no separate interview day; this differs from what IskoMatch stores. QC Excel aptitude and psychological tests have no published dates. Davao STEP has no exam (selection is by document assessment), and CP-GIFTS has no exam or interview. No exams, orientations or caravans were found for Taguig LANI. CDO also holds a yearly freshmen orientation (FIOGET), last seen in September 2023, which is outside this window. Link checks on Dec 8, 2026: the STEP-FA official page stored in IskoMatch (ebsu.davaocity.gov.ph/index.php/scholarship-on-tertiary-education-program/) returned 404; the eScholar portal https://ebsu-escholar.davaocity.gov.ph shows STEP applications closed. scholartaguig.gov.ph did not resolve; Taguig applications now go through the TLC Citizens' Portal (tlcportal.taguig.gov.ph)."
+}

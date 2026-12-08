@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IskoMatch Events: scholarship info sessions, workshops and exam days</title>
+  <meta name="description" content="Upcoming events that help Filipino students get a scholarship: info sessions, application workshops, exam reviews, and official exam and interview days, each with its official link.">
+  <meta name="theme-color" content="#fff8e6">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#events">Skip to the events</a>
+
+  <header id="masthead" class="masthead">
+    <a class="wordmark" href="./"><img src="favicon.svg" alt="" width="38" height="38">IskoMatch Events</a>
+    <nav aria-label="On this page">
+      <ul>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#how">How we check</a></li>
+        <li><a id="nav-assistant" href="#assistant" aria-controls="assistant" aria-expanded="false">Ask IskoMatch Events</a></li>
+        <li><a id="nav-iskomatch" href="https://iskomatch.rodmina-ibe.workers.dev/">IskoMatch</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="intro" aria-labelledby="intro-heading">
+      <div class="intro-text">
+        <h1 id="intro-heading">Scholarship events you can plan around.</h1>
+        <p class="intro-lead">Info sessions, help with applications, exam reviews, and the official exam and interview days for the scholarships on IskoMatch. Every event links to its official page.</p>
+        <p class="intro-actions">
+          <a class="button" href="#events">See upcoming events</a>
+          <a id="intro-ask" class="button button-quiet" href="#assistant" aria-controls="assistant" aria-expanded="false">Ask IskoMatch Events</a>
+        </p>
+        <noscript><p class="noscript">This page needs JavaScript to list the events. The list is still open to read: <a href="data/events.json">events.json</a>.</p></noscript>
+      </div>
+      <a id="next-up" class="next-up" href="#events" hidden>
+        <span class="next-up-label">Next up</span>
+        <span id="next-up-top" class="next-up-top"></span>
+        <span id="next-up-big" class="next-up-big"></span>
+        <span id="next-up-bottom" class="next-up-bottom"></span>
+        <span id="next-up-title" class="next-up-title"></span>
+      </a>
+    </section>
+
+    <section id="events" class="events" aria-labelledby="events-heading">
+      <h2 id="events-heading" tabindex="-1">Upcoming events</h2>
+      <div id="filters" class="filters" role="search">
+        <div class="filter-find">
+          <label for="filter-program">Find a scholarship</label>
+          <input type="search" id="filter-program" autocomplete="off" spellcheck="false" placeholder="DOST-SEI, SM Foundation or MEXT">
+        </div>
+        <div>
+          <label for="filter-kind">Kind of event</label>
+          <select id="filter-kind"></select>
+        </div>
+        <div>
+          <label for="filter-mode">How to join</label>
+          <select id="filter-mode"></select>
+        </div>
+        <div>
+          <label for="filter-region">Region</label>
+          <select id="filter-region"></select>
+        </div>
+        <div>
+          <label for="filter-month">Month</label>
+          <select id="filter-month"></select>
+        </div>
+      </div>
+      <p id="filter-line" class="filter-line"><span id="filter-status" class="filter-status" role="status"></span> <button type="button" id="filter-clear" class="link-button" hidden>Clear filters</button></p>
+      <p id="event-note" class="event-note" role="status" hidden></p>
+
+      <div id="event-empty" class="event-empty" hidden>
+        <p>No events are listed yet. We add an event only after checking it on its official page.</p>
+        <p>Meanwhile, each scholarship's own dates are on <a id="empty-iskomatch" href="https://iskomatch.rodmina-ibe.workers.dev/">IskoMatch</a>.</p>
+      </div>
+      <div id="event-list" class="event-list"></div>
+    </section>
+
+    <section id="how" class="how" aria-labelledby="how-heading">
+      <h2 id="how-heading">How we check</h2>
+      <div class="how-columns">
+        <div>
+          <h3>What's listed</h3>
+          <p>Only events that help you get a scholarship on IskoMatch: info sessions, application workshops, exam reviews, and each program's official exam and interview days. Exam and interview days are for the program's own applicants.</p>
+          <p>Exam reviews come from the program, a school, a local government or a non-profit. We don't list paid review centers.</p>
+        </div>
+        <div>
+          <h3>Where it comes from</h3>
+          <p>Each event comes from the organizer's own page or notice, or from news that quotes it. Its card says when we last checked it, and links to the official page: confirm there before you go.</p>
+          <p>When this year's date isn't out yet, the event is listed under "Date not announced yet", with the month it usually happens.</p>
+        </div>
+        <div>
+          <h3>When it's wrong</h3>
+          <p>Events drop off the list the day after they end. If a date, place or link is wrong, or an event is missing, tell us on <a href="https://github.com/mochatakahashi/iskomatch/issues">GitHub</a> with the official link.</p>
+          <p>IskoMatch Events signs nobody up. To join an event, use its own registration page.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="colophon" class="colophon">
+    <p>IskoMatch Events is a student project and a companion to <a id="footer-iskomatch" href="https://iskomatch.rodmina-ibe.workers.dev/">IskoMatch</a>. No scholarship provider runs it, and a listing here is not an invitation: always read the official page.</p>
+    <p>List updated <span id="list-updated">Tue, Dec 8, 2026</span>. The list is open data: <a href="data/events.json">events.json</a>, under the Apache 2.0 license.</p>
+  </footer>
+
+  <!-- The assistant waits in the bottom-right corner. On phones, its panel covers the page. -->
+  <button type="button" id="assistant-launcher" class="assistant-launcher" aria-controls="assistant" aria-expanded="false">
+    <svg class="launcher-chat" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17A1.5 1.5 0 0 1 4 15.5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>
+    <svg class="launcher-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+    <span class="visually-hidden">Ask IskoMatch Events</span>
+  </button>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <div class="assistant-top">
+      <div class="assistant-title">
+        <h2 id="assistant-heading" tabindex="-1">Ask IskoMatch Events</h2>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      </div>
+      <button type="button" id="assistant-close" class="assistant-close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span class="visually-hidden">Close Ask IskoMatch Events</span>
+      </button>
+    </div>
+    <div class="assistant-scroll">
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="agents"></div>
+          <div data-ns-slot="chat"></div>
+        </div>
+        <div class="assistant-about">
+          <p>Ask for events for a scholarship, near you or online, or on certain dates. The assistant can't sign you up: it gives each event's own registration page.</p>
+          <p>The assistant reads the event list, nothing else on this page. Your messages go to the AI provider you choose in the settings below.</p>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

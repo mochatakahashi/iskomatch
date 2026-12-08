@@ -9,11 +9,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "data": "node tools/build-data.mjs",
-    "network": "node tools/agentify-website/scripts/build_network.mjs site/iskomatch.hocon --manifest site/agent-manifest.json",
-    "build": "npm run data && npm run network",
-    "check": "node tools/build-data.mjs --check && node tools/agentify-website/scripts/build_network.mjs site/iskomatch.hocon --manifest site/agent-manifest.json --check",
-    "test": "node --test \"site/tests/*.test.mjs\"",
-    "serve": "node tools/agentify-website/scripts/serve_site.mjs site --port 8080"
+    "data": "node tools/build-data.mjs && node tools/build-events.mjs",
+    "shared": "node tools/copy-shared.mjs",
+    "network": "node tools/agentify-website/scripts/build_network.mjs site/iskomatch.hocon --manifest site/agent-manifest.json && node tools/agentify-website/scripts/build_network.mjs events/site/iskomatch_events.hocon --manifest events/site/agent-manifest.json",
+    "build": "npm run data && npm run shared && npm run network",
+    "check": "node tools/build-data.mjs --check && node tools/build-events.mjs --check && node tools/copy-shared.mjs --check && node tools/agentify-website/scripts/build_network.mjs site/iskomatch.hocon --manifest site/agent-manifest.json --check && node tools/agentify-website/scripts/build_network.mjs events/site/iskomatch_events.hocon --manifest events/site/agent-manifest.json --check",
+    "test": "node --test \"site/tests/*.test.mjs\" \"events/tests/*.test.mjs\" \"server/tests/*.test.mjs\"",
+    "serve": "node tools/agentify-website/scripts/serve_site.mjs site --port 8080",
+    "server": "node server/local-site.mjs iskomatch && npx --yes wrangler@4 dev --ip 127.0.0.1 --port 8787 --assets .wrangler/local-site --var OTHER_PAGES:http://[::1]:8081",
+    "events": "node server/local-site.mjs events && node tools/agentify-website/scripts/serve_site.mjs .wrangler/local-events --host ::1 --port 8081"
   }
 }

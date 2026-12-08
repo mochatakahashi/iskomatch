@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "iskomatch_events",
+      "front_man": "events_assistant",
+      "aliases": [
+        "iskomatch_events",
+        "events_assistant"
+      ],
+      "url": "iskomatch_events"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

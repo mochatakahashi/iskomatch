@@ -1,0 +1,222 @@
+/* IskoMatch Events. IskoMatch's sunny desk turned into a desk calendar: every event is a
+   white card with a calendar page for its date and a rubber stamp for its kind. The big
+   date numbers are the bold thing here; everything else stays quiet. The fonts, colors,
+   buttons, stamps, search box and assistant panel are in base.css, which IskoMatch
+   shares and the page loads first. */
+
+:root {
+  /* One ink per kind of event, for its stamp. The first three are IskoMatch's. */
+  --ink-info: var(--stamp-qualify);
+  --ink-workshop: var(--stamp-almost);
+  --ink-review: var(--stamp-check);
+  --ink-exam: #a1241b;
+  --ink-interview: #1f5c8a;
+}
+
+#events,
+#how,
+#assistant { scroll-margin-top: 1rem; }
+
+/* The sunflower panel: the promise on the left, the next event as a calendar page on the
+   right. */
+.intro {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  align-items: center;
+  margin-top: 0.25rem;
+  padding: 2rem 1.5rem 2.25rem;
+  border-radius: var(--round-panel);
+  background: var(--sun);
+}
+@media (min-width: 900px) {
+  .intro { grid-template-columns: minmax(0, 1fr) 15rem; padding: 2.75rem 3.5rem 2.75rem 3.25rem; }
+}
+h1 {
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.25rem);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  max-width: 15ch;
+}
+.intro-lead { font-size: 1.15rem; max-width: 36rem; margin: 0 0 1.5rem; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
+
+/* The calendar page: two rings at the top, the day as big as it gets, the event's name. */
+.next-up {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 15rem;
+  padding: 1.75rem 1.25rem 1.3rem;
+  border: 3px solid var(--cocoa);
+  border-radius: var(--round-card);
+  background: var(--card);
+  color: var(--cocoa);
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 6px 0 var(--cocoa-deep);
+  transform: rotate(2deg);
+}
+.next-up::before,
+.next-up::after {
+  content: "";
+  position: absolute;
+  top: -0.8rem;
+  width: 0.7rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: var(--cocoa);
+}
+.next-up::before { left: 28%; }
+.next-up::after { right: 28%; }
+.next-up-label { color: var(--caramel); font-size: 0.85rem; font-weight: 800; }
+.next-up-top { margin-top: 0.4rem; font-weight: 800; }
+.next-up-big { font: 600 5rem/0.95 var(--font-display); }
+.next-up-bottom { font-weight: 800; }
+.next-up-title {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 2px dashed var(--line-strong);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.next-up:hover .next-up-title { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The list. */
+.events { margin-top: 2.5rem; }
+.events h2:focus { outline: none; }
+.events h2:focus-visible { outline: 3px solid var(--cocoa); }
+@media (min-width: 900px) {
+  .filters { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 64rem; }
+}
+.event-note {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1.1rem;
+  border: 2px dashed var(--honey);
+  border-radius: var(--round-item);
+  background: var(--card);
+  font-weight: 700;
+}
+.event-empty {
+  max-width: 40rem;
+  padding: 1.25rem 1.5rem;
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--round-card);
+}
+.event-empty p { margin: 0.25rem 0; }
+
+/* One group per month, its name on a line across the page. */
+.month { margin: 0 0 2.25rem; }
+.month-heading { display: flex; align-items: center; gap: 0.9rem; margin: 0 0 1rem; font-size: 1.35rem; }
+.month-heading::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: var(--line-strong); }
+.month-events { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; max-width: 52rem; }
+
+/* Each event: its calendar page, then what it is, the facts and its links. */
+.event {
+  --ink: var(--cocoa);
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1.15rem;
+  padding: 1.1rem 1.35rem 1.2rem 1.1rem;
+  border-radius: var(--round-item);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.event-info-session { --ink: var(--ink-info); }
+.event-application-workshop { --ink: var(--ink-workshop); }
+.event-exam-review { --ink: var(--ink-review); }
+.event-exam-day { --ink: var(--ink-exam); }
+.event-interview-day { --ink: var(--ink-interview); }
+
+.event-date {
+  align-self: start;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 6.25rem;
+  padding: 0.55rem 0.25rem 0.65rem;
+  border-radius: 16px;
+  background: var(--sun-wash);
+  line-height: 1;
+  text-align: center;
+}
+.event-date-top,
+.event-date-bottom { font-size: 0.85rem; font-weight: 800; }
+.event-date-big { margin: 0.2rem 0 0.25rem; font: 600 2.75rem/1 var(--font-display); }
+/* Within a week: the page turns sunflower yellow. */
+.event-date-soon { background: var(--sun); }
+/* No date yet: an outline of a page, with the month it usually falls in. */
+.event-date-usual { background: transparent; border: 2px dashed var(--line-strong); }
+.event-date-usual .event-date-big { font-size: 1.85rem; }
+
+.event-body { min-width: 0; }
+.event-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; margin: 0.1rem 0 0.4rem; }
+.event-kind .mini-stamp { color: var(--ink); }
+.event-title { margin: 0.25rem 0 0.6rem; font-size: 1.2rem; }
+.event-facts { display: grid; gap: 0.2rem; margin: 0 0 0.5rem; font-size: 0.97rem; }
+.event-facts div { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 0.75rem; }
+.event-facts dt { color: var(--bark); font-weight: 800; }
+.event-facts dd { margin: 0; overflow-wrap: anywhere; }
+.event-summary { margin: 0.6rem 0 0.75rem; }
+.event-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0 0.5rem; }
+.event-links .button { min-height: 44px; padding: 0.45rem 1.2rem; font-size: 0.98rem; }
+.event .event-usually,
+.event .event-register,
+.event .event-notes,
+.event .event-checked { margin: 0.35rem 0; color: var(--bark); font-size: 0.9rem; }
+
+/* How we check: plain text on the page, in three short columns on wide screens. */
+.how { margin: 3rem 0 1rem; max-width: 64rem; }
+.how-columns { display: grid; gap: 0 2.5rem; }
+@media (min-width: 900px) {
+  .how-columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.how h3 { margin: 1rem 0 0.4rem; }
+.how p { margin: 0 0 0.75rem; }
+
+/* Phones: the corner button stays, since this page has no tab bar, and the panel covers
+   the page above it. The calendar page gives its room to the list, which starts with
+   the same event. */
+@media (max-width: 759px) {
+  .colophon { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px)); }
+  .intro { padding: 1.75rem 1.25rem 2rem; border-radius: var(--round-card); }
+  .next-up { display: none; }
+  .event { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.9rem; padding: 1rem 1rem 1.1rem 0.9rem; }
+  .event-date { min-height: 5.5rem; }
+  .event-date-big { font-size: 2.2rem; }
+  .assistant-launcher { right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+  .assistant {
+    inset: calc(0.75rem + env(safe-area-inset-top, 0px)) 0.75rem calc(1.75rem + 64px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    height: auto;
+  }
+}
+
+/* On narrow phones the calendar page becomes a date tag above the event, so the facts
+   get the card's whole width. */
+@media (max-width: 520px) {
+  .event { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; padding: 1rem 1rem 1.1rem; }
+  .event-date { justify-self: start; display: flex; align-items: baseline; gap: 0.35rem; min-height: 0; padding: 0.35rem 0.8rem; border-radius: 999px; }
+  .event-date-big,
+  .event-date-usual .event-date-big { margin: 0; font-size: 1.15rem; }
+  .event-facts div { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.6rem; }
+}
+
+/* Print the events, without the controls. */
+@media print {
+  body { background: #fff; }
+  .masthead nav,
+  .intro,
+  .filters,
+  .filter-line,
+  .how,
+  .event-links,
+  .assistant,
+  .assistant-launcher,
+  .skip-link { display: none !important; }
+  main { padding: 0; }
+  .event { box-shadow: none; border: 1px solid #999; break-inside: avoid; }
+  .event-date { border: 1px solid #999; background: none !important; }
+}

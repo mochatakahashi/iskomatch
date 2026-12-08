@@ -20,6 +20,10 @@ const NETWORK_NAME = "iskomatch";
 // Where the page keeps the envelope between visits.
 const STORAGE_KEY = "iskomatch.v1";
 const READ_ACTION = "get_matches";
+// IskoMatch Events: the partner site the front agent may ask, and its network's URL. The
+// address is a placeholder until the site goes live.
+const EVENTS_PAGE = "https://iskomatch-events.rodmina-ibe.workers.dev/";
+const EVENTS_NETWORK = `${EVENTS_PAGE}iskomatch_events`;
 const WRITE_ACTION = "update_search";
 const ENVELOPE_ACTION = "update_envelope";
 // The page's address in these tests. The DOM stand-in below uses it too: site.js gives
@@ -35,8 +39,9 @@ globalThis.document = StubDocument.fromHtml(await readFile(new URL("../index.htm
 // Node has no Option, which the page uses to fill its lists.
 globalThis.Option = StubOption;
 // Pin today's date. The page reads the clock each time it needs it.
-const { App, Clock, IskoPage } = await import("../js/app.js");
+const { App, Clock, IskoPage, MistakeReport } = await import("../js/app.js");
 Clock.now = () => new Date(2026, 11, 7, 12);
+const { Dates } = await import("../js/plan.js");
 const { registerActions } = await import("../site-actions.js");
 // site.js boots the runtime only in a browser. Here it gives the greeting and dialogs.
 const { AssistantMount } = await import("../site.js");
@@ -256,8 +261,44 @@ class AgentifiedSiteTest {
    * :return: The text of each item, its children's text joined.
    */
   static listText(id, doc = document) {
-    const text = (node) => (node instanceof StubElement ? node.textContent + node.children.map(text).join(" ") : String(node));
-    return doc.getElementById(id).children.map(text);
+    return doc.getElementById(id).children.map(AgentifiedSiteTest.nodeText);
+  }
+
+  /**
+   * :param node: An element or a text child.
+   * :return: Its text and its children's text, joined.
+   */
+  static nodeText(node) {
+    return node instanceof StubElement ? node.textContent + node.children.map(AgentifiedSiteTest.nodeText).join(" ") : String(node);
+  }
+
+  /**
+   * The parts of one program's row in the envelope.
+   *
+   * :param doc: The page.
+   * :param name: The program's name.
+   * :return: {papers, count, remove, documents}. documents maps each document's name to
+   *   {box, old, text}, in the order the row lists them.
+   */
+  static envelopeRow(doc, name) {
+    const row = doc.getElementById("envelope-programs").children.find((item) => AgentifiedSiteTest.byClass(item, "program-name").textContent === name);
+    assert.ok(row, `${name} is not in the envelope.`);
+    const list = AgentifiedSiteTest.byClass(row, "checklist");
+    const documents = new Map();
+    for (const item of list ? list.children : []) {
+      const label = item.children[0];
+      documents.set(label.children[1].textContent, {
+        box: label.children[0],
+        old: item.children[1],
+        text: AgentifiedSiteTest.nodeText(item),
+      });
+    }
+    return {
+      papers: AgentifiedSiteTest.byClass(row, "program-papers"),
+      count: AgentifiedSiteTest.byClass(row, "program-count"),
+      remove: AgentifiedSiteTest.byClass(row, "envelope-remove"),
+      documents: documents,
+    };
   }
 
   /**
@@ -309,6 +350,88 @@ class AgentifiedSiteTest {
   }
 
   /**
+   * Find the first element inside another that has a class.
+   *
+   * :param root: The element to look in.
+   * :param name: One class name.
+   * :return: The element, or null.
+   */
+  static byClass(root, name) {
+    for (const child of root.children) {
+      if (child instanceof StubElement) {
+        if (String(child.className || "").split(" ").includes(name)) {
+          return child;
+        }
+        const found = AgentifiedSiteTest.byClass(child, name);
+        if (found) {
+          return found;
+        }
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Find a program's card in a list on the page.
+   *
+   * :param doc: The page.
+   * :param list: The list's id.
+   * :param name: The program's name.
+   * :return: The card.
+   */
+  static card(doc, list, name) {
+    return doc.getElementById(list).children.find((item) => item.children.length && item.children[0].textContent === name);
+  }
+
+  /**
+   * The parts of a card's Report a mistake form.
+   *
+   * :param card: The card.
+   * :return: {details, report, problem, correction, link, status, send}.
+   */
+  static reportParts(card) {
+    const report = AgentifiedSiteTest.byClass(card, "entry-report");
+    const form = AgentifiedSiteTest.byClass(report, "report-form");
+    return {
+      details: AgentifiedSiteTest.byClass(card, "entry-details"),
+      report: report,
+      problem: form.querySelector("select"),
+      correction: form.querySelector("textarea"),
+      link: form.querySelector("input"),
+      status: AgentifiedSiteTest.byClass(form, "report-status"),
+      send: AgentifiedSiteTest.byClass(form, "report-send"),
+    };
+  }
+
+  /**
+   * Type in a field, as the student would.
+   *
+   * :param control: The input or textarea.
+   * :param text: What to type.
+   */
+  static type(control, text) {
+    control.value = text;
+    control.dispatch("input");
+  }
+
+  /**
+   * Click a link, as the student would.
+   *
+   * :param link: The link.
+   * :return: True when the page stopped the browser from following it.
+   */
+  static click(link) {
+    const event = {
+      prevented: false,
+      preventDefault() {
+        this.prevented = true;
+      },
+    };
+    link.dispatch("click", event);
+    return event.prevented;
+  }
+
+  /**
    * The network passes runtime validation, has one front agent and no demo mode, and
    * keeps its grounding, privacy and "cannot do" rules. The peer policy stays closed.
    */
@@ -330,12 +453,37 @@ class AgentifiedSiteTest {
     assert.ok(instructions.includes("This site cannot apply for a scholarship, submit or send forms, contact a provider"));
     assert.ok(!instructions.includes("When you have no website_* tools"));
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
-    // IskoMatch calls no partner site yet, so it keeps no partner rules.
-    assert.ok(!instructions.includes("Partner tools ask another site's assistant"));
-    // Two agents: the front agent delegates plans to the planner.
-    assert.deepEqual(front.tools, ["application_planner"]);
+    // It may ask one partner site, IskoMatch Events, so it keeps the partner rules.
+    assert.ok(instructions.includes("Partner tools ask another site's assistant"));
+    assert.ok(instructions.includes("always give its link from website_get_matches"));
+    assert.ok(instructions.includes("ask iskomatch_events"));
+    assert.deepEqual(loaded.manifest.allowed_peers, [new URL(EVENTS_PAGE).origin]);
+    assert.equal(loaded.config.link_labels[EVENTS_NETWORK], "IskoMatch Events");
+    // Two agents: the front agent delegates plans to the planner, and asks the partner.
+    assert.deepEqual(front.tools, ["application_planner", EVENTS_NETWORK]);
     const planner = loaded.network.getAgentSpec("application_planner");
     assert.ok(planner.instructions.includes("Group the documents by where the student gets them"));
+  }
+
+  /**
+   * get_matches gives IskoMatch Events' page, the one the page links to, so the assistant
+   * can send the student there. report_mistake takes any id, since it lists none, and
+   * refuses one that isn't on the site.
+   */
+  static async testEventsLink() {
+    const registry = await AgentifiedSiteTest.registry();
+    const state = await AgentifiedSiteTest.readState(registry);
+    assert.equal(state.eventsLink, EVENTS_PAGE);
+    const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
+    for (const id of ["events-link", "footer-events"]) {
+      const link = new RegExp(`id="${id}" href="([^"]+)"`).exec(page);
+      assert.ok(link, `index.html has no link with the id ${id}.`);
+      assert.equal(link[1], EVENTS_PAGE);
+    }
+    const report = await AgentifiedSiteTest.run(registry, "report_mistake", {id: "no-such-program", problem: "dates", correction: "It opens in January."});
+    assert.equal(report.status, "succeeded");
+    assert.equal(report.result.ok, false);
+    assert.equal(report.result.field, "id");
   }
 
   /**
@@ -386,6 +534,7 @@ class AgentifiedSiteTest {
     const ctx = AgentifiedSiteTest.context(loaded, registry, model, AgentifiedSiteTest.approve);
     const result = await runAgent(ctx, ctx.frontMan, "Which scholarships can I get?", null, []);
     assert.ok(model.toolNames(0).includes(`website_${READ_ACTION}`));
+    assert.ok(model.toolNames(0).includes("website_report_mistake"));
     assert.equal(model.toolResults(1)[0].status, "succeeded");
     assert.match(result.text, /found/);
     const sent = model.calls[0];
@@ -590,7 +739,14 @@ class AgentifiedSiteTest {
     assert.deepEqual(plan.programs.map((program) => program.id), [...ids, "cebuana-lhuillier-foundation-college-scholarship"]);
     const names = plan.documents.map((document) => document.name);
     assert.equal(new Set(names).size, names.length);
-    assert.equal(AgentifiedSiteTest.listText("envelope-documents").length, names.length);
+    // The page lists each program's own papers, and together they are the plan's.
+    const shown = new Set();
+    for (const program of plan.programs) {
+      for (const name of AgentifiedSiteTest.envelopeRow(document, program.name).documents.keys()) {
+        shown.add(name);
+      }
+    }
+    assert.deepEqual([...shown].sort(), [...names].sort());
     assert.ok(plan.dates.some((date) => date.what === "SM College Scholarship Program opens" && date.when === "soon"));
     const removed = await dispatchToolCall(ctx, entry, {ids: [ids[1]], remove: true}, null, []);
     assert.deepEqual(removed.result.tookOut, ["SM College Scholarship Program"]);
@@ -668,6 +824,13 @@ class AgentifiedSiteTest {
     }
     seen.push(await AgentifiedSiteTest.run(registry, ENVELOPE_ACTION, {ids: App.page.catalogIds()}));
     seen.push(await AgentifiedSiteTest.run(registry, "get_application_plan"));
+    seen.push(await AgentifiedSiteTest.run(registry, "report_mistake", {
+      id: "dost-sei-jlss",
+      problem: "dates",
+      correction: "Applications for 2027 open in January.",
+      link: "https://www.sei.dost.gov.ph/",
+    }));
+    assert.equal(seen.at(-1).result.ok, true);
     seen.push(await AgentifiedSiteTest.run(registry, WRITE_ACTION, {field: "engineering"}));
     const text = JSON.stringify(seen);
     // The values must not be in the data itself, or this test would prove nothing.
@@ -702,11 +865,12 @@ class AgentifiedSiteTest {
       const reminder = doc.getElementById("envelope-reminder");
       assert.equal(reminder.hidden, false);
       assert.equal(reminder.textContent, "Welcome back. You started this envelope on Mon, Apr 20, 2026, and last changed it on Mon, Jun 1, 2026. Answer the questions again, since your year level and grades may have changed. Papers that must be recent, like your enrollment, grades and income papers, may need new copies.");
-      const lines = AgentifiedSiteTest.listText("envelope-documents", doc);
-      const enrollment = lines.findIndex((line) => line.includes("Certificate of Enrollment"));
-      assert.ok(enrollment >= 0, lines.join("\n"));
-      assert.ok(lines[enrollment].includes("You ticked this on Mon, Apr 20, 2026. Check it's still current."), lines[enrollment]);
-      assert.ok(!lines.some((line, index) => index !== enrollment && line.includes("You ticked this")), lines.join("\n"));
+      const tes = AgentifiedSiteTest.envelopeRow(doc, "Tertiary Education Subsidy (TES)");
+      assert.equal(tes.papers.open, true, "A lone program opens by itself.");
+      const enrollment = tes.documents.get("Certificate of Enrollment or Registration Form");
+      assert.ok(enrollment, [...tes.documents.keys()].join("\n"));
+      assert.ok(enrollment.text.includes("You ticked this on Mon, Apr 20, 2026. Check it's still current."), enrollment.text);
+      assert.ok(![...tes.documents.values()].some((entry) => entry !== enrollment && entry.text.includes("You ticked this")));
       // The ring counts the documents ready. The PWD ID on the list counts only for a
       // student who says they're a PWD, or who ticks it.
       const ring = doc.getElementById("ring-done");
@@ -719,9 +883,8 @@ class AgentifiedSiteTest {
       const read = plan.documents.find((document) => document.tickedOn === "Mon, Apr 20, 2026");
       assert.equal(read.checkStillCurrent, true);
       // Unticking dates the change and drops the note; ticking again dates the tick.
-      const item = doc.getElementById("envelope-documents").children[enrollment];
-      const box = item.children[0].children[0];
-      const old = item.children[1];
+      const box = enrollment.box;
+      const old = enrollment.old;
       box.checked = false;
       box.dispatch("change");
       assert.equal(old.hidden, true);
@@ -755,7 +918,8 @@ class AgentifiedSiteTest {
       });
       assert.deepEqual([...before.page.ready], [["psa-birth-certificate", null]]);
       assert.equal(before.doc.getElementById("envelope-reminder").hidden, true);
-      assert.ok(!AgentifiedSiteTest.listText("envelope-documents", before.doc).some((line) => line.includes("You ticked this")));
+      const sm = AgentifiedSiteTest.envelopeRow(before.doc, "SM College Scholarship Program");
+      assert.ok(![...sm.documents.values()].some((entry) => entry.text.includes("You ticked this")));
       // A student who changed the envelope recently gets no reminder.
       const recent = await AgentifiedSiteTest.freshTab({
         envelope: ["sm-foundation-college-scholarship"],
@@ -799,6 +963,170 @@ class AgentifiedSiteTest {
   }
 
   /**
+   * The envelope shows each program's own papers, one program at a time. A paper that
+   * several programs need shows under each, and a tick under one shows under all.
+   */
+  static async testEnvelopeOpensOneProgramAtATime() {
+    const TES = "Tertiary Education Subsidy (TES)";
+    const SM = "SM College Scholarship Program";
+    const DOST = "DOST-SEI Junior Level Science Scholarship (JLSS)";
+    try {
+      const {page, doc} = await AgentifiedSiteTest.freshTab({
+        envelope: ["unifast-tertiary-education-subsidy", "sm-foundation-college-scholarship", "dost-sei-jlss"],
+        ready: {},
+      });
+      const row = AgentifiedSiteTest.envelopeRow.bind(null, doc);
+      // With several programs, every row starts closed.
+      assert.deepEqual([TES, SM, DOST].map((name) => row(name).papers.open), [false, false, false]);
+      // Each row lists only its program's papers, shared ones first, and names the other
+      // programs that need the same paper.
+      assert.deepEqual([...row(SM).documents.keys()], [
+        "Application form",
+        "PSA birth certificate",
+        "Grades (report card, Certificate of Grades or Transcript of Records)",
+        "Proof of family income",
+        "ID photo",
+      ]);
+      assert.deepEqual([...row(TES).documents.keys()], ["Certificate of Enrollment or Registration Form", "Valid ID", "PWD ID"]);
+      assert.ok(row(SM).documents.get("Application form").text.includes(`Also for ${DOST}`));
+      assert.ok(row(DOST).documents.get("Application form").text.includes(`Also for ${SM}`));
+      assert.ok(!row(SM).documents.get("ID photo").text.includes("Also for"));
+      // Opening one row closes the one open before.
+      const sm = row(SM);
+      sm.papers.open = true;
+      sm.papers.dispatch("toggle");
+      const tes = row(TES);
+      tes.papers.open = true;
+      tes.papers.dispatch("toggle");
+      assert.equal(sm.papers.open, false);
+      // A tick under one program shows under the others, and each row counts its own.
+      const form = row(DOST).documents.get("Application form").box;
+      form.checked = true;
+      form.dispatch("change");
+      assert.equal(row(SM).documents.get("Application form").box.checked, true);
+      assert.equal(row(SM).count.textContent, "1 of 5 ready");
+      assert.equal(row(DOST).count.textContent, "1 of 1 ready");
+      // The PWD ID counts only for a PWD, or once ticked.
+      assert.equal(row(TES).count.textContent, "0 of 2 ready");
+      assert.equal(doc.getElementById("ready-count").textContent, "1 of 7 ready");
+      // The open row stays open when the envelope is drawn again.
+      page.renderEnvelope();
+      assert.deepEqual([TES, SM, DOST].map((name) => row(name).papers.open), [true, false, false]);
+      // Taking a program out from its row moves focus to the envelope's heading.
+      row(TES).remove.dispatch("click");
+      assert.ok(!page.envelope.includes("unifast-tertiary-education-subsidy"));
+      assert.equal(doc.getElementById("envelope-heading").focused, true);
+      assert.deepEqual([SM, DOST].map((name) => row(name).papers.open), [false, false]);
+      // A program without a document list says so.
+      const bare = page.records.find((record) => !(record.documents || []).length);
+      page.updateEnvelope([bare.id]);
+      assert.equal(row(bare.name).count.textContent, "No document list");
+    } finally {
+      delete globalThis.localStorage;
+    }
+  }
+
+  /**
+   * Each card lists the papers its program asks for, before the student adds it to the
+   * envelope.
+   */
+  static async testCardsListTheirDocuments() {
+    try {
+      const {page, doc} = await AgentifiedSiteTest.freshTab(null);
+      const show = (record) => {
+        const box = doc.getElementById("filter-text");
+        box.value = record.name;
+        box.dispatch("input");
+        const details = AgentifiedSiteTest.byClass(AgentifiedSiteTest.card(doc, "browse-list", record.name), "entry-details");
+        const at = details.children.findIndex((child) => child.textContent === "Documents it asks for:");
+        assert.ok(at > 0, AgentifiedSiteTest.nodeText(details));
+        return details.children.slice(at + 1);
+      };
+      const tes = page.catalog.get("unifast-tertiary-education-subsidy");
+      const [list, note] = show(tes);
+      assert.deepEqual(list.children.map((item) => item.textContent), [
+        "Certificate of Enrollment or Registration Form",
+        "Valid ID",
+        "PWD ID, only for students with disabilities",
+      ]);
+      assert.equal(note.textContent, tes.documentNotes);
+      const bare = page.records.find((record) => !(record.documents || []).length);
+      assert.equal(show(bare)[0].textContent, "We have no document list for this one: see its official page.");
+    } finally {
+      delete globalThis.localStorage;
+    }
+  }
+
+  /**
+   * The corner button, the links to the assistant and the tab bar's Ask open its panel.
+   * The close button, Escape and the corner button close it, and focus goes back to what
+   * opened it. On phones, the panel covers the page, and the other tabs close it.
+   */
+  static async testAssistantPanelOpensAndCloses() {
+    try {
+      const {page, doc} = await AgentifiedSiteTest.freshTab(null);
+      const launcher = doc.getElementById("assistant-launcher");
+      const link = doc.getElementById("nav-assistant");
+      const tab = doc.getElementById("tab-assistant");
+      const expanded = () => [launcher, link, tab].map((control) => control.getAttribute("aria-expanded"));
+      const input = new StubElement("input");
+      doc.provide("#ns-input", [input]);
+      assert.equal(page.panel.isOpen(), false);
+      launcher.dispatch("click");
+      assert.equal(page.panel.isOpen(), true);
+      assert.deepEqual(expanded(), ["true", "true", "true"]);
+      assert.equal(input.focused, true, "The chat's input gets focus.");
+      let prevented = false;
+      doc.getElementById("assistant").dispatch("keydown", {key: "Escape", preventDefault() { prevented = true; }});
+      assert.equal(prevented, true);
+      assert.equal(page.panel.isOpen(), false);
+      assert.deepEqual(expanded(), ["false", "false", "false"]);
+      assert.equal(launcher.focused, true);
+      // A link opens the panel instead of jumping, and gets focus back when it closes.
+      let jumped = true;
+      link.dispatch("click", {preventDefault() { jumped = false; }});
+      assert.equal(jumped, false);
+      assert.equal(page.panel.isOpen(), true);
+      doc.getElementById("assistant-close").dispatch("click");
+      assert.equal(page.panel.isOpen(), false);
+      assert.equal(link.focused, true);
+      // Before the chat has an input, focus goes to the panel's heading.
+      doc.provide("#ns-input", []);
+      launcher.dispatch("click");
+      assert.equal(doc.getElementById("assistant-heading").focused, true);
+      launcher.dispatch("click");
+      assert.equal(page.panel.isOpen(), false);
+      // On a wide screen, the page stays usable beside the panel.
+      launcher.dispatch("click");
+      assert.equal(doc.getElementById("main").inert, false);
+      launcher.dispatch("click");
+    } finally {
+      delete globalThis.localStorage;
+    }
+    globalThis.matchMedia = () => ({matches: true, addEventListener() {}});
+    try {
+      const {doc} = await AgentifiedSiteTest.freshTab(null);
+      const input = new StubElement("input");
+      doc.provide("#ns-input", [input]);
+      doc.getElementById("tab-assistant").dispatch("click");
+      assert.equal(input.focused, undefined, "On phones the keyboard would cover the chat.");
+      assert.equal(doc.getElementById("assistant-heading").focused, true);
+      for (const id of ["masthead", "main", "colophon"]) {
+        assert.equal(doc.getElementById(id).inert, true, id);
+      }
+      assert.notEqual(doc.body.getAttribute("data-assistant-covers"), null);
+      // Another tab closes the panel on its way to its part of the page.
+      doc.getElementById("tab-envelope").dispatch("click");
+      assert.equal(doc.getElementById("main").inert, false);
+      assert.equal(doc.body.getAttribute("data-assistant-covers"), null);
+      assert.equal(doc.getElementById("tab-assistant").getAttribute("aria-expanded"), "false");
+    } finally {
+      delete globalThis.matchMedia;
+      delete globalThis.localStorage;
+    }
+  }
+
+  /**
    * Years after the data was last checked, no program is Pasado ka!, and every card says
    * when its data is from.
    */
@@ -828,6 +1156,20 @@ class AgentifiedSiteTest {
     assert.deepEqual(AssistantMount.DIALOGS, {});
     assert.ok(!AssistantMount.GREETING.includes("TODO"), "GREETING in site.js is not filled in.");
     assert.ok(AssistantMount.GREETING.includes("I never see your grade, income, age or city"));
+  }
+
+  /**
+   * The status line asks for a key only when the chat needs one: not when the site pays
+   * for the chat through its server, not on the demo mock, and not once the visitor has a
+   * key of their own.
+   */
+  static testNeedsKeyOnlyWhenNobodyPays() {
+    const engine = (fields) => ({ mockLLM: false, publisherFundedLLM: false, byokKey: "", ...fields });
+    assert.equal(AssistantMount.needsKey(engine({})), true);
+    assert.equal(AssistantMount.needsKey(engine({ byokKey: "demo" })), true);
+    assert.equal(AssistantMount.needsKey(engine({ publisherFundedLLM: true })), false);
+    assert.equal(AssistantMount.needsKey(engine({ mockLLM: true })), false);
+    assert.equal(AssistantMount.needsKey(engine({ byokKey: "sk-visitor-0000000000" })), false);
   }
 
   /**
@@ -923,11 +1265,161 @@ class AgentifiedSiteTest {
       document.activeElement = null;
     }
   }
+
+  /**
+   * Each card's Report a mistake form keeps GitHub closed until the report is complete,
+   * with the reason next to the answer to fix. The issue then holds the program, what the
+   * student wrote and what IskoMatch says now, and nothing from their answers. A new
+   * search draws the cards again without losing what was typed.
+   */
+  static async testReportMistakeForm() {
+    const {page, doc} = await AgentifiedSiteTest.freshTab(null);
+    page.check(PRIVATE_PROFILE);
+    const id = "sm-foundation-college-scholarship";
+    const record = page.catalog.get(id);
+    const list = `results-${page.results.get(id).group}`;
+    const parts = AgentifiedSiteTest.reportParts(AgentifiedSiteTest.card(doc, list, record.name));
+    assert.equal(parts.report.open, false, "The report starts closed.");
+    assert.equal(AgentifiedSiteTest.listText(list, doc).filter((text) => text.includes("Something wrong here? Report a mistake")).length, doc.getElementById(list).children.length);
+    const hint = parts.link.getAttribute("aria-describedby");
+    assert.ok(hint);
+    // Nothing typed yet: GitHub stays closed, and focus goes to the answer to fix.
+    assert.equal(AgentifiedSiteTest.click(parts.send), true, "An empty report must not open GitHub.");
+    assert.equal(parts.status.textContent, "Write what it should say.");
+    assert.equal(parts.correction.getAttribute("aria-invalid"), "true");
+    assert.equal(parts.correction.getAttribute("aria-describedby"), parts.status.id);
+    assert.equal(parts.correction.focused, true);
+    AgentifiedSiteTest.type(parts.correction, "The 2027 window is Feb 1 to 28.");
+    assert.equal(parts.status.textContent, "", "Typing the answer clears its message.");
+    assert.equal(parts.correction.getAttribute("aria-invalid"), null);
+    // The link is needed, and it must be a web address.
+    assert.equal(AgentifiedSiteTest.click(parts.send), true);
+    assert.equal(parts.status.textContent, "Paste the link where you saw it.");
+    assert.equal(parts.link.getAttribute("aria-describedby"), `${parts.status.id} ${hint}`);
+    assert.equal(parts.link.focused, true);
+    AgentifiedSiteTest.type(parts.link, "sm-foundation.org/scholarship");
+    assert.equal(AgentifiedSiteTest.click(parts.send), true);
+    assert.equal(parts.status.textContent, "Paste a web address that starts with https://.");
+    AgentifiedSiteTest.type(parts.link, "https://www.sm-foundation.org/scholarship");
+    assert.equal(parts.status.textContent, "");
+    assert.equal(parts.link.getAttribute("aria-describedby"), hint);
+    // Complete: the link opens GitHub's new issue with the report filled in.
+    assert.equal(AgentifiedSiteTest.click(parts.send), false, "A complete report must open GitHub.");
+    const url = new URL(parts.send.href);
+    assert.equal(`${url.origin}${url.pathname}`, MistakeReport.ISSUES_URL);
+    assert.equal(url.searchParams.get("title"), `Mistake in ${record.name}: dates or deadline`);
+    const body = url.searchParams.get("body");
+    for (const line of [
+      `**Program:** ${record.name} (\`${id}\`)`,
+      "**What's wrong:** Dates or deadline",
+      "**It should say:** The 2027 window is Feb 1 to 28.",
+      "**Seen at:** https://www.sm-foundation.org/scholarship",
+      `**IskoMatch says now:** ${record.application.timing}`,
+      "**Last checked:** Mon, Dec 7, 2026",
+    ]) {
+      assert.ok(body.includes(line), `The issue lacks "${line}".`);
+    }
+    for (const value of ["1.37", "287654", "287,654", "Zzyzx"]) {
+      assert.ok(!body.includes(value), `The issue holds the private value ${value}.`);
+    }
+    assert.ok(!/\b47\b/.test(body), "The issue holds the student's age.");
+    // Another problem changes the title and what IskoMatch says now.
+    parts.problem.value = "benefits";
+    parts.problem.dispatch("change");
+    const benefits = new URL(parts.send.href).searchParams;
+    assert.equal(benefits.get("title"), `Mistake in ${record.name}: what you get`);
+    assert.ok(benefits.get("body").includes(`**IskoMatch says now:** ${record.benefits}`));
+    // A new search draws the cards again. The report stays open, with what was typed.
+    parts.report.open = true;
+    parts.report.dispatch("toggle");
+    const box = doc.getElementById("filter-text");
+    box.value = "SM";
+    box.dispatch("input");
+    const again = AgentifiedSiteTest.reportParts(AgentifiedSiteTest.card(doc, list, record.name));
+    assert.notEqual(again.report, parts.report, "The search drew the card again.");
+    assert.equal(again.details.open, true);
+    assert.equal(again.report.open, true);
+    assert.equal(again.problem.value, "benefits");
+    assert.equal(again.correction.value, "The 2027 window is Feb 1 to 28.");
+    assert.equal(again.link.value, "https://www.sm-foundation.org/scholarship");
+    assert.equal(again.send.href, parts.send.href);
+  }
+
+  /**
+   * The assistant's report_mistake fills in the form on the program's card and sends
+   * nothing. With no card on the page, it searches for the program first. It refuses bad
+   * input, and a program the student's study place hides, without changing the page.
+   */
+  static async testReportMistakeAction() {
+    const {page, doc} = await AgentifiedSiteTest.freshTab(null);
+    const id = "dost-sei-jlss";
+    const record = page.catalog.get(id);
+    const before = doc.snapshot();
+    for (const [args, field] of [
+      [{id: "no-such-program", problem: "dates", correction: "It opens in January."}, "id"],
+      [{id: id, problem: "price", correction: "It opens in January."}, "problem"],
+      [{id: id, problem: "dates", correction: "   "}, "correction"],
+      [{id: id, problem: "dates", correction: "x".repeat(MistakeReport.MAX_CORRECTION + 1)}, "correction"],
+      [{id: id, problem: "dates", correction: "It opens in January.", link: "ftp://files.example.com/jlss"}, "link"],
+    ]) {
+      const refused = page.reportMistake(args);
+      assert.equal(refused.ok, false);
+      assert.equal(refused.field, field, refused.reason);
+    }
+    assert.deepEqual(doc.snapshot(), before, "A refused report changes nothing.");
+    // Before any check no card is on the page, so it searches for the program's name.
+    const filled = page.reportMistake({
+      id: id,
+      problem: "dates",
+      correction: "Applications for 2027 open on Jan 5.",
+      link: "https://www.sei.dost.gov.ph/",
+    });
+    assert.equal(filled.ok, true);
+    assert.equal(filled.program, record.name);
+    assert.equal(filled.searchedForIt, true);
+    assert.equal(filled.siteSaysNow, record.application.timing);
+    // The record's own date, so the test still passes after the program is checked again.
+    assert.equal(filled.lastChecked, Dates.text(record.lastChecked));
+    assert.match(filled.lastChecked, /^[A-Z][a-z]{2}, [A-Z][a-z]{2} \d{1,2}, \d{4}$/);
+    assert.match(filled.next, /^Nothing was sent\./);
+    assert.doesNotMatch(filled.next, /still needs the link/);
+    assert.equal(doc.getElementById("filter-text").value, record.name);
+    const parts = AgentifiedSiteTest.reportParts(AgentifiedSiteTest.card(doc, "browse-list", record.name));
+    assert.equal(parts.details.open, true);
+    assert.equal(parts.report.open, true);
+    assert.equal(parts.problem.value, "dates");
+    assert.equal(parts.correction.value, "Applications for 2027 open on Jan 5.");
+    assert.equal(parts.link.value, "https://www.sei.dost.gov.ph/");
+    assert.ok(new URL(parts.send.href).searchParams.get("body").includes("**It should say:** Applications for 2027 open on Jan 5."));
+    // With the card on the page, it fills in that form without searching again. A missing
+    // link is left for the student to paste.
+    const again = page.reportMistake({id: id, problem: "who", correction: "Third-year students can apply too."});
+    assert.equal(again.ok, true);
+    assert.equal(again.searchedForIt, false);
+    assert.equal(again.siteSaysNow, record.summary);
+    assert.match(again.next, /still needs the link/);
+    assert.equal(parts.problem.value, "who");
+    assert.equal(parts.correction.value, "Third-year students can apply too.");
+    assert.equal(parts.link.value, "");
+    // After a check, the card moves under its stamp with the report still filled in.
+    page.check({...IskoPage.SAMPLE});
+    const checked = AgentifiedSiteTest.reportParts(AgentifiedSiteTest.card(doc, `results-${page.results.get(id).group}`, record.name));
+    assert.equal(checked.report.open, true);
+    assert.equal(checked.correction.value, "Third-year students can apply too.");
+    // A program the student's study place hides has no card to fill in.
+    assert.equal(page.results.has("mext-undergraduate-japan"), false);
+    const shown = doc.snapshot();
+    const hidden = page.reportMistake({id: "mext-undergraduate-japan", problem: "dates", correction: "It opens in April."});
+    assert.equal(hidden.ok, false);
+    assert.equal(hidden.field, "id");
+    assert.deepEqual(doc.snapshot(), shown);
+  }
 }
 
 test("network is valid, has no demo mode and keeps its grounding and privacy rules", AgentifiedSiteTest.testNetworkIsValid);
 test("agentTools are local-only page actions, none irreversible, none taking private answers", AgentifiedSiteTest.testActionsMatchManifest);
 test("front agent reads the matches through a website tool within the call budget", AgentifiedSiteTest.testReadActionRunsAsTool);
+test("get_matches gives IskoMatch Events' page, the one the page links to", AgentifiedSiteTest.testEventsLink);
 test("before any check, the read says so and changes nothing", AgentifiedSiteTest.testReadBeforeAnyCheck);
 test("before any check, the search lists programs without stamps", AgentifiedSiteTest.testSearchBeforeAnyCheck);
 test("the form refuses a grade off its scale, then clears the message", AgentifiedSiteTest.testFormRefusesAndClears);
@@ -939,9 +1431,15 @@ test("reads change nothing on the page", AgentifiedSiteTest.testReadsLeaveThePag
 test("the assistant never gets the grade, income, age or city", AgentifiedSiteTest.testAssistantNeverSeesPrivateAnswers);
 test("the envelope remembers when it was started and when each document was ticked", AgentifiedSiteTest.testEnvelopeRemembersDates);
 test("the envelope's dates show where today falls", AgentifiedSiteTest.testDatesShowToday);
+test("the envelope shows each program's own papers, one program at a time", AgentifiedSiteTest.testEnvelopeOpensOneProgramAtATime);
+test("each card lists the papers its program asks for", AgentifiedSiteTest.testCardsListTheirDocuments);
+test("the assistant's panel opens from the corner, the links and the Ask tab, and closes", AgentifiedSiteTest.testAssistantPanelOpensAndCloses);
 test("years after the last data check, no program is Pasado ka!", AgentifiedSiteTest.testOldDataIsMarked);
 test("site.js has a greeting and no dialogs", AgentifiedSiteTest.testDialogWordsAreFilledIn);
+test("the status line asks for a key only when nobody pays for the chat", AgentifiedSiteTest.testNeedsKeyOnlyWhenNobodyPays);
 test("the page has no template text left", AgentifiedSiteTest.testAssistantSectionIsFilledIn);
 test("chat forms with several actions get the runtime's dialog", AgentifiedSiteTest.testBundlesGetRuntimeDialog);
 test("the consent card gets focus, and focus then returns to the chat", AgentifiedSiteTest.testConsentFocusesTheCardThenTheChat);
 test("a visitor typing in the page's form keeps focus when a consent card appears", AgentifiedSiteTest.testConsentLeavesFocusInThePage);
+test("Report a mistake opens GitHub only when the report is complete, and keeps what was typed", AgentifiedSiteTest.testReportMistakeForm);
+test("report_mistake fills in the form on the program's card and sends nothing", AgentifiedSiteTest.testReportMistakeAction);

@@ -1,0 +1,22 @@
+// IskoMatch Events: a second free Cloudflare Worker, files only, with no server code.
+// Its assistant's chat goes through IskoMatch's free-chat server (../wrangler.jsonc),
+// which answers this site's page too (OTHER_PAGES there).
+//
+// Deploy it from this folder: in Cloudflare, import the repository a second time as
+// "iskomatch-events" with the root folder events/, or run
+//   npx wrangler deploy -c events/wrangler.jsonc
+// It needs no secret.
+{
+  "name": "iskomatch-events",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    // Serve each file at its own address. The default would redirect
+    // bridge/action-bridge.html to bridge/action-bridge, and other sites load that page
+    // by its full name in a hidden frame.
+    "html_handling": "none"
+  },
+  "observability": {
+    "enabled": false
+  }
+}
