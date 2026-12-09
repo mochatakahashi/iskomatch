@@ -88,6 +88,25 @@ test("a place finds the events there, and online events and ones held in every r
   assert.deepEqual(ids(events.list({region: "VII"})), ["b-cebu-workshop-2027", ...ANYWHERE]);
 });
 
+test("a city asked for with \"City\" finds the events there, and not ones elsewhere in a province of that name", () => {
+  const inPerson = (id, place) => event(id, {mode: "in-person", place: {nationwide: false, venue: null, ...place}});
+  const list = [
+    inPerson("g-cdo-exam-2027", {province: "Misamis Oriental", city: "Cagayan de Oro"}),
+    inPerson("h-lucena-workshop-2027", {province: "Quezon", city: "Lucena"}),
+    inPerson("i-quezon-city-session-2027", {province: "Metro Manila", city: "Quezon City"}),
+  ];
+  const events = new Events({events: list, ...EventBuild.lookups(list, SCHOLARSHIPS), updated: "2026-12-08"}, "2026-12-08");
+  assert.deepEqual(ids(events.list({near: "Cagayan de Oro City"})), ["g-cdo-exam-2027"]);
+  assert.deepEqual(ids(events.list({near: "City of Cagayan de Oro"})), ["g-cdo-exam-2027"]);
+  assert.deepEqual(ids(events.list({near: "Cagayan de Oro"})), ["g-cdo-exam-2027"]);
+  assert.deepEqual(ids(events.list({near: "Quezon City"})), ["i-quezon-city-session-2027"], "Lucena is in Quezon province, not Quezon City");
+  assert.deepEqual(ids(events.list({near: "Quezon"})), ["h-lucena-workshop-2027", "i-quezon-city-session-2027"]);
+  assert.deepEqual(ids(events.list({near: "Lucena City"})), ["h-lucena-workshop-2027"]);
+  assert.equal(Events.cityAsked("Davao City"), "davao");
+  assert.equal(Events.cityAsked("City"), "");
+  assert.equal(Events.cityAsked("Cebu"), "");
+});
+
 test("dates find the events on those days, and undated events by their month", () => {
   const events = on("2026-12-08");
   assert.deepEqual(ids(events.list({from: "2027-01-12", to: "2027-01-31"})), ["a-online-info-2027"]);
@@ -104,6 +123,21 @@ test("an answer lists at most a dozen events and says how many more fit", () => 
   assert.equal(found.total, 15);
   assert.equal(found.events.length, Events.MOST);
   assert.equal(found.more, 3);
+});
+
+test("a search that finds nothing also gives the closest events and the filters they were found without", () => {
+  const find = (args) => EventActions.findEvents(on("2026-12-08"), HOME, "2026-12-08", args);
+  const cebuOnline = find({program: "CP-GIFTS", mode: "online"});
+  assert.equal(cebuOnline.total, 0);
+  assert.deepEqual(cebuOnline.closest.leftOut, ["mode"]);
+  assert.deepEqual(ids(cebuOnline.closest.events), ["b-cebu-workshop-2027"]);
+  const mextExamsNearDavao = find({program: "MEXT", kinds: ["exam-day"], near: "Davao"});
+  assert.deepEqual(mextExamsNearDavao.closest.leftOut, ["kinds"]);
+  assert.deepEqual(ids(mextExamsNearDavao.closest.events), ["f-expected-march-2027"]);
+  const datedInMay = find({from: "2027-05-01", to: "2027-05-31", includeUndated: false});
+  assert.deepEqual(datedInMay.closest.leftOut, ["from", "to", "includeUndated"], "steps that leave out nothing asked are skipped");
+  assert.equal(datedInMay.closest.total, 5);
+  assert.equal(find({program: "DOST-SEI"}).closest, undefined, "only a search that finds nothing gets closest events");
 });
 
 test("each event reads plainly, with its links", () => {
