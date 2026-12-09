@@ -21,6 +21,16 @@ export class EventActions {
   static MODES = ["online", "in-person", "any"];
 
   /**
+   * What find_events leaves out, step by step, when no event fits what was asked: first the
+   * kind and the way to join, then the program and the place, then the dates.
+   */
+  static LOOSER = [
+    ["kinds", "mode"],
+    ["kinds", "mode", "program", "near"],
+    ["kinds", "mode", "program", "near", "from", "to", "includeUndated"],
+  ];
+
+  /**
    * :param home: The events page's address, for each event's link.
    * :param clock: Returns the time in milliseconds. Each call works out today's date, so a
    *   page left open past midnight stays right.
@@ -45,7 +55,7 @@ export class EventActions {
   static findEventsAction(events, home, updated) {
     return {
       name: "find_events",
-      description: `Find upcoming events that help students get a scholarship: info sessions, application workshops, exam reviews, and exam and interview days. Returns today's date, the date the list was updated, at most ${Events.MOST} events (dated ones by date, then ones whose date isn't announced yet, by the month they usually happen), how many more fit, and each event's links. Call it before answering about events.`,
+      description: `Find upcoming events that help students get a scholarship: info sessions, application workshops, exam reviews, and exam and interview days. Returns today's date, the date the list was updated, at most ${Events.MOST} events (dated ones by date, then ones whose date isn't announced yet, by the month they usually happen), how many more fit, and each event's links. When nothing fits, it also returns the closest events, with the filters they were found without in leftOut, so there's no need to search again. Call it before answering about events.`,
       effect: "read",
       inputSchema: {
         type: "object",
@@ -96,14 +106,17 @@ export class EventActions {
   }
 
   /**
-   * Find the events that fit.
+   * Find the events that fit. When none does, also find the closest ones, with the first
+   * LOOSER step that finds any, so the assistant can answer without searching again.
    *
    * :param events: The Events for today.
    * :param home: The events page's address.
    * :param updated: The date the list was last updated.
    * :param args: find_events' arguments, which the runtime has checked against its
    *   inputSchema, dates included.
-   * :return: {today, listUpdated, total, events, more}.
+   * :return: {today, listUpdated, total, events, more}, and when nothing fits,
+   *   closest: {leftOut, total, events, more}, where leftOut names the filters asked for
+   *   that the closest events were found without.
    */
   static findEvents(events, home, updated, args) {
     const query = {
@@ -116,7 +129,30 @@ export class EventActions {
       includeUndated: args.includeUndated !== false,
     };
     const found = events.find(query, home);
-    return {today: found.today, listUpdated: updated, total: found.total, events: found.events, more: found.more};
+    const result = {today: found.today, listUpdated: updated, total: found.total, events: found.events, more: found.more};
+    if (found.total > 0) {
+      return result;
+    }
+    const asked = (name) => (name === "includeUndated" ? !query.includeUndated : [query[name]].flat().some(Boolean));
+    let tried = 0;
+    for (const step of EventActions.LOOSER) {
+      const leftOut = step.filter(asked);
+      // A step that leaves out nothing more would search the same way again.
+      if (leftOut.length === tried) {
+        continue;
+      }
+      tried = leftOut.length;
+      const looser = {...query};
+      for (const name of leftOut) {
+        looser[name] = name === "includeUndated" ? true : undefined;
+      }
+      const closest = events.find(looser, home);
+      if (closest.total > 0) {
+        result.closest = {leftOut, total: closest.total, events: closest.events, more: closest.more};
+        break;
+      }
+    }
+    return result;
   }
 
   /**

@@ -152,6 +152,24 @@ export class Events {
   }
 
   /**
+   * The city's name in a place asked for as "<name> City" or "City of <name>", as people
+   * write "Cagayan de Oro City" for the city of Cagayan de Oro.
+   *
+   * :param near: The place asked for.
+   * :return: The name without "City", or "" when the place isn't written that way.
+   */
+  static cityAsked(near) {
+    const words = Events.words(near);
+    if (words.length > 1 && words.at(-1) === "city") {
+      return words.slice(0, -1).join(" ");
+    }
+    if (words.length > 2 && words[0] === "city" && words[1] === "of") {
+      return words.slice(2).join(" ");
+    }
+    return "";
+  }
+
+  /**
    * :param event: A confirmed event.
    * :return: Its last day.
    */
@@ -249,7 +267,11 @@ export class Events {
         event.place.province, event.place.city, event.place.venue, regionId,
         this.places.regions[regionId], number ? `Region ${number}` : "",
       ].join(" ");
-      if (!Events.matchesWords(near, placeText)) {
+      // "Cagayan de Oro City" finds an event in the city of Cagayan de Oro. Only the city is
+      // checked then, so "Quezon City" doesn't find one elsewhere in Quezon province.
+      const city = Events.cityAsked(near);
+      const inCity = Boolean(city && event.place.city && Events.matchesWords(city, event.place.city));
+      if (!inCity && !Events.matchesWords(near, placeText)) {
         return false;
       }
     }
