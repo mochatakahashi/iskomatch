@@ -23,7 +23,7 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://iskomatch.rodmina-ibe.workers.dev/llm/v1",
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
