@@ -73,6 +73,9 @@ Limits keep the spending small:
 When the free questions run out, the assistant says so. You can then add your own key in
 ⚙ AI model settings.
 
+If Otari can't be reached, or fails on its side, the server asks it once more before the
+assistant tells you to try again. The second try doesn't count as another call.
+
 ## Privacy
 
 - Your answers stay in the browser tab and are not saved. The envelope and the documents
