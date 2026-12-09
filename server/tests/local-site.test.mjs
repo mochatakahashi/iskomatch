@@ -1,8 +1,9 @@
 // Checks the copies of both sites that npm run server and npm run events serve
 // (server/local-site.mjs): their pages send free chats to the server on this computer,
 // the rest of their manifests are the sites', and every live address is swapped for the
-// one on this computer. Also checks that the committed sites name no address on this
-// computer, since a pushed site would send visitors' requests to their own computers.
+// one on this computer. Also checks that the committed sites send free chats to IskoMatch's
+// server, paid for by the site, and name no address on this computer, since a pushed site
+// would send visitors' requests to their own computers.
 // Run from the repository root: npm test
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
@@ -56,6 +57,19 @@ class LocalSiteTests {
     }
   }
 
+  static async testLiveChatsGoToTheServer() {
+    for (const folder of [LocalSite.SITE, LocalSite.EVENTS]) {
+      const { site } = await LocalSiteTests.manifests(folder);
+      // Without publisher_funded, the runtime asks every visitor for a key of their own.
+      assert.deepEqual(site.llm_router, {
+        base_url: "https://iskomatch.rodmina-ibe.workers.dev/llm/v1",
+        publisher_funded: true,
+        mock: false,
+        byok_router: "https://api.otari.ai/api/v1",
+      });
+    }
+  }
+
   static testSwapsEachAddress() {
     const events = "https://iskomatch-events.rodmina-ibe.workers.dev";
     const site = "https://iskomatch.rodmina-ibe.workers.dev";
@@ -93,6 +107,7 @@ class LocalSiteTests {
 
 test("the local copies' pages send their free chats to the server on this computer", LocalSiteTests.testChatsGoToThisComputer);
 test("the local copies change nothing else in the manifests", LocalSiteTests.testNothingElseChanges);
+test("the live sites send their free chats to IskoMatch's server, paid for by the site", LocalSiteTests.testLiveChatsGoToTheServer);
 test("the local copies swap each live address for the one on this computer", LocalSiteTests.testSwapsEachAddress);
 test("every workers.dev address in the sites is one the local copies swap", LocalSiteTests.testKnowsEveryAddress);
 test("the committed sites name no address on this computer", LocalSiteTests.testSitesNameNoLocalAddress);
