@@ -1,5 +1,6 @@
 // Checks the free-chat server (server/proxy.js): which calls it refuses and in what words,
-// what it sends to Otari, and that the reply comes back unchanged.
+// what it sends to Otari, when it asks Otari a second time, and that the reply comes back
+// unchanged.
 // Run from the repository root: npm test
 // Otari and the allowance are stand-ins. No model is called.
 import assert from "node:assert/strict";
@@ -39,6 +40,9 @@ const CALL = {
 // The server's log lines, kept here instead of printed.
 const LOGS = [];
 FreeChat.log = (entry) => LOGS.push(JSON.stringify(entry));
+
+// No pause before a second try, except in the test that checks it.
+FreeChat.RETRY_PAUSE_MS = 0;
 
 // A streamed reply, as Otari sends it.
 const STREAM = 'data: {"model":"alibaba/qwen3.8-flash","choices":[{"delta":{"content":"Hi"}}]}\n\n'
@@ -290,44 +294,108 @@ class FreeChatTest {
   }
 
   /**
-   * Each kind of refusal from Otari becomes words the visitor can act on.
+   * Each kind of refusal from Otari becomes words the visitor can act on. Only a failure on
+   * Otari's side, or a lost connection, is tried a second time first: a refusal would come
+   * again.
    */
   static async testOtariRefusals() {
     const json = (status, body, headers = {}) => () => new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...headers } });
     const cases = [
-      [json(403, { detail: "Key has exceeded budget limit" }, { "Otari-Error-Code": "budget_exceeded" }), 429, FreeChat.SAY.allUsedUp],
-      [json(403, { detail: "Key has exceeded budget limit", code: "budget_exceeded" }), 429, FreeChat.SAY.allUsedUp],
-      [json(402, { detail: "Insufficient funds", code: "insufficient_funds" }), 429, FreeChat.SAY.allUsedUp],
-      [json(401, { detail: "API key has expired" }), 503, FreeChat.SAY.off],
-      [json(421, { detail: "Use https://eu.api.otari.ai" }), 503, FreeChat.SAY.off],
-      [json(429, { code: "rate_limited" }), 429, FreeChat.SAY.busy],
-      [json(400, { detail: "Bad request" }), 502, FreeChat.SAY.refused],
-      [() => new Response("Bad gateway", { status: 502 }), 502, FreeChat.SAY.down],
-      [new Error("connection refused"), 502, FreeChat.SAY.down],
+      [json(403, { detail: "Key has exceeded budget limit" }, { "Otari-Error-Code": "budget_exceeded" }), 429, FreeChat.SAY.allUsedUp, 1],
+      [json(403, { detail: "Key has exceeded budget limit", code: "budget_exceeded" }), 429, FreeChat.SAY.allUsedUp, 1],
+      [json(402, { detail: "Insufficient funds", code: "insufficient_funds" }), 429, FreeChat.SAY.allUsedUp, 1],
+      [json(500, { detail: "Key has exceeded budget limit", code: "budget_exceeded" }), 429, FreeChat.SAY.allUsedUp, 1],
+      [json(401, { detail: "API key has expired" }), 503, FreeChat.SAY.off, 1],
+      [json(421, { detail: "Use https://eu.api.otari.ai" }), 503, FreeChat.SAY.off, 1],
+      [json(429, { code: "rate_limited" }), 429, FreeChat.SAY.busy, 1],
+      [json(400, { detail: "Bad request" }), 502, FreeChat.SAY.refused, 1],
+      [() => new Response("Bad gateway", { status: 502 }), 502, FreeChat.SAY.down, 2],
+      [new Error("connection refused"), 502, FreeChat.SAY.down, 2],
     ];
-    for (const [reply, status, words] of cases) {
-      const { response } = await FreeChatTest.run(FreeChatTest.request(CALL), { reply });
+    for (const [reply, status, words, tries] of cases) {
+      const { response, otari } = await FreeChatTest.run(FreeChatTest.request(CALL), { reply });
       assert.equal(response.status, status, words);
       assert.equal(response.headers.get("Content-Type"), "text/plain; charset=utf-8");
       assert.equal(await response.text(), words);
+      assert.equal(otari.calls.length, tries, `${status} ${words}`);
+    }
+  }
+
+  /**
+   * After a lost connection or a failure on Otari's side, Otari gets the same call once
+   * more, after a pause, and the visitor gets that reply. The second try takes nothing more
+   * from the allowance, and its log line says it was the second.
+   */
+  static async testTriesAgain() {
+    const pause = FreeChat.RETRY_PAUSE_MS;
+    FreeChat.RETRY_PAUSE_MS = 30;
+    try {
+      const failures = {
+        "a failure on Otari's side": () => new Response("Service unavailable", { status: 503 }),
+        "a lost connection": () => {
+          throw new TypeError("Network connection lost.");
+        },
+      };
+      for (const [failure, fail] of Object.entries(failures)) {
+        LOGS.length = 0;
+        const times = [];
+        const reply = () => {
+          times.push(performance.now());
+          return times.length === 1 ? fail() : new Response(STREAM, { headers: { "Content-Type": "text/event-stream" } });
+        };
+        const { response, otari, allowance } = await FreeChatTest.run(FreeChatTest.request(CALL), { reply });
+        assert.equal(response.status, 200, failure);
+        assert.equal(response.headers.get("Access-Control-Allow-Origin"), SITE);
+        assert.equal(await response.text(), STREAM);
+        assert.equal(otari.calls.length, 2, failure);
+        assert.deepEqual(otari.calls[1], otari.calls[0], "the second try sends the same call");
+        assert.equal(allowance.taken.length, 1, "the second try takes nothing more from the allowance");
+        assert.ok(times[1] - times[0] >= 25, `the second try waits a moment after ${failure}`);
+        const [first, second] = LOGS.map((line) => JSON.parse(line));
+        assert.equal(LOGS.length, 2);
+        assert.equal("attempt" in first, false);
+        assert.equal(second.attempt, 2);
+        assert.equal(second.upstream, 200);
+      }
+    } finally {
+      FreeChat.RETRY_PAUSE_MS = pause;
     }
   }
 
   /**
    * When Otari doesn't start its reply in time, the visitor is told to try again instead of
-   * waiting on. A reply that started in time is never cut off.
+   * waiting on, and Otari isn't asked again. A second try gets only the time the first one
+   * left. A reply that started in time is never cut off.
    */
   static async testStopsWaitingForOtari() {
     const wait = FreeChat.WAIT_MS;
     FreeChat.WAIT_MS = 20;
     try {
+      let calls = 0;
+      // Like fetch, it fails at once when the time is already up.
       const silent = (url, init) => new Promise((resolve, reject) => {
-        init.signal.addEventListener("abort", () => reject(new DOMException("The operation was aborted.", "AbortError")));
+        calls += 1;
+        const stop = () => reject(new DOMException("The operation was aborted.", "AbortError"));
+        if (init.signal.aborted) {
+          stop();
+        }
+        init.signal.addEventListener("abort", stop);
       });
       const late = await new FreeChat(ENV, FreeChatTest.allowance().take, silent).handle(FreeChatTest.request(CALL));
       assert.equal(late.status, 504);
       assert.equal(late.headers.get("Content-Type"), "text/plain; charset=utf-8");
       assert.equal(await late.text(), FreeChat.SAY.down);
+      assert.equal(calls, 1, "a call that ran out of time isn't sent again");
+
+      const signals = [];
+      const failsThenSilent = (url, init) => {
+        signals.push(init.signal);
+        return signals.length === 1 ? Promise.resolve(new Response("Service unavailable", { status: 503 })) : silent(url, init);
+      };
+      const second = await new FreeChat(ENV, FreeChatTest.allowance().take, failsThenSilent).handle(FreeChatTest.request(CALL));
+      assert.equal(second.status, 504);
+      assert.equal(signals.length, 2);
+      assert.equal(signals[1], signals[0], "both tries share one time limit");
 
       let signal;
       const prompt = (url, init) => {
@@ -400,6 +468,7 @@ test("a used-up allowance says whose, and nothing reaches Otari", FreeChatTest.t
 test("Otari gets the site's key and only the runtime's call", FreeChatTest.testForwardsWithSiteKey);
 test("the streamed reply reaches the page unchanged", FreeChatTest.testStreamsReplyUnchanged);
 test("Otari's refusals become words the visitor can act on", FreeChatTest.testOtariRefusals);
+test("a lost connection or a failure on Otari's side is tried once more", FreeChatTest.testTriesAgain);
 test("a call Otari doesn't start answering in time is ended with a message", FreeChatTest.testStopsWaitingForOtari);
 test("the log holds no chat, address or key", FreeChatTest.testLogHoldsNoChat);
 test("the allowance gets a daily hash, never an address", FreeChatTest.testVisitorIdKeepsNoAddress);

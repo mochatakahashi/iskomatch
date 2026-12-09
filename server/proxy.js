@@ -61,10 +61,16 @@ export class FreeChat {
   static log = (entry) => console.log(JSON.stringify(entry));
 
   /**
-   * How long Otari may take to start its reply, in milliseconds. Past it, the visitor is
-   * told to try again instead of waiting on. Replaced in tests.
+   * How long Otari may take to start its reply, in milliseconds, a second try included.
+   * Past it, the visitor is told to try again instead of waiting on. Replaced in tests.
    */
   static WAIT_MS = 45000;
+
+  /**
+   * How long to wait before asking Otari a second time, in milliseconds, after a lost
+   * connection or a failure on its side. Replaced in tests.
+   */
+  static RETRY_PAUSE_MS = 1000;
 
   /**
    * :param env: The Worker's settings and secrets (see wrangler.jsonc): OTARI_API_KEY,
@@ -129,40 +135,72 @@ export class FreeChat {
     if (usedUp) {
       return FreeChat.refusal(429, usedUp === "visitor" ? FreeChat.SAY.visitorUsedUp : FreeChat.SAY.siteUsedUp, page);
     }
-    let reply;
-    // Otari has WAIT_MS to start its reply. Once it has, the reply streams for as long as
-    // it takes.
+    const body = JSON.stringify(this.upstreamBody(call));
+    // Otari has WAIT_MS to start its reply, a second try included. Once it has, the reply
+    // streams for as long as it takes.
     const stop = new AbortController();
     const timer = setTimeout(() => stop.abort(), FreeChat.WAIT_MS);
+    let note = {};
+    let answer;
+    try {
+      answer = await this.ask(body, stop.signal, note);
+      // A lost connection, or a failure on Otari's side, is often gone a moment later, so
+      // Otari gets the same call once more, from the same allowance. Not after a refusal,
+      // which would come again, nor once the time is up.
+      if (answer.again) {
+        await new Promise((resolve) => setTimeout(resolve, FreeChat.RETRY_PAUSE_MS));
+        note = { attempt: 2 };
+        answer = await this.ask(body, stop.signal, note);
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+    if (answer.refusal) {
+      return FreeChat.refusal(...answer.refusal, page);
+    }
+    FreeChat.log({ upstream: answer.reply.status, bytes: text.length, ...note });
+    return new Response(answer.reply.body, {
+      status: 200,
+      headers: FreeChat.cors(page, {
+        "Content-Type": answer.reply.headers.get("Content-Type") || "text/event-stream",
+        "Cache-Control": "no-store",
+      }),
+    });
+  }
+
+  /**
+   * Send the call to Otari once.
+   *
+   * :param body: The call for Otari, as upstreamBody builds it, in JSON.
+   * :param signal: Ends the call when Otari takes too long to start its reply.
+   * :param note: What this try's log line adds: {} for the first, {attempt: 2} for the second.
+   * :return: {reply} when Otari started its reply. Otherwise {refusal, again}: refusal is
+   *     [status, words] for the visitor, and again is true when one more try is worth it,
+   *     after a lost connection or a failure on Otari's side.
+   */
+  async ask(body, signal, note) {
+    let reply;
     try {
       // The browser's own Authorization header, if any, is never passed on.
       reply = await this.send(`${this.env.OTARI_API}/chat/completions`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${this.env.OTARI_API_KEY}` },
-        body: JSON.stringify(this.upstreamBody(call)),
-        signal: stop.signal,
+        body,
+        signal,
       });
     } catch {
-      const late = stop.signal.aborted;
-      FreeChat.log({ upstream: late ? "timeout" : "unreachable" });
-      return FreeChat.refusal(late ? 504 : 502, FreeChat.SAY.down, page);
-    } finally {
-      clearTimeout(timer);
+      const late = signal.aborted;
+      FreeChat.log({ upstream: late ? "timeout" : "unreachable", ...note });
+      return { refusal: [late ? 504 : 502, FreeChat.SAY.down], again: !late };
     }
     if (!reply.ok) {
       const code = await FreeChat.errorCode(reply);
-      FreeChat.log({ upstream: reply.status, code });
-      const [status, say] = FreeChat.upstreamRefusal(reply.status, code);
-      return FreeChat.refusal(status, say, page);
+      FreeChat.log({ upstream: reply.status, code, ...note });
+      const refusal = FreeChat.upstreamRefusal(reply.status, code);
+      // Words saying the service didn't answer mean the failure was on Otari's side.
+      return { refusal, again: refusal[1] === FreeChat.SAY.down };
     }
-    FreeChat.log({ upstream: reply.status, bytes: text.length });
-    return new Response(reply.body, {
-      status: 200,
-      headers: FreeChat.cors(page, {
-        "Content-Type": reply.headers.get("Content-Type") || "text/event-stream",
-        "Cache-Control": "no-store",
-      }),
-    });
+    return { reply };
   }
 
   /**
