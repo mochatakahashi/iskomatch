@@ -15,7 +15,7 @@
 
 #events,
 #how,
-#assistant { scroll-margin-top: 1rem; }
+#assistant, .event { scroll-margin-top: 1rem; }
 
 /* The sunflower panel: the promise on the left, the next event as a calendar page on the
    right. */
@@ -160,12 +160,15 @@ h1 {
 .event-facts dt { color: var(--bark); font-weight: 800; }
 .event-facts dd { margin: 0; overflow-wrap: anywhere; }
 .event-summary { margin: 0.6rem 0 0.75rem; }
-.event-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0 0.5rem; }
+/* The small print (how the date usually goes, sign-up, venue notes) as one side note, the
+   same way IskoMatch sets off what an official list says. */
+.event-asides { margin: 0.75rem 0 0; padding-left: 0.75rem; border-left: 3px solid var(--line); color: var(--bark); font-size: 0.9rem; }
+.event .event-asides p { margin: 0; }
+.event .event-asides p + p { margin-top: 0.4rem; }
+.event .event-asides .event-register { color: var(--cocoa); }
+.event-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.5rem; }
 .event-links .button { min-height: 44px; padding: 0.45rem 1.2rem; font-size: 0.98rem; }
-.event .event-usually,
-.event .event-register,
-.event .event-notes,
-.event .event-checked { margin: 0.35rem 0; color: var(--bark); font-size: 0.9rem; }
+.event .event-checked { margin: 0.35rem 0 0; color: var(--bark); font-size: 0.9rem; }
 
 /* How we check: plain text on the page, in three short columns on wide screens. */
 .how { margin: 3rem 0 1rem; max-width: 64rem; }

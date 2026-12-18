@@ -7,6 +7,7 @@
 // as "within the income limit", and the page says so.
 import { Eligibility } from "./eligibility.js";
 import { Plan, Dates } from "./plan.js";
+import { DOCUMENT_GUIDE } from "./scholarship-data.js";
 import { Taxonomy } from "./taxonomy.js";
 
 /**
@@ -138,6 +139,20 @@ export class AssistantView {
   }
 
   /**
+   * A paper's name, saying who gives it when only some students do. A bare "PWD ID" in a
+   * program's list would read as if every applicant needed one.
+   *
+   * :param page: The page object.
+   * :param id: The document id.
+   * :return: Such as "Valid ID" or "PWD ID (only for students with disabilities)".
+   */
+  static documentText(page, id) {
+    const group = (DOCUMENT_GUIDE.documents[id] || {}).onlyFor;
+    const name = page.documentName(id);
+    return group ? `${name} (only for ${Taxonomy.label(Taxonomy.GROUPS, group, "short")})` : name;
+  }
+
+  /**
    * One program's published details and the student's result for it.
    *
    * :param page: The page object.
@@ -173,7 +188,7 @@ export class AssistantView {
       publishedRules: {...(record.ruleText || {})},
       otherRequirements: [...(record.otherRequirements || [])],
       putsFirst: (record.priorityGroups || []).map((group) => Taxonomy.label(Taxonomy.GROUPS, group, "short")),
-      documents: (record.documents || []).map((document) => page.documentName(document)),
+      documents: (record.documents || []).map((document) => AssistantView.documentText(page, document)),
       documentNotes: record.documentNotes || "",
       notes: record.notes || "",
       inEnvelope: page.envelope.includes(id),

@@ -37,10 +37,10 @@ export class FreeChat {
    * What the visitor reads when a call is refused.
    */
   static SAY = {
-    visitorUsedUp: "You've used today's free questions on IskoMatch. They come back tomorrow, or you can add your own AI key in ⚙ AI model settings to keep going.",
-    siteUsedUp: "Today's free questions on IskoMatch are used up. They come back tomorrow, or you can add your own AI key in ⚙ AI model settings to keep going.",
-    allUsedUp: "IskoMatch's free questions are used up. To keep going, add your own AI key in ⚙ AI model settings.",
-    off: "Free questions are off right now. To use the assistant, add your own AI key in ⚙ AI model settings.",
+    visitorUsedUp: "You've used today's free questions on IskoMatch. They come back tomorrow, and the rest of the page still works.",
+    siteUsedUp: "Today's free questions on IskoMatch are used up. They come back tomorrow, and the rest of the page still works.",
+    allUsedUp: "IskoMatch's free questions are used up for now. The rest of the page still works.",
+    off: "Free questions are off right now. The rest of the page still works.",
     tooLong: "This chat is too long for a free question. Select New chat, then ask again.",
     busy: "The AI service is busy. Try again in a minute.",
     down: "The AI service didn't answer. Try again in a minute.",

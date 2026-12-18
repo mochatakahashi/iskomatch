@@ -323,6 +323,11 @@ class EventsSiteTest {
     month.value = "undated";
     month.dispatch("change");
     assert.deepEqual(EventsSiteTest.shownGroups(), [{heading: "Date not announced yet", ids: ["event-f-expected-march-2027"]}]);
+    // Enter, or a phone keyboard's Search key, moves focus to the first event shown.
+    const enter = {key: "Enter", prevented: false, preventDefault() { this.prevented = true; }};
+    document.getElementById("filter-program").dispatch("keydown", enter);
+    assert.equal(enter.prevented, true);
+    assert.equal(App.page.cards.get("f-expected-march-2027").focused, true);
     const program = document.getElementById("filter-program");
     program.value = "cebu";
     program.dispatch("input");

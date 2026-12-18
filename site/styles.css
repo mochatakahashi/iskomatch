@@ -163,7 +163,7 @@ h1 {
 #check-button { width: 100%; margin-top: 0.25rem; }
 
 /* Matches */
-#finder, #matches, #matches-heading, #envelope, #assistant, .group { scroll-margin-top: 1rem; }
+#finder, #matches, #matches-heading, #envelope, #assistant, .group, .entry { scroll-margin-top: 1rem; }
 .matches h2:focus { outline: none; }
 .matches h2:focus-visible { outline: 3px solid var(--cocoa); }
 .results-summary { font-size: 1.08rem; margin: 0 0 1.25rem; max-width: 46rem; }
@@ -266,7 +266,7 @@ details.group[open] > summary .group-meaning::after { content: "Hide"; }
 
 .entry-details { margin: 0.5rem 0 0.75rem; }
 .entry-details > summary { width: fit-content; padding: 0.3rem 0; color: var(--caramel); font-weight: 800; cursor: pointer; }
-.rules { list-style: none; margin: 0.6rem 0; padding: 0; display: grid; gap: 0.45rem; }
+.rules { list-style: none; margin: 0.65rem 0 0.9rem; padding: 0; display: grid; gap: 0.5rem; }
 .rule { display: flex; gap: 0.55rem; align-items: flex-start; }
 .rule-body { min-width: 0; }
 .rule-label { font-weight: 800; }
@@ -289,10 +289,30 @@ details.group[open] > summary .group-meaning::after { content: "Hide"; }
 .rule-unknown .rule-mark { background: var(--stamp-check); }
 .rule-needs-info .rule-mark { background: var(--cocoa); }
 .rule-note { display: block; color: var(--bark); font-size: 0.88rem; }
-.entry-fact { font-size: 0.95rem; }
-.entry-list { margin: 0.2rem 0 0.5rem; padding-left: 1.2rem; font-size: 0.95rem; }
-.entry .entry-note { margin: 0.2rem 0 0.6rem; color: var(--bark); font-size: 0.9rem; }
-.entry .entry-source { color: var(--bark); font-size: 0.9rem; }
+/* What a program gives, asks for and when: one row per fact, with its label beside the
+   text when the card is wide enough and above it when not. Long paragraphs come one
+   sentence per line (IskoPage.renderLines). */
+.entry-facts { margin: 0.4rem 0 0; container-type: inline-size; }
+.entry-fact { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.entry-fact dt { margin: 0 0 0.3rem; color: var(--cocoa); font: 600 1rem/1.35 var(--font-display); }
+.entry-fact dd { margin: 0; max-width: 68ch; font-size: 0.95rem; line-height: 1.55; }
+/* Low enough that the side notes below keep their own spacing, high enough to beat .entry p. */
+.entry-fact dd > p { margin: 0; }
+.entry-fact dd > p + p { margin-top: 0.4rem; }
+@container (min-width: 34rem) {
+  .entry-fact { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .entry-fact dt { margin: 0; }
+}
+.entry-list { margin: 0; padding-left: 1.15rem; list-style: disc; }
+.entry-list li::marker { color: var(--honey); }
+.entry-list li + li { margin-top: 0.3rem; }
+/* The heading of the papers only some groups give, such as a PWD ID. */
+.entry .entry-sub { margin: 0.65rem 0 0.25rem; color: var(--bark); font-size: 0.9rem; font-weight: 700; }
+.entry .entry-sub:first-child { margin-top: 0; }
+/* What the official list says, set off as a side note under the program's own list. */
+.entry .entry-note { margin: 0.65rem 0 0; padding-left: 0.75rem; border-left: 3px solid var(--line); color: var(--bark); font-size: 0.88rem; }
+.entry .entry-note:first-child { margin-top: 0; }
+.entry .entry-source { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 1rem; margin: 0; padding: 0.8rem 0 0.2rem; border-top: 1px solid var(--line); color: var(--bark); font-size: 0.9rem; }
 
 /* Report a mistake: a quiet line under a program's rules that opens a small form. */
 .entry-report { margin: 0.25rem 0 0; }
@@ -410,7 +430,7 @@ details.group[open] > summary .group-meaning::after { content: "Hide"; }
 .program-meta { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; color: var(--bark); font-size: 0.92rem; }
 .program-count { color: var(--stamp-qualify); font-weight: 800; }
 .program-body { display: grid; gap: 0.75rem; padding: 0.25rem 1.1rem 1.1rem; }
-.envelope-note { margin: 0; color: var(--bark); font-size: 0.88rem; }
+.envelope-note { margin: 0; padding-left: 0.75rem; border-left: 3px solid var(--line); color: var(--bark); font-size: 0.88rem; }
 .envelope-remove {
   justify-self: start;
   min-height: 40px;
@@ -513,6 +533,8 @@ details.group[open] > summary .group-meaning::after { content: "Hide"; }
 .date-today::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: var(--honey); }
 
 .envelope-actions { margin: 1.5rem 0 0; }
+.envelope-actions .envelope-buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+.envelope-actions .envelope-print-note { margin: 0.5rem 0 0; font-size: 0.9rem; }
 .envelope .button-quiet { border-color: var(--kraft-ink); color: var(--kraft-ink); }
 
 /* The tab bar: on phones, the four parts of the page stay one tap away. */
@@ -602,7 +624,7 @@ details.group[open] > summary .group-meaning::after { content: "Hide"; }
   .ready-ring,
   .sheet-note,
   .side-events,
-  #print-envelope { display: none !important; }
+  .envelope-actions { display: none !important; }
   main { padding: 0; }
   .envelope { margin: 0; }
   .envelope-face { background: #fff; padding: 0; box-shadow: none; }

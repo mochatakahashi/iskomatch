@@ -20,7 +20,8 @@ export class AssistantPanel {
   /**
    * The ids of IskoMatch's page. Another page passes its own where they differ.
    * tab: the tab bar's Ask, or null on a page without a tab bar.
-   * links: the other links that open the panel.
+   * links: other links that open the panel. Neither site has one: the corner button and,
+   *   on IskoMatch's phone screens, the tab bar's Ask are the ways in.
    * otherTabs: the tab bar's other tabs, which close the panel on their way to their part
    *   of the page.
    * pageParts: the parts of the page the panel covers on phones.
@@ -31,7 +32,7 @@ export class AssistantPanel {
     launcher: "assistant-launcher",
     close: "assistant-close",
     tab: "tab-assistant",
-    links: ["nav-assistant"],
+    links: [],
     otherTabs: ["tab-finder", "tab-matches", "tab-envelope"],
     pageParts: ["masthead", "main", "colophon"],
   };

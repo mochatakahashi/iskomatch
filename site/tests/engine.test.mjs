@@ -47,6 +47,28 @@ class EngineTest {
     return {...IskoPage.SAMPLE, groups: [], strengths: [], ...changes};
   }
 
+  static testSentences() {
+    assert.deepEqual(IskoPage.sentences(CATALOG.get("unifast-tertiary-education-subsidy").benefits), [
+      "Priority 1 (per PhilScholar, AY 2025-2026): PHP 20,000 per year at SUCs/LUCs, PHP 27,000 per year at private HEIs.",
+      "Priority 2: PHP 10,000 per year.",
+      "PWD add-on PHP 10,000 per year.",
+      "One-time PHP 8,000 licensure exam reimbursement (TES-3B).",
+      "2026-2027 amounts not confirmed.",
+    ]);
+    assert.deepEqual(IskoPage.sentences("Ask Dr. Cruz at St. Jude. Costs in the U.S. are covered, e.g. Rent. Up to PHP 1.5 million!"), [
+      "Ask Dr. Cruz at St. Jude.",
+      "Costs in the U.S. are covered, e.g. Rent.",
+      "Up to PHP 1.5 million!",
+    ]);
+    assert.deepEqual(IskoPage.sentences(""), []);
+    // No words are lost or changed: every program's text joins back from its sentences.
+    for (const record of RECORDS) {
+      for (const text of [record.benefits, record.application.timing]) {
+        assert.equal(IskoPage.sentences(text).join(" "), text.replace(/\s+/g, " ").trim(), record.id);
+      }
+    }
+  }
+
   static testSameScaleGrades() {
     const rule = {scale: "1to5", max: 2.0};
     assert.deepEqual(Grades.compare("1to5", 1.75, rule), {status: "pass", converted: false});
@@ -359,6 +381,7 @@ class EngineTest {
   }
 }
 
+test("long paragraphs split into sentences, never after an abbreviation", EngineTest.testSentences);
 test("grades on the same scale compare exactly", EngineTest.testSameScaleGrades);
 test("grades on different scales convert, and close cases stay uncertain", EngineTest.testCrossScaleGrades);
 test("the sample student qualifies for three programs, and a lower grade moves one", EngineTest.testSampleStudentStory);

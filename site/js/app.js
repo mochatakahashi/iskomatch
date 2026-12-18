@@ -347,6 +347,7 @@ export class IskoPage {
    */
   constructor(doc) {
     this.doc = doc;
+    this.titleBeforePrint = "";
     this.records = SCHOLARSHIP_DATA.scholarships;
     this.catalog = new Map(this.records.map((record) => [record.id, record]));
     this.names = new Map(this.records.map((record) => [record.id, record.name]));
@@ -422,8 +423,16 @@ export class IskoPage {
     this.el("profile-form").addEventListener("submit", this.onSubmit.bind(this));
     this.el("profile-form").addEventListener("change", this.onChange.bind(this));
     this.el("sample-student").addEventListener("click", this.onSample.bind(this));
+    // Browsers don't let a page pick the printer, so Save as PDF opens the same print
+    // window, and the line under the buttons says to choose Save as PDF there.
     this.el("print-envelope").addEventListener("click", IskoPage.onPrint);
+    this.el("save-envelope").addEventListener("click", IskoPage.onPrint);
+    if (typeof globalThis.addEventListener === "function") {
+      globalThis.addEventListener("beforeprint", this.onBeforePrint.bind(this));
+      globalThis.addEventListener("afterprint", this.onAfterPrint.bind(this));
+    }
     this.el("filter-text").addEventListener("input", this.onSearch.bind(this));
+    this.el("filter-text").addEventListener("keydown", this.onSearchKey.bind(this));
     this.el("filter-when").addEventListener("change", this.onSearch.bind(this));
     this.el("filter-provider").addEventListener("change", this.onSearch.bind(this));
     this.el("filter-clear").addEventListener("click", this.onClearSearch.bind(this));
@@ -1039,10 +1048,82 @@ export class IskoPage {
   }
 
   /**
+   * The page's title while it prints. A PDF saved from the print window takes the title
+   * as its file name, so the student gets "IskoMatch checklist.pdf".
+   */
+  static PRINT_TITLE = "IskoMatch checklist";
+
+  /**
+   * Name the printout. Some browsers say they're about to print more than once, so the
+   * page's own title is kept only the first time.
+   */
+  onBeforePrint() {
+    if (this.doc.title !== IskoPage.PRINT_TITLE) {
+      this.titleBeforePrint = this.doc.title;
+      this.doc.title = IskoPage.PRINT_TITLE;
+    }
+  }
+
+  /**
+   * Give the page its own title back once printing is over.
+   */
+  onAfterPrint() {
+    if (this.titleBeforePrint) {
+      this.doc.title = this.titleBeforePrint;
+      this.titleBeforePrint = "";
+    }
+  }
+
+  /**
    * Show the programs that pass the search as the student types or picks a filter.
    */
   onSearch() {
     this.renderSearch();
+  }
+
+  /**
+   * Enter, or the Search key on a phone's keyboard, takes the student to the first
+   * program found. The list already changes as they type, but many press Enter to search,
+   * and on a phone the keyboard would stay over the results. With nothing found, focus
+   * stays in the box, and the line under the filters says so.
+   *
+   * :param event: The key event.
+   */
+  onSearchKey(event) {
+    if (event.key !== "Enter" || event.isComposing) {
+      return;
+    }
+    event.preventDefault();
+    const found = this.firstFound();
+    if (!found) {
+      return;
+    }
+    if (found.group === "no") {
+      this.el("group-no").open = true;
+    }
+    const heading = found.card.children[0];
+    heading.setAttribute("tabindex", "-1");
+    heading.focus({preventScroll: true});
+    found.card.scrollIntoView?.({block: "start"});
+  }
+
+  /**
+   * The first program card on the page, top to bottom: under the stamps after a check,
+   * or in the plain list before one.
+   *
+   * :return: {card, group}, with group null before a check, or null when none shows.
+   */
+  firstFound() {
+    const lists = this.checked
+      ? [...this.byGroup().keys()].map((group) => [`results-${group}`, group])
+      : [["browse-list", null]];
+    for (const [id, group] of lists) {
+      const card = [...this.el(id).children].find((item) => item.className.split(" ").includes("entry"));
+      if (card) {
+        return {card: card, group: group};
+      }
+    }
+    return null;
   }
 
   /**
@@ -1460,56 +1541,140 @@ export class IskoPage {
     details.append(this.make("summary", "", result ? "See each rule and document" : "See its rules and documents"));
     if (result) {
       details.append(this.renderChecks(result));
-    } else {
-      details.append(this.make("p", "entry-fact", "Who can apply:"), this.renderRuleText(record));
     }
-    details.append(this.make("p", "entry-fact", `What you get: ${record.benefits}`), ...this.renderCardDocuments(record));
+    const facts = this.make("dl", "entry-facts");
+    if (!result) {
+      facts.append(this.renderFact("Who can apply", this.renderRuleText(record)));
+    }
+    facts.append(
+      this.renderFact("What you get", ...this.renderLines(record.benefits)),
+      this.renderFact("Documents", ...this.renderCardDocuments(record)),
+    );
     const others = record.otherRequirements || [];
     if (others.length) {
-      details.append(this.make("p", "entry-fact", "Also needed:"));
       const list = this.make("ul", "entry-list");
       for (const requirement of others) {
         list.append(this.make("li", "", requirement));
       }
-      details.append(list);
+      facts.append(this.renderFact("Also needed", list));
     }
-    details.append(this.make("p", "entry-fact", `When: ${record.application.timing}`));
+    facts.append(this.renderFact("When to apply", ...this.renderLines(record.application.timing)));
     const source = this.make("p", "entry-source");
     const link = this.make("a", "", "Read the official page");
     link.href = record.officialUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.append(this.make("span", "visually-hidden", " (opens in a new tab)"));
-    source.append(link, `. We last checked its rules on ${Dates.text(record.lastChecked)}.`);
-    details.append(source, this.renderReport(record, details));
+    source.append(link, this.make("span", "", `We last checked its rules on ${Dates.text(record.lastChecked)}.`));
+    details.append(facts, source, this.renderReport(record, details));
     return details;
   }
 
   /**
-   * The papers one program asks for, on its card: its own list, saying which papers only
-   * some students need, then what its official list says. The envelope shows the same
-   * papers again, program by program, with boxes to tick.
+   * One row of a card's details: a label, and what the program says under it.
+   *
+   * :param label: The label, such as "What you get".
+   * :param content: The nodes that go under it.
+   * :return: The row, a <div> holding a <dt> and a <dd>.
+   */
+  renderFact(label, ...content) {
+    const row = this.make("div", "entry-fact");
+    const value = this.make("dd", "");
+    value.append(...content);
+    row.append(this.make("dt", "", label), value);
+    return row;
+  }
+
+  /**
+   * A paragraph from the data as one line per sentence, so a long one reads in steps.
+   *
+   * :param text: The paragraph.
+   * :return: A <p> for each sentence.
+   */
+  renderLines(text) {
+    return IskoPage.sentences(text || "").map((sentence) => this.make("p", "", sentence));
+  }
+
+  /**
+   * Words before a period that end no sentence: titles, months, single letters as in
+   * "U.S.", and "e.g." or "i.e.".
+   */
+  static NOT_AN_END = /(?:\b(?:Dr|St|Sto|Sta|No|Nos|Mr|Ms|Mrs|Jr|Sr|Inc|Co|Corp|vs|etc|approx|Gov|Rep|Sen|Brgy|Ave|Prof|Engr|Atty|Hon|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)|\b[A-Za-z]|\b[a-z]\.[a-z])\.$/;
+
+  /**
+   * Split a paragraph into its sentences. A sentence ends at a period, question mark or
+   * exclamation mark followed by a space and a capital letter, a digit, a quote or a
+   * bracket, unless the word before it is in NOT_AN_END. When unsure, it does not split.
+   *
+   * :param text: The paragraph.
+   * :return: Its sentences in order, which join back into the paragraph.
+   */
+  static sentences(text) {
+    const pieces = [];
+    const ends = /[.!?](?=\s+["(]?[A-Z0-9])/g;
+    let start = 0;
+    for (let end = ends.exec(text); end; end = ends.exec(text)) {
+      const piece = text.slice(start, end.index + 1);
+      if (!IskoPage.NOT_AN_END.test(piece)) {
+        pieces.push(piece.trim());
+        start = end.index + 1;
+      }
+    }
+    pieces.push(text.slice(start).trim());
+    return pieces.filter(Boolean);
+  }
+
+  /**
+   * The papers one program asks for, on its card: the papers its students give, then
+   * those only some groups give, such as a PWD ID, then what its official list says. The
+   * envelope shows the same papers again, program by program, with boxes to tick.
+   *
+   * A paper only some groups give gets its own short list, so a PWD ID never reads as if
+   * the program were only for students with disabilities. It joins the main list only
+   * when the whole program is for that group, as OWWA's proof of an OFW parent is. The
+   * card shows the same papers whatever the student answered.
    *
    * :param record: The scholarship record.
-   * :return: The nodes to add to the card's rules.
+   * :return: The nodes for the card's Documents row.
    */
   renderCardDocuments(record) {
-    const nodes = [this.make("p", "entry-fact", "Documents it asks for:")];
+    const nodes = [];
     const ids = IskoPage.documentOrder(record.documents || []);
-    if (ids.length) {
-      const list = this.make("ul", "entry-list");
-      for (const id of ids) {
-        const group = IskoPage.onlyForGroup(id);
-        list.append(this.make("li", "", group ? `${this.documentName(id)}, only for ${group.short}` : this.documentName(id)));
+    const programGroups = Array.isArray(record.rules.requiredGroups) ? record.rules.requiredGroups : [];
+    const everyone = [];
+    const some = [];
+    for (const id of ids) {
+      const group = IskoPage.onlyForGroup(id);
+      if (group && !programGroups.includes(group.id)) {
+        const name = this.documentName(id);
+        some.push(name.toLowerCase().includes(group.short.toLowerCase()) ? name : `${name} (${group.short})`);
+      } else {
+        everyone.push(this.documentName(id));
       }
-      nodes.push(list);
-    } else {
+    }
+    if (everyone.length) {
+      nodes.push(this.renderList(everyone));
+    }
+    if (some.length) {
+      nodes.push(this.make("p", "entry-sub", "Only if it applies to you:"), this.renderList(some));
+    }
+    if (!ids.length) {
       nodes.push(this.make("p", "entry-note", "We have no document list for this one: see its official page."));
     }
     if (record.documentNotes) {
       nodes.push(this.make("p", "entry-note", record.documentNotes));
     }
     return nodes;
+  }
+
+  /**
+   * :param items: The words of each item.
+   * :return: A bulleted list of them.
+   */
+  renderList(items) {
+    const list = this.make("ul", "entry-list");
+    list.append(...items.map((item) => this.make("li", "", item)));
+    return list;
   }
 
   /**
@@ -1767,11 +1932,64 @@ export class IskoPage {
     if (this.hidden) {
       text += ` ${programs(this.hidden)} ${this.profile.studyIn === "abroad" ? "in the Philippines are" : "abroad are"} not shown because of where you want to study.`;
     }
-    const missing = AssistantView.answers(this.profile).notGiven;
-    if (missing.length) {
-      text += ` Add your ${Taxonomy.listText(missing, "and")} for a clearer result.`;
+    const toAdd = this.answersToAdd();
+    if (toAdd.length > 4) {
+      text += ` For a clearer result, add more answers, starting with your ${Taxonomy.listText(toAdd.slice(0, 3), "and")}.`;
+    } else if (toAdd.length) {
+      text += ` Add your ${Taxonomy.listText(toAdd, "and")} for a clearer result.`;
     }
     this.el("results-summary").textContent = text;
+  }
+
+  /**
+   * The answers the student left out that programs not ruled out yet are waiting on:
+   * those most programs wait on first, then in the form's order. A program a rule already
+   * rules out doesn't count, since no answer would change it.
+   *
+   * :return: Words such as "year level" or "family income".
+   */
+  answersToAdd() {
+    const counts = new Map();
+    for (const result of this.results.values()) {
+      if (result.group === "no") {
+        continue;
+      }
+      const words = new Set(result.checks
+        .filter((check) => check.status === "needs-info")
+        .map((check) => IskoPage.answerWords(check.rule, this.profile)));
+      for (const word of words) {
+        counts.set(word, (counts.get(word) || 0) + 1);
+      }
+    }
+    const order = Object.values(IskoPage.ANSWER_WORDS);
+    return [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a) || order.indexOf(a) - order.indexOf(b));
+  }
+
+  /**
+   * The words for each answer a rule can wait on, in the form's order.
+   */
+  static ANSWER_WORDS = {
+    yearLevels: "year level",
+    schoolTypes: "school type",
+    fields: "course",
+    grade: "grade",
+    incomeMaxAnnual: "family income",
+    province: "province",
+    city: "city or municipality",
+    citizenship: "citizenship",
+    maxAge: "age",
+  };
+
+  /**
+   * :param rule: The rule waiting on an answer.
+   * :param profile: The answers.
+   * :return: The answer's words. A place rule waits on the province first, then the city.
+   */
+  static answerWords(rule, profile) {
+    if (rule === "residence") {
+      return IskoPage.ANSWER_WORDS[profile.province ? "city" : "province"];
+    }
+    return IskoPage.ANSWER_WORDS[rule] || rule;
   }
 
   /**
@@ -2051,7 +2269,9 @@ export class IskoPage {
     label.append(box, this.make("span", "", document.name));
     item.append(label, old);
     if (document.onlyFor) {
-      item.append(this.make("p", "document-only", document.onlyFor));
+      // The plan's list is the same for every student, so the assistant can't tell groups
+      // from it; the words here say what to do when the group isn't the student's.
+      item.append(this.make("p", "document-only", `${document.onlyFor} Skip it if that's not you.`));
     }
     const others = document.neededBy.filter((name) => name !== program);
     if (others.length) {

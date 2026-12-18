@@ -21,7 +21,7 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Allowance"] }],
   "vars": {
-    // "on" or "off". When off, visitors can still use their own key.
+    // "on" or "off". When off, the chat tells visitors that free questions are off.
     "FREE_CHATS": "on",
     // Otari's API for a US key. A key from Otari's EU region needs
     // https://eu.api.otari.ai/api/v1 instead.

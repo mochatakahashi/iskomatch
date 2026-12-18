@@ -47,7 +47,7 @@ export class AssistantMount {
       booted.engine.onConsent = AssistantMount.consent;
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "The assistant isn't available right now. You can still use the page directly."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();

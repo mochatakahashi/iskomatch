@@ -42,6 +42,7 @@ globalThis.Option = StubOption;
 const { App, Clock, IskoPage, MistakeReport } = await import("../js/app.js");
 Clock.now = () => new Date(2026, 11, 7, 12);
 const { Dates } = await import("../js/plan.js");
+const { Eligibility } = await import("../js/eligibility.js");
 const { registerActions } = await import("../site-actions.js");
 // site.js boots the runtime only in a browser. Here it gives the greeting and dialogs.
 const { AssistantMount } = await import("../site.js");
@@ -573,6 +574,9 @@ class AgentifiedSiteTest {
       "DOST-SEI Undergraduate Scholarship (Merit and RA 7687)",
     ]);
     assert.equal(status.textContent, "2 programs match. Answer the questions to see which ones fit you.");
+    // Enter, or a phone keyboard's Search key, moves focus to the first program listed.
+    document.getElementById("filter-text").dispatch("keydown", {key: "Enter"});
+    assert.equal(document.getElementById("browse-list").children[0].children[0].focused, true);
     assert.equal(document.getElementById("browse").hidden, false);
     assert.equal(document.getElementById("groups").hidden, true);
     assert.equal(clear.hidden, false);
@@ -581,7 +585,7 @@ class AgentifiedSiteTest {
     const card = document.getElementById("browse-list").children[0];
     assert.equal(card.className, "entry entry-browse");
     const words = AgentifiedSiteTest.listText("browse-list")[0];
-    assert.ok(words.includes("Who can apply:"), words);
+    assert.ok(words.includes("Who can apply"), words);
     assert.ok(words.includes("Regular second-year student (moving up to 3rd year) when applying."), words);
     assert.ok(words.includes("Add to my envelope"), words);
     // CHED runs several programs; the one with CHED in its name comes first.
@@ -772,6 +776,13 @@ class AgentifiedSiteTest {
     // Silipin muna now holds Tulong Dunong too; it has no dates, so the filter hides it.
     assert.equal(document.getElementById("count-check").textContent, "0 of 4 programs");
     assert.equal(status.textContent, `Showing 3 of ${total} programs.`);
+    const enter = {key: "Enter", prevented: false, preventDefault() { this.prevented = true; }};
+    document.getElementById("filter-text").dispatch("keydown", enter);
+    assert.equal(enter.prevented, true);
+    const firstShown = document.getElementById("results-qualify").children[0].children[0];
+    assert.equal(firstShown.textContent, "Free Higher Education (Free Tuition) under RA 10931");
+    assert.equal(firstShown.focused, true);
+    document.getElementById("filter-text").dispatch("keydown", {key: "a", preventDefault: () => assert.fail("A letter must type as usual.")});
     assert.equal(App.page.getState().results.length, total, "The search must not narrow what the assistant reads.");
     // The envelope button of a card shown still works.
     const sm = document.getElementById("results-no").children[notFitting.indexOf("SM College Scholarship Program")];
@@ -792,6 +803,10 @@ class AgentifiedSiteTest {
     AgentifiedSiteTest.search("valenzuela");
     assert.deepEqual(AgentifiedSiteTest.entryNames("results-no"), ["Dr. Pio Valenzuela Scholarship Program (DPVSP)"]);
     assert.equal(others.open, true);
+    others.open = false;
+    document.getElementById("filter-text").dispatch("keydown", {key: "Enter"});
+    assert.equal(others.open, true);
+    assert.equal(document.getElementById("results-no").children[0].children[0].focused, true);
     AgentifiedSiteTest.search("zzyzx");
     assert.equal(status.textContent, "No program matches your search.");
     document.getElementById("filter-clear").dispatch("click");
@@ -810,6 +825,22 @@ class AgentifiedSiteTest {
     await AgentifiedSiteTest.run(registry, "get_scholarship", {id: "dost-sei-jlss"});
     await AgentifiedSiteTest.run(registry, "get_application_plan");
     assert.deepEqual(document.snapshot(), before);
+  }
+
+  /**
+   * The assistant reads a paper only some groups give with its group, so it can't tell a
+   * student that TES wants a PWD ID from everyone.
+   */
+  static async testAssistantReadsWhoGivesEachPaper() {
+    const registry = await AgentifiedSiteTest.registry();
+    const tes = await AgentifiedSiteTest.run(registry, "get_scholarship", {id: "unifast-tertiary-education-subsidy"});
+    assert.deepEqual([...tes.result.documents].sort(), [
+      "Certificate of Enrollment or Registration Form",
+      "PWD ID (only for students with disabilities)",
+      "Valid ID",
+    ]);
+    const owwa = await AgentifiedSiteTest.run(registry, "get_scholarship", {id: "owwa-edsp"});
+    assert.ok(owwa.result.documents.includes("Proof that a parent is an OFW (only for OFW dependents)"), owwa.result.documents.join("\n"));
   }
 
   /**
@@ -1032,7 +1063,9 @@ class AgentifiedSiteTest {
 
   /**
    * Each card lists the papers its program asks for, before the student adds it to the
-   * envelope.
+   * envelope. Papers only some groups give, such as a PWD ID, come in their own list, so
+   * they never read as the program's rule; one stays in the main list when the whole
+   * program is for that group.
    */
   static async testCardsListTheirDocuments() {
     try {
@@ -1041,19 +1074,23 @@ class AgentifiedSiteTest {
         const box = doc.getElementById("filter-text");
         box.value = record.name;
         box.dispatch("input");
-        const details = AgentifiedSiteTest.byClass(AgentifiedSiteTest.card(doc, "browse-list", record.name), "entry-details");
-        const at = details.children.findIndex((child) => child.textContent === "Documents it asks for:");
-        assert.ok(at > 0, AgentifiedSiteTest.nodeText(details));
-        return details.children.slice(at + 1);
+        const facts = AgentifiedSiteTest.byClass(AgentifiedSiteTest.card(doc, "browse-list", record.name), "entry-facts");
+        const row = facts.children.find((child) => child.children[0].textContent === "Documents");
+        assert.ok(row, AgentifiedSiteTest.nodeText(facts));
+        return row.children[1].children;
       };
       const tes = page.catalog.get("unifast-tertiary-education-subsidy");
-      const [list, note] = show(tes);
+      const [list, heading, some, note] = show(tes);
       assert.deepEqual(list.children.map((item) => item.textContent), [
         "Certificate of Enrollment or Registration Form",
         "Valid ID",
-        "PWD ID, only for students with disabilities",
       ]);
+      assert.equal(heading.textContent, "Only if it applies to you:");
+      assert.deepEqual(some.children.map((item) => item.textContent), ["PWD ID (students with disabilities)"]);
       assert.equal(note.textContent, tes.documentNotes);
+      const owwa = show(page.catalog.get("owwa-edsp"));
+      assert.ok(owwa[0].children.some((item) => item.textContent === "Proof that a parent is an OFW"), AgentifiedSiteTest.nodeText(owwa[0]));
+      assert.ok(!owwa.some((node) => node.textContent === "Only if it applies to you:"));
       const bare = page.records.find((record) => !(record.documents || []).length);
       assert.equal(show(bare)[0].textContent, "We have no document list for this one: see its official page.");
     } finally {
@@ -1062,38 +1099,117 @@ class AgentifiedSiteTest {
   }
 
   /**
-   * The corner button, the links to the assistant and the tab bar's Ask open its panel.
-   * The close button, Escape and the corner button close it, and focus goes back to what
-   * opened it. On phones, the panel covers the page, and the other tabs close it.
+   * The assistant's panel shows the chat alone, to everyone: neither ?dev=1 nor a choice an
+   * earlier version saved in the browser brings back the runtime's developer view, model
+   * status, own-key settings, agents box, actions list or instructions window.
+   */
+  static async testNoDeveloperView() {
+    const css = await readFile(new URL("../base.css", import.meta.url), "utf8");
+    assert.doesNotMatch(css, /data-dev/, "No style depends on developer mode.");
+    const rule = css.match(/#agent-app \[data-ns-slot="header"\],[^{]*\{ display: none !important; \}/);
+    assert.ok(rule, "One rule hides the developer view's parts.");
+    for (const part of ['[data-ns-slot="agents"]', '[data-ns-slot="settings"]', ".ns-action-status", ".ns-modal", ".ns-dev", ".ns-breadcrumb"]) {
+      assert.ok(rule[0].includes(`#agent-app ${part}`), part);
+    }
+  }
+
+  /**
+   * With answers left out, the summary names those that programs still in the running
+   * wait on, the most-awaited first: a blank form starts with the year level, not with the
+   * private answers. A full form gets no such line.
+   */
+  static async testSummaryNamesTheAnswersToAdd() {
+    try {
+      const {page, doc} = await AgentifiedSiteTest.freshTab(null);
+      const blank = {
+        yearLevel: "", schoolType: "", field: "", course: "", gradeScale: "", grade: null, incomeAnnual: null,
+        province: "", city: "", studyIn: "", citizenship: "", age: null, groups: [], strengths: [], hasScholarship: null,
+      };
+      const summary = (profile) => {
+        page.profile = profile;
+        page.results = Eligibility.matchAll(profile, page.records, page.today()).results;
+        page.hidden = 0;
+        page.renderSummary(page.byGroup());
+        return doc.getElementById("results-summary").textContent;
+      };
+      assert.match(summary(blank), / For a clearer result, add more answers, starting with your year level, citizenship and school type\.$/);
+      assert.match(summary({...IskoPage.SAMPLE, gradeScale: "", grade: null}), / Add your grade for a clearer result\.$/);
+      assert.match(summary({...IskoPage.SAMPLE, city: ""}), / Add your city or municipality for a clearer result\.$/);
+      assert.ok(!summary(IskoPage.SAMPLE).includes("clearer result"));
+    } finally {
+      delete globalThis.localStorage;
+    }
+  }
+
+  /**
+   * A PDF saved from the print window takes the page's title as its file name, so the
+   * page calls itself "IskoMatch checklist" while it prints, then gets its title back.
+   * Print and Save as PDF are two buttons; both open the print window, since a page can't
+   * pick the printer, and the line under them says to choose Save as PDF there.
+   */
+  static async testPrintingNamesThePdf() {
+    try {
+      const {page, doc} = await AgentifiedSiteTest.freshTab(null);
+      const title = "IskoMatch: find the scholarships you can apply for";
+      doc.title = title;
+      page.onBeforePrint();
+      assert.equal(doc.title, "IskoMatch checklist");
+      page.onBeforePrint();
+      page.onAfterPrint();
+      assert.equal(doc.title, title);
+      const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+      assert.match(html, /id="print-envelope"[^>]*>Print my checklist</);
+      assert.match(html, /id="save-envelope"[^>]*>Save as PDF</);
+      assert.match(html, /id="save-note"[^>]*>Save as PDF opens your browser's print window\. Choose "Save as PDF" there as the printer\.</);
+      let printed = 0;
+      globalThis.print = () => {
+        printed += 1;
+      };
+      doc.getElementById("print-envelope").dispatch("click");
+      doc.getElementById("save-envelope").dispatch("click");
+      assert.equal(printed, 2);
+    } finally {
+      delete globalThis.print;
+      delete globalThis.localStorage;
+    }
+  }
+
+  /**
+   * The corner button and the tab bar's Ask open the assistant's panel, and nothing else
+   * does: the menu has no Ask link. The close button, Escape and the corner button close
+   * it, and focus goes back to what opened it. On phones, the panel covers the page, and
+   * the other tabs close it.
    */
   static async testAssistantPanelOpensAndCloses() {
     try {
       const {page, doc} = await AgentifiedSiteTest.freshTab(null);
+      const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+      const openers = [...html.matchAll(/id="([^"]+)"[^>]*aria-controls="assistant"/g)].map((match) => match[1]);
+      assert.deepEqual(openers, ["tab-assistant", "assistant-launcher"]);
       const launcher = doc.getElementById("assistant-launcher");
-      const link = doc.getElementById("nav-assistant");
       const tab = doc.getElementById("tab-assistant");
-      const expanded = () => [launcher, link, tab].map((control) => control.getAttribute("aria-expanded"));
+      const expanded = () => [launcher, tab].map((control) => control.getAttribute("aria-expanded"));
       const input = new StubElement("input");
       doc.provide("#ns-input", [input]);
       assert.equal(page.panel.isOpen(), false);
       launcher.dispatch("click");
       assert.equal(page.panel.isOpen(), true);
-      assert.deepEqual(expanded(), ["true", "true", "true"]);
+      assert.deepEqual(expanded(), ["true", "true"]);
       assert.equal(input.focused, true, "The chat's input gets focus.");
       let prevented = false;
       doc.getElementById("assistant").dispatch("keydown", {key: "Escape", preventDefault() { prevented = true; }});
       assert.equal(prevented, true);
       assert.equal(page.panel.isOpen(), false);
-      assert.deepEqual(expanded(), ["false", "false", "false"]);
+      assert.deepEqual(expanded(), ["false", "false"]);
       assert.equal(launcher.focused, true);
-      // A link opens the panel instead of jumping, and gets focus back when it closes.
+      // The tab bar's Ask opens the panel instead of jumping, and gets focus back when it closes.
       let jumped = true;
-      link.dispatch("click", {preventDefault() { jumped = false; }});
+      tab.dispatch("click", {preventDefault() { jumped = false; }});
       assert.equal(jumped, false);
       assert.equal(page.panel.isOpen(), true);
       doc.getElementById("assistant-close").dispatch("click");
       assert.equal(page.panel.isOpen(), false);
-      assert.equal(link.focused, true);
+      assert.equal(tab.focused, true);
       // Before the chat has an input, focus goes to the panel's heading.
       doc.provide("#ns-input", []);
       launcher.dispatch("click");
@@ -1433,10 +1549,14 @@ test("update_envelope puts programs in and takes them out", AgentifiedSiteTest.t
 test("after a check, the filters narrow each stamp's list", AgentifiedSiteTest.testFiltersNarrowTheMatches);
 test("reads change nothing on the page", AgentifiedSiteTest.testReadsLeaveThePage);
 test("the assistant never gets the grade, income, age or city", AgentifiedSiteTest.testAssistantNeverSeesPrivateAnswers);
+test("the assistant reads which papers only some groups give", AgentifiedSiteTest.testAssistantReadsWhoGivesEachPaper);
 test("the envelope remembers when it was started and when each document was ticked", AgentifiedSiteTest.testEnvelopeRemembersDates);
 test("the envelope's dates show where today falls", AgentifiedSiteTest.testDatesShowToday);
 test("the envelope shows each program's own papers, one program at a time", AgentifiedSiteTest.testEnvelopeOpensOneProgramAtATime);
 test("each card lists the papers its program asks for", AgentifiedSiteTest.testCardsListTheirDocuments);
+test("Print and Save as PDF open the print window, and the PDF is named IskoMatch checklist", AgentifiedSiteTest.testPrintingNamesThePdf);
+test("the summary names the answers that programs still wait on", AgentifiedSiteTest.testSummaryNamesTheAnswersToAdd);
+test("the assistant's panel has no developer view, even with ?dev=1", AgentifiedSiteTest.testNoDeveloperView);
 test("the assistant's panel opens from the corner, the links and the Ask tab, and closes", AgentifiedSiteTest.testAssistantPanelOpensAndCloses);
 test("years after the last data check, no program is Pasado ka!", AgentifiedSiteTest.testOldDataIsMarked);
 test("site.js has a greeting and no dialogs", AgentifiedSiteTest.testDialogWordsAreFilledIn);

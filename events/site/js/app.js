@@ -110,6 +110,7 @@ export class EventsPage {
   start() {
     this.fillFilters();
     this.el("filter-program").addEventListener("input", this.render.bind(this));
+    this.el("filter-program").addEventListener("keydown", this.onSearchKey.bind(this));
     for (const id of ["filter-kind", "filter-mode", "filter-region", "filter-month"]) {
       this.el(id).addEventListener("change", this.render.bind(this));
     }
@@ -119,7 +120,7 @@ export class EventsPage {
     this.render();
     this.showLinked(globalThis.location ? globalThis.location.hash : "");
     // This page has no tab bar: on phones too, the corner button opens the panel.
-    this.panel = new AssistantPanel(this.doc, {tab: null, links: ["nav-assistant", "intro-ask"], otherTabs: []});
+    this.panel = new AssistantPanel(this.doc, {tab: null, otherTabs: []});
     this.panel.start();
   }
 
@@ -314,20 +315,25 @@ export class EventsPage {
     }
     const title = this.make("h4", "event-title", event.title);
     title.id = `${card.id}-title`;
-    body.append(kind, title, this.facts(event, brief));
+    body.append(kind, title, this.facts(event, brief), this.make("p", "event-summary", event.summary));
+    // The small print goes together under the summary, so the buttons come last.
+    const asides = [];
     if (event.when.usually) {
-      body.append(this.make("p", "event-usually", event.when.usually));
+      asides.push(this.make("p", "event-usually", event.when.usually));
     }
-    body.append(this.make("p", "event-summary", event.summary));
-    body.append(this.links(event));
     if (event.registration && (event.registration.closes || event.registration.note)) {
       const closes = event.registration.closes ? `Sign-up closes ${EventDates.text(event.registration.closes)}.` : "";
-      body.append(this.make("p", "event-register", [closes, event.registration.note || ""].filter(Boolean).join(" ")));
+      asides.push(this.make("p", "event-register", [closes, event.registration.note || ""].filter(Boolean).join(" ")));
     }
     if (event.notes) {
-      body.append(this.make("p", "event-notes", event.notes));
+      asides.push(this.make("p", "event-notes", event.notes));
     }
-    body.append(this.make("p", "event-checked", `Checked ${EventDates.text(event.lastChecked)}.`));
+    if (asides.length) {
+      const box = this.make("div", "event-asides");
+      box.append(...asides);
+      body.append(box);
+    }
+    body.append(this.links(event), this.make("p", "event-checked", `Checked ${EventDates.text(event.lastChecked)}.`));
     card.append(this.chip(events, event), body);
     this.cards.set(event.id, card);
     return card;
@@ -448,6 +454,25 @@ export class EventsPage {
       this.el(id).value = "";
     }
     this.render();
+  }
+
+  /**
+   * Enter, or the Search key on a phone's keyboard, takes the student to the first event
+   * shown. The list already changes as they type, but many press Enter to search, and on
+   * a phone the keyboard would stay over the list. With nothing shown, focus stays put.
+   *
+   * :param event: The key event.
+   */
+  onSearchKey(event) {
+    if (event.key !== "Enter" || event.isComposing) {
+      return;
+    }
+    event.preventDefault();
+    const first = this.cards.values().next().value;
+    if (first) {
+      first.focus({preventScroll: true});
+      first.scrollIntoView?.({block: "start"});
+    }
   }
 
   /**

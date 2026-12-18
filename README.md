@@ -72,13 +72,25 @@ Limits keep the spending small:
   site get more.
 - The server's Otari key has a spending limit of its own.
 
-When the free questions run out, the assistant says so. You can then add your own key in
-⚙ AI model settings.
+When the free questions run out, the assistant says so, and they come back the next day.
+
+The assistant's panel shows only the chat, to everyone. `site/base.css` hides the rest of
+what the runtime shows: its model status, its Developer button and developer view, the list
+of the page's actions, the window that shows an agent's instructions, ⚙ AI model settings
+(for an own AI key) and the "Agents working for you" box, also with `?dev=1` in the
+address. The key, the model and the limits stay on the server, and the instructions are
+public in each site's network file. The one-line note under the chat says the questions are free up
+to a daily limit and where they go, and links to the
+[terms and privacy page](site/terms.html), which says what the assistant can do and who it
+asks.
 
 If Otari can't be reached, or fails on its side, the server asks it once more before the
 assistant tells you to try again. The second try doesn't count as another call.
 
 ## Privacy
+
+Both sites link to one page, [site/terms.html](site/terms.html), with these notes in plain
+words and the terms of use. Change it with the code it describes, and update its date.
 
 - Your answers stay in the browser tab and are not saved. The envelope and the documents
   you tick, with the dates you started it and ticked each one, are kept in this browser
@@ -89,8 +101,7 @@ assistant tells you to try again. The second try doesn't count as another call.
 - Your chats with the assistant go through IskoMatch's server to Otari, which answers
   them, and the server keeps no copy. To count your free questions, it keeps a one-way
   hash of your internet address, never the address itself, and deletes the counts when
-  the next day's count starts. With your own AI key, your chats go straight to the
-  provider you choose instead.
+  the next day's count starts.
 - When the assistant asks IskoMatch Events, only the request on the card goes to its
   assistant, which answers through the same AI service. IskoMatch Events' own server only
   sends the page's files and the event list, and keeps nothing.
@@ -114,7 +125,7 @@ approval: always read the official page before you apply.
 You need Node.js 22 or later. There is nothing to install.
 
 ```sh
-npm run serve   # IskoMatch at http://127.0.0.1:8080, with your own AI key
+npm run serve   # IskoMatch at http://127.0.0.1:8080, without the chat (see Run the server)
 npm test        # the engine, both pages, the assistants' actions and the server
 npm run check   # the data, the event list, the shared files and both agent networks
 npm run build   # after you change the data, the event list, a shared file or a .hocon
@@ -139,8 +150,7 @@ To try it on this computer:
    site. The first run fetches Wrangler, Cloudflare's tool.
 3. For IskoMatch Events, run `npm run events` in a second terminal and open
    http://[::1]:8081. Its chats go to the same server, and IskoMatch's assistant asks
-   this copy. The two sites open on different host names, so a key you save on one isn't
-   sent to the other.
+   this copy.
 
 To put it on Cloudflare (the free plan is enough):
 

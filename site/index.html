@@ -22,7 +22,6 @@
         <li><a href="#finder">Your answers</a></li>
         <li><a href="#matches">Your matches</a></li>
         <li><a href="#envelope">Your envelope</a></li>
-        <li><a id="nav-assistant" href="#assistant" aria-controls="assistant" aria-expanded="false">Ask IskoMatch</a></li>
       </ul>
     </nav>
   </header>
@@ -276,7 +275,13 @@
             </div>
           </div>
 
-          <p class="envelope-actions"><button type="button" id="print-envelope" class="button button-quiet">Print my checklist</button></p>
+          <div class="envelope-actions">
+            <p class="envelope-buttons">
+              <button type="button" id="print-envelope" class="button button-quiet">Print my checklist</button>
+              <button type="button" id="save-envelope" class="button button-quiet" aria-describedby="save-note">Save as PDF</button>
+            </p>
+            <p id="save-note" class="envelope-print-note">Save as PDF opens your browser's print window. Choose "Save as PDF" there as the printer.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -287,6 +292,7 @@
     <p>IskoMatch is a student project. No scholarship provider runs it, and a match here is not an approval: always read the official page before you apply.</p>
     <p>Info sessions, application workshops and exam days: <a id="footer-events" href="https://iskomatch-events.rodmina-ibe.workers.dev/">IskoMatch Events</a>.</p>
     <p>Rules last checked <span id="data-updated">Mon, Dec 7, 2026</span>. The data is open: <a href="data/scholarships.json">scholarships</a> and <a href="data/documents.json">document guide</a>, under the Apache 2.0 license.</p>
+    <p><a href="terms.html" target="_blank">Terms and privacy<span class="visually-hidden"> (opens in a new tab)</span></a></p>
   </footer>
 
   <nav id="tabbar" class="tabbar" aria-label="On this page">
@@ -324,8 +330,7 @@
           <div data-ns-slot="chat"></div>
         </div>
         <div class="assistant-about">
-          <p>Ask why a program fits you or not, what it needs, or for a step-by-step plan for your envelope. When you ask, it can also change your search and put programs in your envelope. With your OK on a card, it can ask IskoMatch Events for info sessions and exam days.</p>
-          <p>The assistant reads your matches, not your grade, family income, age, city or groups: it only sees whether each rule passes, which can hint at some of your answers. You can ask for free, up to a daily limit: IskoMatch's server sends your messages to Otari, the AI service that answers them, and keeps no copy. With your own key in the settings below, they go straight to the provider you choose.</p>
+          <p>Free, up to a daily limit. IskoMatch's server sends your messages to Otari, the AI service that answers them, and keeps no copy. More in <a href="terms.html#privacy" target="_blank">Terms and privacy<span class="visually-hidden"> (opens in a new tab)</span></a>.</p>
         </div>
         <div data-ns-slot="settings"></div>
       </div>

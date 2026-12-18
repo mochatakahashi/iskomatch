@@ -406,6 +406,21 @@ main { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem 3rem; }
 #agent-app .ns-chat { background: var(--ns-bg); }
 /* The panel's heading already names the assistant. */
 #agent-app .ns-header .ns-title { display: none; }
+/* Everyone gets the chat alone. The "Agents working for you" box, the list of the page's
+   actions, the runtime's model status, its Developer button, the settings for an own AI
+   key, the window with an agent's instructions and the runtime's developer view (its agent
+   graph, log and address line) are never shown. The runtime still turns its developer mode
+   on with ?dev=1, or with a choice an earlier version of the site saved in the browser, so
+   these rules don't depend on it. The site's key, model and daily limits stay on the
+   server, and the instructions are public in the network file. The terms and privacy page
+   says in plain words what the assistant can do and who it asks. */
+#agent-app [data-ns-slot="header"],
+#agent-app [data-ns-slot="agents"],
+#agent-app [data-ns-slot="settings"],
+#agent-app .ns-action-status,
+#agent-app .ns-modal,
+#agent-app .ns-dev,
+#agent-app .ns-breadcrumb { display: none !important; }
 #agent-app .ns-agents { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 10px; }
 #agent-app #ns-anodes { display: flex; flex-wrap: wrap; gap: 6px; }
 #agent-app .ns-anode { padding: 5px 9px; }
