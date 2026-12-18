@@ -1,3 +1,4 @@
+// Changed by agentic-web. See README.md in this folder for what changed.
 // turn-status.js — user-facing projection of detailed execution events.
 //
 // The trace and stream APIs retain every event for developer consumers. This

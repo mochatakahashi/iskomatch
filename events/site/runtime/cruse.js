@@ -103,6 +103,16 @@ export function consolidateIntakePresentations(presentations) {
   return normalizePresentation({ version: 1, components }).presentation;
 }
 
+// engine.js keeps each shown presentation in the chat history under a line such as
+// "CRUSE presentation turn: s5". A model sometimes copies that line into its next answer,
+// where the chat would show it. It is history bookkeeping, never part of an answer.
+const COPIED_TURN_LINE = /[ \t]*CRUSE presentation turn:[ \t]*\S*/gi;
+
+function dropCopiedTurnLines(text) {
+  const cleaned = text.replace(COPIED_TURN_LINE, "");
+  return cleaned === text ? text : cleaned.replace(/\n{3,}/g, "\n\n").trim();
+}
+
 // Preserve AAOSA metadata for parent agents, while exposing its human answer to
 // the UI. Handle presentation fences inside Response as well as outside it.
 export function parseAgentResponse(raw, source = {}) {
@@ -139,6 +149,7 @@ export function parseAgentResponse(raw, source = {}) {
   // stripping any fences placed beside an AAOSA envelope.
   text = strip(unwrap(text));
   if (!protocol) text = strip(unwrap(text));
+  text = dropCopiedTurnLines(text);
   const merged = [];
   for (const proposal of proposals) {
     const normalized = normalizePresentation(proposal, source.invocation || "component");

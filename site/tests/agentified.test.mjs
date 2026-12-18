@@ -458,6 +458,12 @@ class AgentifiedSiteTest {
     assert.ok(instructions.includes("Partner tools ask another site's assistant"));
     assert.ok(instructions.includes("always give its link from website_get_matches"));
     assert.ok(instructions.includes("ask iskomatch_events"));
+    // A request to IskoMatch Events carries the program and the question, not the student:
+    // a live take once sent "Student is 2nd year, Cebu, IT/Engineering" for a student from
+    // Quezon City.
+    assert.ok(instructions.includes("The request names the program and only what the student asked for"));
+    assert.ok(instructions.includes("Never add the student's year level, course, school, province or city unless they wrote it in this chat."));
+    assert.ok(instructions.includes("Never guess where the student lives."));
     assert.deepEqual(loaded.manifest.allowed_peers, [new URL(EVENTS_PAGE).origin]);
     assert.equal(loaded.config.link_labels[EVENTS_NETWORK], "IskoMatch Events");
     // Two agents: the front agent delegates plans to the planner, and asks the partner.
@@ -1112,6 +1118,25 @@ class AgentifiedSiteTest {
   }
 
   /**
+   * The runtime keeps each table or form the chat showed in its history, under a line such
+   * as "CRUSE presentation turn: s5". A model once copied that line into its next answer,
+   * and the chat showed it. An answer drops the line, wherever it stands, and keeps the
+   * rest, tables included.
+   */
+  static async testCopiedTurnLineIsDropped() {
+    const { parseAgentResponse } = await import("../runtime/cruse.js");
+    const text = (raw) => parseAgentResponse(raw).text;
+    assert.equal(text("Want me to add JLSS to your envelope?\n\nCRUSE presentation turn: s5"), "Want me to add JLSS to your envelope?");
+    assert.equal(text("No date yet. CRUSE presentation turn: s12\nWatch the JLSS portal."), "No date yet.\nWatch the JLSS portal.");
+    const table = {version: 1, components: [{kind: "table", id: "exams", columns: ["Exam", "Next date"], rows: [["JLSS", "Usually in July"]]}]};
+    const shown = parseAgentResponse(`Here are the exams.\n\nCRUSE presentation turn: s7\n\`\`\`cruse-ui\n${JSON.stringify(table)}\n\`\`\``);
+    assert.equal(shown.text, "Here are the exams.");
+    assert.equal(shown.presentation?.components?.[0]?.kind, "table");
+    const plain = "Apply by May 15.\n\n\n\nThen wait for the exam.";
+    assert.equal(text(plain), plain);
+  }
+
+  /**
    * The assistant's panel shows the chat alone, to everyone: neither ?dev=1 nor a choice an
    * earlier version saved in the browser brings back the runtime's developer view, model
    * status, own-key settings, agents box, actions list or instructions window.
@@ -1571,6 +1596,7 @@ test("Print and Save as PDF open the print window, and the PDF is named IskoMatc
 test("the summary names the answers that programs still wait on", AgentifiedSiteTest.testSummaryNamesTheAnswersToAdd);
 test("the assistant's panel has no developer view, even with ?dev=1", AgentifiedSiteTest.testNoDeveloperView);
 test("the chat's progress lines spell IskoMatch as the sites do", AgentifiedSiteTest.testProgressLinesSpellTheNames);
+test("an answer drops the history line a model copied from an earlier table or form", AgentifiedSiteTest.testCopiedTurnLineIsDropped);
 test("the assistant's panel opens from the corner, the links and the Ask tab, and closes", AgentifiedSiteTest.testAssistantPanelOpensAndCloses);
 test("years after the last data check, no program is Pasado ka!", AgentifiedSiteTest.testOldDataIsMarked);
 test("site.js has a greeting and no dialogs", AgentifiedSiteTest.testDialogWordsAreFilledIn);
