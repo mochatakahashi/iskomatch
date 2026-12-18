@@ -765,13 +765,17 @@ class AgentifiedSiteTest {
     AgentifiedSiteTest.pick("filter-when", "open-soon");
     assert.deepEqual(AgentifiedSiteTest.entryNames("results-qualify"), ["Free Higher Education (Free Tuition) under RA 10931"]);
     assert.deepEqual(AgentifiedSiteTest.entryNames("results-check"), ["(None match your search.)"]);
-    assert.deepEqual(AgentifiedSiteTest.entryNames("results-no"), ["SM College Scholarship Program"]);
+    // Hawak Kamay is open now, but only for incoming freshmen; SM opens soon.
+    const notFitting = AgentifiedSiteTest.entryNames("results-no");
+    assert.deepEqual(notFitting, ["Hawak Kamay Scholarship (HK)", "SM College Scholarship Program"]);
     assert.equal(document.getElementById("count-qualify").textContent, "1 of 3 programs");
-    assert.equal(document.getElementById("count-check").textContent, "0 of 3 programs");
-    assert.equal(status.textContent, `Showing 2 of ${total} programs.`);
+    // Silipin muna now holds Tulong Dunong too; it has no dates, so the filter hides it.
+    assert.equal(document.getElementById("count-check").textContent, "0 of 4 programs");
+    assert.equal(status.textContent, `Showing 3 of ${total} programs.`);
     assert.equal(App.page.getState().results.length, total, "The search must not narrow what the assistant reads.");
     // The envelope button of a card shown still works.
-    const button = document.getElementById("results-no").children[0].children.at(-1);
+    const sm = document.getElementById("results-no").children[notFitting.indexOf("SM College Scholarship Program")];
+    const button = sm.children.at(-1);
     assert.equal(button.textContent, "Add to my envelope");
     button.dispatch("click");
     assert.equal(button.textContent, "In your envelope: take out");

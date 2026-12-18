@@ -38,6 +38,16 @@
     // the site's 200 are about $0.10 a day. The day starts at midnight in the Philippines.
     "VISITOR_CALLS_PER_DAY": 75,
     "SITE_CALLS_PER_DAY": 200,
+    // The Open Agentic Web Challenge's judging, Jan 11, 10 AM to Jan 18, 5 PM Pacific
+    // time, as its first and last dates in the Philippines. On those days the two limits
+    // below replace the two above, so judges don't find the free chats used up, even
+    // several judges on one office network, which shares one internet address. A visitor's
+    // 150 calls are about 50 questions. The site's 450 are about 150 questions a day, and
+    // cost at most about $1.80 for the 8 days: even if every January day before them used
+    // all 200 calls, the server key's $3 for the month would last through the judging.
+    "JUDGING_DAYS": "2027-01-12/2027-01-19",
+    "JUDGING_VISITOR_CALLS_PER_DAY": 150,
+    "JUDGING_SITE_CALLS_PER_DAY": 450,
     // Other pages whose free chats this server pays for, separated by commas: IskoMatch
     // Events (events/wrangler.jsonc). Its visitors share the allowances above. npm run
     // server gives the address on this computer instead.

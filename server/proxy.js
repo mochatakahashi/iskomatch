@@ -75,7 +75,8 @@ export class FreeChat {
   /**
    * :param env: The Worker's settings and secrets (see wrangler.jsonc): OTARI_API_KEY,
    *     OTARI_API, FREE_CHATS, MAX_TOKENS, MAX_REQUEST_BYTES, VISITOR_CALLS_PER_DAY,
-   *     SITE_CALLS_PER_DAY and OTHER_PAGES.
+   *     SITE_CALLS_PER_DAY, JUDGING_DAYS, JUDGING_VISITOR_CALLS_PER_DAY,
+   *     JUDGING_SITE_CALLS_PER_DAY and OTHER_PAGES.
    * :param allowance: Takes one call from today's allowance. It gets the day, the
    *     visitor's hashed address and the limits ({visitor, site}), and returns "" when the
    *     call may go ahead, or "visitor" or "site" for the allowance that is used up.
@@ -128,10 +129,7 @@ export class FreeChat {
     }
     const day = FreeChat.today();
     const visitor = await FreeChat.visitorId(request, day, this.env.OTARI_API_KEY);
-    const usedUp = await this.allowance(day, visitor, {
-      visitor: Number(this.env.VISITOR_CALLS_PER_DAY),
-      site: Number(this.env.SITE_CALLS_PER_DAY),
-    });
+    const usedUp = await this.allowance(day, visitor, FreeChat.limits(this.env, day));
     if (usedUp) {
       return FreeChat.refusal(429, usedUp === "visitor" ? FreeChat.SAY.visitorUsedUp : FreeChat.SAY.siteUsedUp, page);
     }
@@ -329,6 +327,31 @@ export class FreeChat {
    */
   static today() {
     return new Date(FreeChat.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+
+  /**
+   * The day's calls allowed. On JUDGING_DAYS, the challenge's judging, each visitor gets
+   * JUDGING_VISITOR_CALLS_PER_DAY and the whole site JUDGING_SITE_CALLS_PER_DAY instead
+   * of the usual limits, so judges don't find the free chats used up, even several judges
+   * on one office network. A missing or unreadable setting leaves its usual limit, never
+   * none.
+   *
+   * :param env: The Worker's settings.
+   * :param day: The date in the Philippines, as "YYYY-MM-DD".
+   * :return: {visitor, site}.
+   */
+  static limits(env, day) {
+    const judging = /^(\d{4}-\d{2}-\d{2})\/(\d{4}-\d{2}-\d{2})$/.exec(env.JUDGING_DAYS || "");
+    // Dates written as "YYYY-MM-DD" sort as text.
+    const onJudgingDay = judging !== null && judging[1] <= day && day <= judging[2];
+    const pick = (usual, raised) => {
+      const calls = Number(raised);
+      return onJudgingDay && Number.isSafeInteger(calls) && calls > 0 ? calls : Number(usual);
+    };
+    return {
+      visitor: pick(env.VISITOR_CALLS_PER_DAY, env.JUDGING_VISITOR_CALLS_PER_DAY),
+      site: pick(env.SITE_CALLS_PER_DAY, env.JUDGING_SITE_CALLS_PER_DAY),
+    };
   }
 
   /**

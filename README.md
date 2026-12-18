@@ -6,7 +6,7 @@ Filipino college students.
 ## What it does
 
 Answer a few questions once: your year level, school, course, grades, family income and
-where you live. IskoMatch checks them against the published rules of 29 scholarships, in
+where you live. IskoMatch checks them against the published rules of 31 scholarships, in
 the Philippines and abroad, and gives each program one stamp:
 
 - **Pasado ka!** You meet every rule we can check.
@@ -67,7 +67,9 @@ Limits keep the spending small:
   the site's model, and limits the size of each chat and each answer.
 - Each visitor, and the whole site, gets a set number of model calls a day
   (`wrangler.jsonc`), shared by both sites. One question takes a few calls, because the assistant looks things
-  up. The day starts at midnight in the Philippines.
+  up. The day starts at midnight in the Philippines. During the Open Agentic Web
+  Challenge's judging, January 12 to 19 in the Philippines, each visitor and the whole
+  site get more.
 - The server's Otari key has a spending limit of its own.
 
 When the free questions run out, the assistant says so. You can then add your own key in

@@ -1,7 +1,7 @@
 {
   "name": "IskoMatch scholarship data",
   "version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-10",
   "license": "Apache-2.0",
   "about": "Eligibility rules for scholarships open to Filipino students, as published by each provider. Each record says where its rules come from (verification) and when they were last checked. Rules we could not confirm are \"unknown\". Always confirm on the official page before applying.",
   "format": "https://github.com/mochatakahashi/iskomatch/blob/main/docs/data-format.md",
@@ -516,22 +516,24 @@
       ],
       "studyIn": "philippines",
       "country": "Philippines",
-      "summary": "For children of active OWWA member OFWs who are incoming first-year college students; gives financial assistance for a baccalaureate course.",
-      "benefits": "Sources disagree: PhilScholar and The Global Filipino Magazine (Sept 2026) say up to PHP 60,000 per school year until the course is completed; another site says up to PHP 20,000 per year. Confirm with OWWA.",
+      "summary": "For children of active OWWA member OFWs who are incoming first-year college students (Category 1); gives up to PHP 60,000 a school year until they finish a bachelor's degree.",
+      "benefits": "Up to PHP 60,000 a school year until the scholar finishes a 4- or 5-year bachelor's degree.",
       "officialUrl": "https://scholarship.owwa.gov.ph",
       "sources": [
-        "https://philscholar.com/owwa-education-for-development-scholarship-program/",
-        "https://worldngayon.com/owwa-scholarship-ofw-2026/",
-        "https://theglobalfilipinomagazine.com/scholarship-deadline-extended-for-ofw-dependents-with-up-to-p60000-aid/"
+        "https://scholarship.owwa.gov.ph/",
+        "https://pilipinosakuwait.com/2026/09/15/owwa-nagbukas-ng-scholarship-programs-para-sa-mga-ofw-at-kanilang-dependents/",
+        "https://theglobalfilipinomagazine.com/owwa-scholarships-now-open-ofw-families-can-get-up-to-p60000-a-year-for-college/",
+        "https://theglobalfilipinomagazine.com/scholarship-deadline-extended-for-ofw-dependents-with-up-to-p60000-aid/",
+        "https://philscholar.com/owwa-education-for-development-scholarship-program/"
       ],
-      "sourceNotes": "OWWA's own site returned 403, so everything is from non-official sites that conflict: PhilScholar (page updated Nov 12, 2025, window Nov 10-28, 2025) says Category 1 needs GWA 80 and age 21 or below, PHP 60,000; WorldNgayon (updated Dec 4, 2026) says GWA 85 and PHP 20,000. The Global Filipino Magazine (Sept 21, 2026), which reports OWWA's deadline extension for SY 2027-2028, agrees with PhilScholar and says applicants take a qualifying exam. Because the sources still conflict, I left grade, age and benefit amounts as unknown or disputed. OFW Dependents Scholarship Program (ODSP) is not a separate record: only WorldNgayon described it (GWA 80, income cap PHP 250,000, year-round); this was not confirmed elsewhere.",
-      "lastChecked": "2026-12-08",
-      "verification": "unofficial",
+      "sourceNotes": "OWWA's scholarship portal (read Dec 10, 2026) gives the two categories, up to PHP 60,000 a school year, and that freshmen are chosen through the DOST national examinations (the top 1,000 qualifiers). Its requirements pop-up couldn't be opened that day, so the age limit (21) and grade (GWA 80%) come from Pilipino sa Kuwait (Sept 15, 2026), which agrees with PhilScholar's earlier figures. The dates and school year come from The Global Filipino Magazine (Sept 7 and 21, 2026). Documents and the family rules come from PhilScholar. Category 2, for students already in 2nd to 5th year, and the OFW Dependent Scholarship Program (ODSP) aren't in this record; the GWA of 85% and PHP 20,000 that an earlier report gave match those.",
+      "lastChecked": "2026-12-10",
+      "verification": "news",
       "application": {
         "status": "closed",
-        "opens": null,
+        "opens": "2026-09-07",
         "deadline": "2026-09-24",
-        "timing": "The newest round, for SY 2027-2028, closed Sept 24, 2026, after OWWA extended the EDSP Category 1 deadline (per The Global Filipino Magazine, Sept 21, 2026). The next window isn't announced; check OWWA (hotline 1348) or the scholarship portal."
+        "timing": "The newest round, for SY 2027-2028, opened Sept 7, 2026 and closed Sept 24, 2026, after OWWA extended the Category 1 deadline from Sept 17 (per The Global Filipino Magazine). The next window isn't announced; check OWWA (hotline 1348) or the scholarship portal."
       },
       "rules": {
         "yearLevels": [
@@ -539,11 +541,14 @@
         ],
         "schoolTypes": "unknown",
         "fields": "unknown",
-        "grade": "unknown",
+        "grade": {
+          "scale": "percent",
+          "min": 80
+        },
         "incomeMaxAnnual": "unknown",
         "residence": "unknown",
         "citizenship": "unknown",
-        "maxAge": "unknown",
+        "maxAge": 21,
         "requiredGroups": [
           "ofw-dependent"
         ],
@@ -551,16 +556,16 @@
         "otherScholarship": "unknown"
       },
       "ruleText": {
-        "yearLevels": "Category 1 is for graduating Grade 12 / incoming first-year students. PhilScholar lists a Category 2 for 2nd to 5th year as not yet open.",
-        "grade": "Disputed: 80% (PhilScholar and The Global Filipino Magazine) versus 85% (WorldNgayon).",
-        "maxAge": "PhilScholar and The Global Filipino Magazine say 21 or younger for Category 1; not confirmed by OWWA.",
+        "yearLevels": "Category 1 is for graduating Grade 12 students and incoming first-year college students. Students already in 2nd to 5th year apply under Category 2, which isn't in this record.",
+        "grade": "A general weighted average of at least 80%, with no failing grade in the previous school year.",
+        "maxAge": "21 years old or younger.",
         "requiredGroups": "Child of an active OWWA member (or sibling if the member is single or married without children)."
       },
       "otherRequirements": [
         "Single",
         "No other family member has availed of an OWWA scholarship",
         "OFW parent must be an active OWWA member",
-        "Take OWWA's qualifying exam and go through its selection process"
+        "Take the DOST national examinations: only the top 1,000 qualifiers are considered for entry as freshmen"
       ],
       "priorityGroups": [
         "ofw-dependent"
@@ -574,7 +579,7 @@
         "passport"
       ],
       "documentNotes": "OFW's passport bio page, dependent's school ID or valid ID, PSA birth or baptismal certificate, previous grades (Form 137/138 or certificate of grades), 2x2 ID photo with white background and signature. Good moral and medical certificates may be asked.",
-      "notes": "Slots are limited (1,000 EDSP scholars named for SY 2025-2026 against thousands of applicants, per a search summary). Check the OWWA portal for current rules."
+      "notes": "Students already in 2nd to 5th year apply under Category 2, and OWWA also runs the OFW Dependent Scholarship Program (ODSP); IskoMatch doesn't list either. Check the OWWA portal for their rules and the next round."
     },
     {
       "id": "unifast-tertiary-education-subsidy",
@@ -594,7 +599,7 @@
         "https://unifast.gov.ph/tes.html",
         "https://philscholar.com/ched-unifast-tertiary-education-subsidy/"
       ],
-      "sourceNotes": "Eligibility and priority groups come from the official UniFAST TES page (AY 2026-2027 priorities). Application steps, exclusions and the Priority 1/2 amounts come from PhilScholar (non-official, covers AY 2025-2026). Tulong Dunong Program (TDP) could not be confirmed: PhilScholar only says current TDP beneficiaries cannot get TES, and the UniFAST PDF would not read, so TDP is not a separate record.",
+      "sourceNotes": "Eligibility and priority groups come from the official UniFAST TES page (AY 2026-2027 priorities). Application steps, exclusions and the Priority 1/2 amounts come from PhilScholar (non-official, covers AY 2025-2026). Tulong Dunong Program (TDP) has its own record, from UniFAST's 2026 TDP guidelines, which also bar TDP grantees from other national government aid except Free Higher Education.",
       "lastChecked": "2026-12-07",
       "verification": "official",
       "application": {
@@ -649,6 +654,80 @@
       ],
       "documentNotes": "Certificate of Registration/Enrolment; PWD ID if applicable; valid ID with specimen signature; certificate of residency for some private school applicants. Schools usually submit Annex 2 forms to CHEDRO.",
       "notes": "Apply through your school; there is no national online application. Incoming freshmen apply after enrolling. The official page says awards are subject to prioritization and funds. Income ceiling: none published, ranking is by per capita income."
+    },
+    {
+      "id": "unifast-tulong-dunong-program",
+      "name": "Tulong Dunong Program (TDP)",
+      "provider": "CHED UniFAST",
+      "providerType": "national-government",
+      "kinds": [
+        "need-based"
+      ],
+      "studyIn": "philippines",
+      "country": "Philippines",
+      "summary": "A grant of PHP 7,500 a semester for Filipino students in need who are enrolled in their first undergraduate degree at a public or private college; slots come through partner offices, such as a legislator's office working with a school, and CHED regional offices.",
+      "benefits": "PHP 7,500 a semester (PHP 15,000 a school year), which the UniFAST Board may increase. New grantees for AY 2026-2027 get the 1st semester only; they continue in later years only if funds are provided.",
+      "officialUrl": "https://unifast.gov.ph/assets/pdf/guidelines/revised-tdp-pr.pdf",
+      "sources": [
+        "https://unifast.gov.ph/assets/pdf/guidelines/revised-tdp-pr.pdf",
+        "https://unifast.gov.ph/guidelines.html",
+        "https://cityofmalabonuniversity.edu.ph/2026/09/24/call-for-applications-tulong-dunong-program-tdp/"
+      ],
+      "sourceNotes": "Rules, amount and documents come from UniFAST Memorandum Circular No. 02, s. 2026, the 2026 Revised Guidelines on the Implementation of the TDP, a scanned PDF listed on UniFAST's guidelines page and read Dec 10, 2026. It has no program page of its own. The guidelines say UniFAST calls for enrolled applicants after each school's enrollment period, and applications go through partner implementers or the CHED regional office. One such call: City of Malabon University with Senator JV Ejercito's office (Sept 24, 2026), PHP 7,500 as a one-time grant, open to the first qualified applicants. The guidelines set no grade, age or residence rule, and no income limit in pesos: they ask for a certificate of indigency.",
+      "lastChecked": "2026-12-10",
+      "verification": "official",
+      "application": {
+        "status": "unknown",
+        "opens": null,
+        "deadline": null,
+        "timing": "There's no national application period. After each school's enrollment period, UniFAST calls for enrolled applicants, who apply through partner implementers (such as legislators' offices, local governments and schools) or the CHED regional office. Each call has its own dates and slots, often first come, first served. Ask your school's scholarship office or your city or town hall."
+      },
+      "rules": {
+        "yearLevels": [
+          "1st",
+          "2nd",
+          "3rd",
+          "4th",
+          "5th"
+        ],
+        "schoolTypes": [
+          "public",
+          "private"
+        ],
+        "fields": "any",
+        "grade": "none",
+        "incomeMaxAnnual": "unknown",
+        "residence": "none",
+        "citizenship": [
+          "filipino"
+        ],
+        "maxAge": "none",
+        "requiredGroups": "none",
+        "requiredStrengths": "none",
+        "otherScholarship": "not-allowed"
+      },
+      "ruleText": {
+        "yearLevels": "New applicants must be enrolled in any first undergraduate degree, so incoming freshmen apply after they enroll.",
+        "schoolTypes": "State universities and colleges, CHED-recognized local universities and colleges, or private higher education institutions in the CHED Registry of Programs and Institutions, under an agreement with CHED-UniFAST.",
+        "fields": "Any first undergraduate degree.",
+        "grade": "No grade requirement to apply; a grantee who fails the school's admission and retention policies loses the grant.",
+        "incomeMaxAnnual": "A Certificate of Indigency from the Punong Barangay where the applicant lives; no peso limit is published.",
+        "residence": "No residence rule in the guidelines; a partner's call can be limited to its own students or area.",
+        "citizenship": "An applicant for this grant must be a Filipino citizen.",
+        "otherScholarship": "Not with other national government-funded financial assistance, except Free Higher Education in SUCs and LUCs; one-time grants such as DSWD's AICS or SMART are allowed, but not TDP and SMART in the same semester."
+      },
+      "otherRequirements": [
+        "Be enrolled before applying, and apply during a call by a partner implementer or the CHED regional office",
+        "Calls have limited slots and may be first come, first served",
+        "Finish the degree within one year past the program's normal length"
+      ],
+      "documents": [
+        "application-form",
+        "certificate-of-enrollment",
+        "certificate-of-indigency"
+      ],
+      "documentNotes": "New applicants submit a scanned TDP Application Form, a Certificate of Registration or Enrollment (PDF copy), and a Certificate of Indigency from the Punong Barangay where they live. Only when that can't be secured, a Certificate of Tax Exemption or a Social Case Study from a registered social worker may be submitted.",
+      "notes": "Not the Tertiary Education Subsidy (TES): a TDP grantee can't also hold TES or other national government aid, except free tuition at state and local universities and colleges. Calls with slot counts or deadlines that circulate online are single partners' calls; confirm with the school or office named."
     },
     {
       "id": "cagayan-de-oro-city-scholarship",
@@ -1538,6 +1617,97 @@
       ],
       "documentNotes": "ICTSI Foundation College Scholarship Program Scholar's Information Sheet; PLM Scholarship Application Form; photocopy of 1st-year final grades; PLM University ID photocopy.",
       "notes": "Narrow program tied to one school. Treat as low confidence for future rounds."
+    },
+    {
+      "id": "phinma-hawak-kamay-scholarship",
+      "name": "Hawak Kamay Scholarship (HK)",
+      "provider": "PHINMA Education",
+      "providerType": "school",
+      "kinds": [
+        "need-based"
+      ],
+      "studyIn": "philippines",
+      "country": "Philippines",
+      "summary": "For incoming first-year students from low-income families at PHINMA Education's 12 private colleges and universities; the scholar pays a set amount for tuition and miscellaneous fees each semester, from PHP 5,500, for the whole program.",
+      "benefits": "Tuition and miscellaneous fees at a set amount per semester, books and uniforms not included: HK5.5 at PHP 5,500 for education and business courses (and Criminology at PHINMA University of Pangasinan), and HK7.5 or HK10, from PHP 7,500 or PHP 10,000, for any course. Some campuses list higher tiers: HK12.5 (from PHP 12,000 to 12,500) at Cagayan de Oro College, University of Pangasinan and University of Iloilo, HK15 at Saint Jude College Dasmariñas, and HK17.5 for allied health courses at Araullo University. Saint Jude College Manila describes it as 50% off tuition and miscellaneous fees. It lasts for the normal length of the program; PHINMA Laguna, UPang and Saint Jude College Manila say there's no grade to keep.",
+      "officialUrl": "https://www.phinma.edu.ph/schools-and-admission/",
+      "sources": [
+        "https://laguna.phinma.edu.ph/scholarship/",
+        "https://coc.phinma.edu.ph/scholarships/",
+        "https://up.phinma.edu.ph/scholarships/",
+        "https://ui.phinma.edu.ph/scholarships/",
+        "https://au.phinma.edu.ph/scholarships/",
+        "https://sjc.phinma.edu.ph/scholarships/",
+        "https://sjcdc.phinma.edu.ph/scholarships/",
+        "https://swu.phinma.edu.ph/scholarships/",
+        "https://www.phinma.edu.ph/article/phinma-education-launches-5-5k-peso-scholarship-program/",
+        "https://www.phinma.edu.ph/",
+        "https://share.hsforms.com/1gZ94hp5DSoOCRCmaU4ZfGAdu1n5",
+        "https://fo4a.dswd.gov.ph/2026/10/phinma-opens-college-scholarship-opportunities-for-4ps-beneficiaries-in-calabarzon/"
+      ],
+      "sourceNotes": "From PHINMA's own pages, read Dec 10, 2026. PHINMA Laguna's page gives the tiers, freshmen only, no entrance exam and no grade to keep. The Cagayan de Oro, UPang, Iloilo, Araullo, Saint Jude Manila, Saint Jude Dasmariñas and Southwestern pages give each campus's tiers, exam or survey, documents and service hours; Southwestern's page dates from 2022-2023. PHINMA Education's June 11, 2024 announcement gives HK5.5's courses. The school list is phinma.edu.ph's; Southeastern College's own site didn't open, but PHINMA's application form lists its Pasay campus. DSWD Field Office IV-A reported on Oct 13, 2026 that registration for SY 2027-2028 had opened, including a 4Ps registration at three CALABARZON schools, and the application form linked from PHINMA Laguna's page was still taking answers on Dec 10, 2026. No deadline, peso income limit, entry grade, age limit or rule on other scholarships is published.",
+      "lastChecked": "2026-12-10",
+      "verification": "official",
+      "application": {
+        "status": "open",
+        "opens": null,
+        "deadline": null,
+        "timing": "Taking applications for SY 2027-2028 as of Dec 10, 2026: DSWD Field Office IV-A reported the registration open on Oct 13, 2026, and PHINMA's application form was still open. No deadline is published; apply through your campus's online form or its Marketing Department, and ask the campus for its deadline."
+      },
+      "rules": {
+        "yearLevels": [
+          "grade-12"
+        ],
+        "schoolTypes": [
+          "private"
+        ],
+        "fields": "any",
+        "grade": "unknown",
+        "incomeMaxAnnual": "unknown",
+        "residence": "unknown",
+        "citizenship": "unknown",
+        "maxAge": "unknown",
+        "requiredGroups": "none",
+        "requiredStrengths": "none",
+        "otherScholarship": "unknown",
+        "schools": {
+          "names": [
+            "PHINMA Araullo University",
+            "PHINMA Cagayan de Oro College",
+            "PHINMA University of Pangasinan",
+            "PHINMA UPang College of Urdaneta",
+            "PHINMA University of Iloilo",
+            "Southwestern University PHINMA",
+            "PHINMA Saint Jude College Manila",
+            "PHINMA Saint Jude College Quezon City",
+            "PHINMA Rizal College of Laguna",
+            "PHINMA Union College of Laguna",
+            "PHINMA Saint Jude College Dasmariñas",
+            "PHINMA Southeastern College"
+          ]
+        }
+      },
+      "ruleText": {
+        "yearLevels": "For incoming first-year college students only.",
+        "schoolTypes": "Only at PHINMA Education's own schools, which are private.",
+        "fields": "HK5.5 is for education and business administration courses (and Criminology at UPang); HK7.5 and HK10 apply to all programs.",
+        "grade": "PHINMA Laguna, UPang and Saint Jude College Manila set no maintaining grade. No entry grade is published, but Cagayan de Oro, UPang and Southwestern ask applicants to pass a scholarship exam.",
+        "incomeMaxAnnual": "The student must belong to a low-income family (Cagayan de Oro, Iloilo); no peso limit is published.",
+        "requiredGroups": "Not required. In CALABARZON, PHINMA and DSWD also run a registration for 4Ps families at Rizal College of Laguna, Union College of Laguna and Saint Jude College Dasmariñas."
+      },
+      "otherRequirements": [
+        "Enroll as a first-year student at one of PHINMA's 12 schools",
+        "Apply through PHINMA's online EduProfile form, which is only for incoming college freshmen, or at the campus's Marketing Department",
+        "Pass the scholarship exam at some campuses (Cagayan de Oro College, University of Pangasinan, Southwestern University); the University of Iloilo asks for the Philippine Poverty Index Survey",
+        "Render service hours at some campuses: 10 hours a week at Saint Jude College Manila, 55 hours a semester at Saint Jude College Dasmariñas, 80 at Cagayan de Oro College, and 90 or 180 at the University of Iloilo, depending on the discount"
+      ],
+      "documents": [
+        "grades-report",
+        "good-moral",
+        "psa-birth-certificate"
+      ],
+      "documentNotes": "Cagayan de Oro College and the University of Iloilo ask for Form 137, a Certificate of Good Moral Character and an NSO (PSA) birth certificate, submitted at the Marketing Department by its deadline. Iloilo also asks for a Certificate of Indigency. Other campuses may ask for different documents.",
+      "notes": "Not the PHINMA National Scholarship, which is the PHINMA Foundation's. The tiers, exam and service hours differ by campus, so check your campus's scholarship page or ask its Marketing Department."
     },
     {
       "id": "phinma-national-scholarship",

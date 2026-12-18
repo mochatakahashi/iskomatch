@@ -1,6 +1,6 @@
 // Checks the free-chat server (server/proxy.js): which calls it refuses and in what words,
-// what it sends to Otari, when it asks Otari a second time, and that the reply comes back
-// unchanged.
+// what it sends to Otari, when it asks Otari a second time, that the reply comes back
+// unchanged, and each day's limits.
 // Run from the repository root: npm test
 // Otari and the allowance are stand-ins. No model is called.
 import assert from "node:assert/strict";
@@ -454,6 +454,69 @@ class FreeChatTest {
       FreeChat.now = now;
     }
   }
+
+  /**
+   * On the judging days, and only then, each visitor and the whole site get the judging
+   * limits. A missing or unreadable setting leaves its usual limit, never none.
+   */
+  static async testJudgingDaysRaiseTheLimits() {
+    const env = {
+      ...ENV,
+      JUDGING_DAYS: "2027-01-12/2027-01-19",
+      JUDGING_VISITOR_CALLS_PER_DAY: 300,
+      JUDGING_SITE_CALLS_PER_DAY: 900,
+    };
+    assert.deepEqual(FreeChat.limits(env, "2027-01-11"), { visitor: 125, site: 250 });
+    assert.deepEqual(FreeChat.limits(env, "2027-01-12"), { visitor: 300, site: 900 });
+    assert.deepEqual(FreeChat.limits(env, "2027-01-19"), { visitor: 300, site: 900 });
+    assert.deepEqual(FreeChat.limits(env, "2027-01-20"), { visitor: 125, site: 250 });
+    for (const unread of [
+      ENV,
+      { ...ENV, JUDGING_DAYS: "2027-01-12/2027-01-19" },
+      { ...env, JUDGING_DAYS: "2027-01-12" },
+      { ...env, JUDGING_VISITOR_CALLS_PER_DAY: "many", JUDGING_SITE_CALLS_PER_DAY: 0 },
+    ]) {
+      assert.deepEqual(FreeChat.limits(unread, "2027-01-15"), { visitor: 125, site: 250 });
+    }
+    // Each limit falls back on its own.
+    assert.deepEqual(FreeChat.limits({ ...env, JUDGING_SITE_CALLS_PER_DAY: undefined }, "2027-01-15"), { visitor: 300, site: 250 });
+    assert.deepEqual(FreeChat.limits({ ...env, JUDGING_VISITOR_CALLS_PER_DAY: undefined }, "2027-01-15"), { visitor: 125, site: 900 });
+    // A call at 2 AM on Jan 12 in the Philippines gets the judging limits.
+    const now = FreeChat.now;
+    try {
+      FreeChat.now = () => Date.parse("2027-01-11T18:00:00Z");
+      const run = await FreeChatTest.run(FreeChatTest.request(CALL), { env });
+      assert.equal(run.response.status, 200);
+      const [taken] = run.allowance.taken;
+      assert.equal(taken.day, "2027-01-12");
+      assert.deepEqual(taken.limits, { visitor: 300, site: 900 });
+    } finally {
+      FreeChat.now = now;
+    }
+  }
+
+  /**
+   * wrangler.jsonc's judging days are the challenge's judging period, Jan 11, 10 AM to
+   * Jan 18, 5 PM Pacific time, as dates in the Philippines, and they raise both limits.
+   */
+  static async testJudgingDaysMatchTheRules() {
+    const settings = await readFile(new URL("../../wrangler.jsonc", import.meta.url), "utf8");
+    const read = (name) => new RegExp(`"${name}":\\s*"?([^",\\s]+)`).exec(settings)?.[1];
+    const now = FreeChat.now;
+    const dates = [];
+    try {
+      for (const moment of ["2027-01-11T10:00:00-08:00", "2027-01-18T17:00:00-08:00"]) {
+        FreeChat.now = () => Date.parse(moment);
+        dates.push(FreeChat.today());
+      }
+    } finally {
+      FreeChat.now = now;
+    }
+    assert.deepEqual(dates, ["2027-01-12", "2027-01-19"]);
+    assert.equal(read("JUDGING_DAYS"), dates.join("/"));
+    assert.ok(Number(read("JUDGING_VISITOR_CALLS_PER_DAY")) > Number(read("VISITOR_CALLS_PER_DAY")));
+    assert.ok(Number(read("JUDGING_SITE_CALLS_PER_DAY")) > Number(read("SITE_CALLS_PER_DAY")));
+  }
 }
 
 test("other pages and requests with no Origin are refused", FreeChatTest.testRefusesOtherPages);
@@ -473,3 +536,5 @@ test("a call Otari doesn't start answering in time is ended with a message", Fre
 test("the log holds no chat, address or key", FreeChatTest.testLogHoldsNoChat);
 test("the allowance gets a daily hash, never an address", FreeChatTest.testVisitorIdKeepsNoAddress);
 test("the day changes at midnight in the Philippines", FreeChatTest.testDayIsThePhilippineDate);
+test("on the judging days, and only then, each visitor and the whole site get more calls", FreeChatTest.testJudgingDaysRaiseTheLimits);
+test("wrangler.jsonc's judging days are the challenge's judging period in the Philippines", FreeChatTest.testJudgingDaysMatchTheRules);

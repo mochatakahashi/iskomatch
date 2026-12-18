@@ -164,7 +164,8 @@ class SiteActions {
           ids: {
             type: "array",
             minItems: 1,
-            maxItems: 30,
+            // Every program at once, however many the data holds.
+            maxItems: App.page.catalogIds().length,
             items: {
               type: "string",
               enum: App.page.catalogIds(),
