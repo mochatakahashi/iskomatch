@@ -1099,6 +1099,19 @@ class AgentifiedSiteTest {
   }
 
   /**
+   * The chat's progress lines spell the sites' names as the sites do, though the runtime
+   * builds them from ids such as iskomatch_events.
+   */
+  static async testProgressLinesSpellTheNames() {
+    const { statusTextForEvent } = await import("../runtime/turn-status.js");
+    const line = (event) => statusTextForEvent(event);
+    assert.equal(line({type: "tool.started", tool: {name: "iskomatch_events", kind: "remote network"}}), "Contacting IskoMatch Events…");
+    assert.equal(line({type: "agent.started", source: {agent: "iskomatch_assistant"}}), "IskoMatch Assistant is working…");
+    assert.equal(line({type: "tool.started", tool: {name: "application_planner", kind: "agent"}}), "Asking Application Planner…");
+    assert.equal(line({type: "agent.started", source: {agent: "events_assistant"}}), "Events Assistant is working…");
+  }
+
+  /**
    * The assistant's panel shows the chat alone, to everyone: neither ?dev=1 nor a choice an
    * earlier version saved in the browser brings back the runtime's developer view, model
    * status, own-key settings, agents box, actions list or instructions window.
@@ -1557,6 +1570,7 @@ test("each card lists the papers its program asks for", AgentifiedSiteTest.testC
 test("Print and Save as PDF open the print window, and the PDF is named IskoMatch checklist", AgentifiedSiteTest.testPrintingNamesThePdf);
 test("the summary names the answers that programs still wait on", AgentifiedSiteTest.testSummaryNamesTheAnswersToAdd);
 test("the assistant's panel has no developer view, even with ?dev=1", AgentifiedSiteTest.testNoDeveloperView);
+test("the chat's progress lines spell IskoMatch as the sites do", AgentifiedSiteTest.testProgressLinesSpellTheNames);
 test("the assistant's panel opens from the corner, the links and the Ask tab, and closes", AgentifiedSiteTest.testAssistantPanelOpensAndCloses);
 test("years after the last data check, no program is Pasado ka!", AgentifiedSiteTest.testOldDataIsMarked);
 test("site.js has a greeting and no dialogs", AgentifiedSiteTest.testDialogWordsAreFilledIn);

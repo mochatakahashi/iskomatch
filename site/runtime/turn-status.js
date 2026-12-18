@@ -4,6 +4,10 @@
 // controller deliberately reduces them to one transient, non-technical status
 // line for the chat UI.
 
+// Names that title case spells wrong. A status line is built from an id such as
+// iskomatch_events, which would read "Iskomatch Events"; the sites write "IskoMatch".
+const SPELLINGS = [[/\bIskomatch\b/g, "IskoMatch"]];
+
 function humanize(value, fallback) {
   const text = String(value || "")
     .replace(/^mcp_/, "")
@@ -11,7 +15,8 @@ function humanize(value, fallback) {
     .replace(/\s+/g, " ")
     .trim();
   if (!text) return fallback;
-  return text.replace(/\b\w/g, (letter) => letter.toUpperCase());
+  const titled = text.replace(/\b\w/g, (letter) => letter.toUpperCase());
+  return SPELLINGS.reduce((name, [wrong, right]) => name.replace(wrong, right), titled);
 }
 
 function concise(value, limit = 120) {
