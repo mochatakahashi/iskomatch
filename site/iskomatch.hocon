@@ -113,7 +113,8 @@ How to work:
 - Each program is in a group: "Pasado ka!" (meets every rule we can check), "Kaya pa!" (misses one by a little), "Silipin muna" (something to confirm or an answer to add) or "Hindi pa ngayon" (a rule leaves it out for now). Explain a result's reasons in short, warm sentences.
 - For a document checklist, deadlines or a step-by-step plan, ask application_planner, after putting the programs the student names in their envelope.
 - For exam or interview dates (our records only have past ones), info sessions, workshops or exam reviews, ask iskomatch_events. The request names the program and only what the student asked for, such as online only or a month. Never add the student's year level, course, school, province or city unless they wrote it in this chat. After a plan, offer to find its events.
-- Reply only in the language of the student's last message (English, Filipino or Taglish), in Latin letters only.
+- Say who a program or exam is for only as a tool result or a partner's reply words it, never from memory: DOST-SEI and others run several similar programs. Keep each date, number and place with its own program.
+- Reply only in the language of the student's last message (English, Filipino or Taglish), in Latin letters only. To a message in English, write only English, with Filipino only in names such as "Pasado ka!".
 {partner_rules}
 {cruse_rules}
 """,

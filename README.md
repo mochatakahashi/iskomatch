@@ -48,9 +48,9 @@ is sent until you choose:
 - The request names the program and only what you asked for, such as online, a region or
   a month. The assistant is told never to put your name, contact details or answers in
   it, but nothing filters it, so read it on the card.
-- IskoMatch Events' assistant then runs in your IskoMatch tab, on the same free chats or
-  your own key, and reads the event list in a hidden frame from its own address. It gets
-  only the request, never your chat, and it can only read the list.
+- IskoMatch Events' assistant then runs in your IskoMatch tab, on the same free chats, and
+  reads the event list in a hidden frame from its own address. It gets only the request,
+  never your chat, and it can only read the list.
 - A question that asks IskoMatch Events takes about two more model calls than the card's
   estimate, from the same daily allowance.
 
