@@ -592,7 +592,7 @@ class AgentifiedSiteTest {
     assert.equal(card.className, "entry entry-browse");
     const words = AgentifiedSiteTest.listText("browse-list")[0];
     assert.ok(words.includes("Who can apply"), words);
-    assert.ok(words.includes("Regular second-year student (moving up to 3rd year) when applying."), words);
+    assert.ok(words.includes(App.page.catalog.get("dost-sei-jlss").ruleText.yearLevels), words);
     assert.ok(words.includes("Add to my envelope"), words);
     // CHED runs several programs; the one with CHED in its name comes first.
     AgentifiedSiteTest.search("ched");
@@ -988,16 +988,17 @@ class AgentifiedSiteTest {
         changed: "2026-11-01",
       });
       const dates = doc.getElementById("envelope-dates").children;
-      assert.deepEqual(dates.map((item) => item.className), ["date when-passed", "date-today", "date when-soon", "date when-later"]);
-      const [leaf, body] = dates[0].children;
+      assert.deepEqual(dates.map((item) => item.className), ["date when-passed", "date when-passed", "date-today", "date when-soon", "date when-later"]);
+      // JLSS's last round opened on April 17 and closed on May 15.
+      const [leaf, body] = dates[1].children;
       assert.equal(leaf.getAttribute("aria-hidden"), "true");
       assert.deepEqual(leaf.children.map((part) => part.textContent), ["May", "15"]);
       assert.equal(body.children[0].getAttribute("datetime"), "2026-05-15");
       const words = AgentifiedSiteTest.listText("envelope-dates", doc);
-      assert.ok(words[0].includes("Fri, May 15, 2026"), words[0]);
-      assert.ok(words[0].includes("DOST-SEI Junior Level Science Scholarship (JLSS) deadline passed"), words[0]);
-      assert.equal(words[1], "Today, Mon, Dec 7, 2026");
-      assert.ok(words[2].includes("SM College Scholarship Program opens soon"), words[2]);
+      assert.ok(words[1].includes("Fri, May 15, 2026"), words[1]);
+      assert.ok(words[1].includes("DOST-SEI Junior Level Science Scholarship (JLSS) deadline passed"), words[1]);
+      assert.equal(words[2], "Today, Mon, Dec 7, 2026");
+      assert.ok(words[3].includes("SM College Scholarship Program opens soon"), words[3]);
     } finally {
       delete globalThis.localStorage;
     }
@@ -1031,7 +1032,8 @@ class AgentifiedSiteTest {
       assert.deepEqual([...row(TES).documents.keys()], ["Certificate of Enrollment or Registration Form", "Valid ID", "PWD ID"]);
       assert.ok(row(SM).documents.get("Application form").text.includes(`Also for ${DOST}`));
       assert.ok(row(DOST).documents.get("Application form").text.includes(`Also for ${SM}`));
-      assert.ok(!row(SM).documents.get("ID photo").text.includes("Also for"));
+      assert.ok(row(TES).documents.get("Certificate of Enrollment or Registration Form").text.includes(`Also for ${DOST}`));
+      assert.ok(!row(TES).documents.get("Valid ID").text.includes("Also for"));
       // Opening one row closes the one open before.
       const sm = row(SM);
       sm.papers.open = true;
@@ -1046,10 +1048,10 @@ class AgentifiedSiteTest {
       form.dispatch("change");
       assert.equal(row(SM).documents.get("Application form").box.checked, true);
       assert.equal(row(SM).count.textContent, "1 of 5 ready");
-      assert.equal(row(DOST).count.textContent, "1 of 1 ready");
+      assert.equal(row(DOST).count.textContent, "1 of 9 ready");
       // The PWD ID counts only for a PWD, or once ticked.
       assert.equal(row(TES).count.textContent, "0 of 2 ready");
-      assert.equal(doc.getElementById("ready-count").textContent, "1 of 7 ready");
+      assert.equal(doc.getElementById("ready-count").textContent, "1 of 10 ready");
       // The open row stays open when the envelope is drawn again.
       page.renderEnvelope();
       assert.deepEqual([TES, SM, DOST].map((name) => row(name).papers.open), [true, false, false]);
@@ -1170,7 +1172,7 @@ class AgentifiedSiteTest {
         page.renderSummary(page.byGroup());
         return doc.getElementById("results-summary").textContent;
       };
-      assert.match(summary(blank), / For a clearer result, add more answers, starting with your year level, citizenship and school type\.$/);
+      assert.match(summary(blank), / For a clearer result, add more answers, starting with your year level, citizenship and grade\.$/);
       assert.match(summary({...IskoPage.SAMPLE, gradeScale: "", grade: null}), / Add your grade for a clearer result\.$/);
       assert.match(summary({...IskoPage.SAMPLE, city: ""}), / Add your city or municipality for a clearer result\.$/);
       assert.ok(!summary(IskoPage.SAMPLE).includes("clearer result"));
@@ -1473,7 +1475,7 @@ class AgentifiedSiteTest {
       "**It should say:** The 2027 window is Feb 1 to 28.",
       "**Seen at:** https://www.sm-foundation.org/scholarship",
       `**IskoMatch says now:** ${record.application.timing}`,
-      "**Last checked:** Mon, Dec 7, 2026",
+      `**Last checked:** ${Dates.text(record.lastChecked)}`,
     ]) {
       assert.ok(body.includes(line), `The issue lacks "${line}".`);
     }

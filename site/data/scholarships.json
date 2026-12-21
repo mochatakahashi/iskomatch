@@ -264,7 +264,7 @@
       "verification": "official",
       "application": {
         "status": "closed",
-        "opens": null,
+        "opens": "2026-04-17",
         "deadline": "2026-05-15",
         "timing": "In 2026 applications ran April 17 to May 15, and the national JLSS exam was June 28 (July 5 in Basco, Batanes, where a storm postponed it). DOST-SEI named 1,000 qualifiers on Sept 17, 2026. The next call is not announced; its applications usually run in the first half of the year, for students finishing 2nd year."
       },
@@ -289,7 +289,7 @@
         "otherScholarship": "unknown"
       },
       "ruleText": {
-        "yearLevels": "Regular second-year student (moving up to 3rd year) when applying.",
+        "yearLevels": "Regular second-year college student when applying, enrolled in a DOST-SEI priority S&T course at an identified university in the second semester.",
         "fields": "Must be in a DOST-SEI priority S&T course. Check the list on the JLSS portal.",
         "grade": "General weighted average of at least 83% or equivalent, from the first semester of first year to the first semester of second year, with no failing or conditional mark.",
         "schoolTypes": "A state university or college whose course is on DOST-SEI's priority list, or a private or local college whose program is a CHED Center of Excellence or Development or has FAAP Level III accreditation or better.",
@@ -305,10 +305,18 @@
       ],
       "priorityGroups": [],
       "documents": [
-        "application-form"
+        "application-form",
+        "psa-birth-certificate",
+        "grades-report",
+        "certificate-of-enrollment",
+        "good-moral",
+        "medical-certificate",
+        "income-proof",
+        "barangay-residency",
+        "id-photo"
       ],
       "documentNotes": "The portal's 2026 list: scholarship forms C to I (good moral character, good health, program and year level, residency, return of service and signed declarations), college grades signed by the registrar or dean, a recent passport-size photo with a name tag, birth certificate and one proof of income. Some applicants also need a guardianship affidavit or a marriage certificate.",
-      "notes": "Qualification is subject to the annual DOST-SEI budget (1,000 qualifiers in 2026, per DOST-SEI). Students who failed an earlier exam or did not take up an earlier undergraduate award may apply (per search summary). You must be enrolled in a DOST-SEI priority S&T course at an identified university."
+      "notes": "Qualification is subject to the annual DOST-SEI budget (1,000 qualifiers in 2026, per DOST-SEI). Students who failed an earlier exam or did not take up an earlier undergraduate award may apply (per search summary)."
     },
     {
       "id": "dost-sei-undergraduate-merit-ra7687",
@@ -614,15 +622,14 @@
       "studyIn": "philippines",
       "country": "Philippines",
       "summary": "Cash grant for Filipino college students in state, local or private colleges, prioritizing households in Listahanan or the 4Ps list, solo parent dependents, Indigenous Peoples and PWDs.",
-      "benefits": "Priority 1 (per PhilScholar, AY 2025-2026): PHP 20,000 per year at SUCs/LUCs, PHP 27,000 per year at private HEIs. Priority 2: PHP 10,000 per year. PWD add-on PHP 10,000 per year. One-time PHP 8,000 licensure exam reimbursement (TES-3B). 2026-2027 amounts not confirmed.",
+      "benefits": "Households in Listahanan (Priority 1): PHP 20,000 per academic year at state and local colleges, PHP 27,000 at private ones. Solo parent dependents and Indigenous Peoples ranked in Priority 2: PHP 10,000 per year. PWD add-on: PHP 10,000 per year. One-time reimbursement of up to PHP 8,000 for a licensure exam (TES-3B). Grantees at risk of dropping out may get a one-time PHP 10,000 more, if their school finds they qualify.",
       "officialUrl": "https://unifast.gov.ph/tes.html",
       "sources": [
         "https://unifast.gov.ph/tes.html",
         "https://unifast.gov.ph/assets/pdf/guidelines/revised-tes-pr-v2.pdf",
-        "https://unifast.gov.ph/guidelines.html",
-        "https://philscholar.com/ched-unifast-tertiary-education-subsidy/"
+        "https://unifast.gov.ph/guidelines.html"
       ],
-      "sourceNotes": "Priority order, exclusions, application steps, documents and amounts come from UniFAST Memorandum Circular No. 01, s. 2026, the revised TES guidelines effective from the first semester of AY 2026-2027, read Dec 21, 2026. The benefits line was written earlier from PhilScholar; the circular gives the same amounts. Other eligibility details come from the official UniFAST TES page. Tulong Dunong Program (TDP) has its own record.",
+      "sourceNotes": "Amounts, priority order, exclusions, application steps and documents come from UniFAST Memorandum Circular No. 01, s. 2026, the revised TES guidelines effective from the first semester of AY 2026-2027, read Dec 21, 2026. Other eligibility details come from the official UniFAST TES page. Tulong Dunong Program (TDP) has its own record.",
       "lastChecked": "2026-12-21",
       "verification": "official",
       "application": {
@@ -676,7 +683,7 @@
         "valid-id"
       ],
       "documentNotes": "Your school normally submits your Certificate of Registration or Enrollment with its own forms. If it doesn't, you submit that certificate and a school or government ID with a specimen signature. PWDs add a PWD ID.",
-      "notes": "Apply through your school; there is no national online application. Incoming freshmen apply after enrolling. The official page says awards are subject to prioritization and funds. Income ceiling: none published, ranking is by per capita income. UniFAST's 2026 guidelines confirm the amounts for AY 2026-2027: PHP 20,000 (state and local colleges) or PHP 27,000 (private) in Priority 1, and PHP 10,000 for solo parent dependents and Indigenous Peoples. Grantees at risk of dropping out may also get a one-time PHP 10,000, if their school finds they qualify."
+      "notes": "Apply through your school; there is no national online application. Incoming freshmen apply after enrolling. The official page says awards are subject to prioritization and funds. Income ceiling: none published, ranking is by per capita income."
     },
     {
       "id": "unifast-tulong-dunong-program",
@@ -1838,7 +1845,7 @@
         "https://www.pep.ph/pepalerts/fyi/sm-foundation-application-scholarship-february-a717-20260211"
       ],
       "sourceNotes": "Rules and the Jan 1-31, 2027 window come from the SM Foundation page. The PEP.ph news item only confirms the earlier 2026 round (Feb 1-28, 2026) and matches the rules. The page links a separate PDF of partner schools outside NCR that was not read; the NCR partner list was read. Residence list reproduced from the page as published.",
-      "lastChecked": "2026-12-07",
+      "lastChecked": "2026-12-21",
       "verification": "official",
       "application": {
         "status": "upcoming",
@@ -2300,7 +2307,10 @@
         ],
         "schoolTypes": "any",
         "fields": "unknown",
-        "grade": "unknown",
+        "grade": {
+          "scale": "percent",
+          "min": 70
+        },
         "incomeMaxAnnual": "unknown",
         "residence": "unknown",
         "citizenship": "any",

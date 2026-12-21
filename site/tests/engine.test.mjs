@@ -48,7 +48,10 @@ class EngineTest {
   }
 
   static testSentences() {
-    assert.deepEqual(IskoPage.sentences(CATALOG.get("unifast-tertiary-education-subsidy").benefits), [
+    const amounts = "Priority 1 (per PhilScholar, AY 2025-2026): PHP 20,000 per year at SUCs/LUCs, PHP 27,000 per year at private HEIs. "
+      + "Priority 2: PHP 10,000 per year. PWD add-on PHP 10,000 per year. "
+      + "One-time PHP 8,000 licensure exam reimbursement (TES-3B). 2026-2027 amounts not confirmed.";
+    assert.deepEqual(IskoPage.sentences(amounts), [
       "Priority 1 (per PhilScholar, AY 2025-2026): PHP 20,000 per year at SUCs/LUCs, PHP 27,000 per year at private HEIs.",
       "Priority 2: PHP 10,000 per year.",
       "PWD add-on PHP 10,000 per year.",
